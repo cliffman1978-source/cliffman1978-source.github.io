@@ -140,9 +140,9 @@
   pairs.querySelector('.pair-reset').addEventListener('click',startPairs);startPairs();pairs.hidden=false;
   const discovery=$('.discovery-sample'), rows=discovery.querySelector('.discovery-rows');
   const scenes = [
-    {target: 1, description: 'a bakery with a striped awning', detail: 'The stripes on the bakery awning changed.'},
-    {target: 3, description: 'a harbour with a sailing boat', detail: 'The sailing boat’s sail changed.'},
-    {target: 2, description: 'a cloud cottage with a starry porch', detail: 'The cottage door changed colour.'}
+    {target: 0, description: 'a mushroom bakery', detail: 'The bakery window is missing its crossbars.'},
+    {target: 0, description: 'a honey cottage', detail: 'The upper honeycomb window has a different frame inside.'},
+    {target: 0, description: 'a pumpkin observatory', detail: 'The upper window is missing its crossbars.'}
   ];
   const quadrants = ['upper left', 'upper right', 'lower left', 'lower right'];
   let previousScene = -1;
@@ -160,7 +160,7 @@
       panel.setAttribute('role', 'group');
       const title = (side ? 'Second' : 'First') + ' picture of ' + scene.description;
       panel.setAttribute('aria-label', title);
-      panel.style.backgroundImage = 'url("assets/practice/discovery-' + sceneIndex + '-' + side + '.webp")';
+      panel.style.backgroundImage = 'url("assets/practice/object-' + sceneIndex + '-' + side + '.webp")';
       quadrants.forEach((position, index) => {
         const button = document.createElement('button');
         button.type = 'button';
@@ -179,7 +179,7 @@
       });
       rows.append(panel);
     }
-    status.textContent = 'Compare the two pictures and tap the area that changed. You can choose the same area with the keyboard.';
+    status.textContent = 'This short practice has one difference; the game has eight. Compare the two pictures and tap the area that changed. You can choose the same area with the keyboard.';
   }
   discovery.querySelector('.discovery-reset').addEventListener('click',startDiscovery);startDiscovery();discovery.hidden=false;
 })();
@@ -215,3 +215,4 @@ castSearch.addEventListener('input', () => {
   }
   document.querySelector('#cast-count').textContent = count === 1 ? '1 realm keeper' : count + ' realm keepers';
 });
+

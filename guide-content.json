@@ -231,7 +231,7 @@
   },
   {
     "title": "STARS & GIFTS",
-    "body": "Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD COINS. Winning a replay earns gold. Improving your best rating also awards one Build Coin per new star. Matching or falling below your best adds no Build Coins. Build stages cost 4, 6 and 10 Build Coins. After five first wins, the keeper counts your saved balance and covers only missing construction coins, once per chapter. Higher ratings still earn their difference. Gold coins are separate. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate.",
+    "body": "Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD COINS. Winning a replay earns gold. Improving your best rating also awards one Build Coin per new star. Matching or falling below your best adds no Build Coins. Build stages cost 4, 6 and 10 Build Coins. After five first wins, the keeper counts your saved balance and covers only missing construction coins, once per chapter. Higher ratings still earn their difference. Gold coins are separate. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate. Open Claim Gift on the map for your daily streak reward and optional Double Gift.",
     "category": "Worlds & quests"
   },
   {
@@ -246,7 +246,7 @@
   },
   {
     "title": "DAILY DISCOVERY",
-    "body": "Open Discovery beside Wheel and Slots. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for changes in painted colours, shapes and details. The three most recent compositions are avoided. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
+    "body": "Open Discovery beside Wheel and Slots. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for missing pieces, changed shapes, counts and small object details. All nine locations rotate before one repeats. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
     "category": "Bonus games"
   },
   {
@@ -398,5 +398,15 @@
     "title": "GAME UPDATES",
     "body": "When an update is required, tap Google Play on the update screen, install the update, then return to Pip’s Adventure. If the update is still required, check your internet connection and try Google Play again. Updating the installed game keeps its saved progress. Contact support before uninstalling or clearing app data.",
     "category": "Getting started"
+  },
+  {
+    "title": "DAILY STREAK & DOUBLE GIFT",
+    "body": "Tap Claim Gift on the map to collect your free daily gift. Consecutive local calendar days add bonus coins: 25, 35, 50, 75, 100, 150 and 250 on days 1–7. The seven-day reward cycle repeats while your total streak continues. Missing a day restarts the streak at day 1 without removing earned items. The gift resets at local midnight. Double Gift is optional: complete one rewarded ad to double the displayed daily gift, including its streak coins and booster, once per day. Your free gift is saved first; closing the ad or an unavailable ad does not take it away. Rewarded placements share the daily allowance of 15 ad starts.",
+    "category": "Worlds & quests"
+  },
+  {
+    "title": "LETTERS FROM MARA",
+    "body": "Complete three fresh Discovery scenes in the first realm, Emerald Forest, to unlock three letters from Mara, one per completed scene. Open Field Guide → Bonus → Letters from Mara to read and listen to unlocked letters. Use Next Letter to continue or Close to return. You can reread unlocked letters without earning the reward again.",
+    "category": "Bonus games"
   }
 ]

@@ -217,3 +217,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .realm-edition .bonus-practice .demo-controls button{background:#ffd079;color:#493446;border-color:#aa8254}
 .realm-edition footer .google-credit{color:#e9dccc}
 @media(max-width:760px){.keeper-cover{min-height:125px;height:100%;align-items:center}.shop-screens{grid-template-columns:1fr}.navigation-list{grid-template-columns:1fr}}
+
+
+/* Current adventure highlights */
+.release-highlights{grid-column:1/-1;margin:1.5rem 0;padding:clamp(1rem,3vw,2rem);border-radius:24px;background:#fff8e9;color:#493d52;border:1px solid #dcc899}.release-highlights h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.4rem 0}.release-highlights p{max-width:72ch;line-height:1.65}.release-highlights a{color:#624065;font-weight:700}
