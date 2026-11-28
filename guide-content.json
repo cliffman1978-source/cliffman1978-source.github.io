@@ -176,7 +176,7 @@
   },
   {
     "title": "BUILD YOUR WORLD",
-    "body": "Tap a highlighted building on My Map. Its dock shows the saved stages and cost; construction happens at that same parcel. Close the dock to keep exploring. Win 1, 2 or 3 Build Stars to match your level rating. Improving a previous rating earns only the difference; repeating it earns none. Build stages cost 4, 6 and 10 Build Stars: 20 per project, 80 per world. Gold coins are separate. After five first wins in a chapter, the keeper supplies only the Build Stars still missing to finish eligible projects, counting your saved balance first. This help is awarded once per chapter. Saved credits are used before new support, so surplus gradually pays for future construction. Existing buildings stay paid and saved balances are preserved.",
+    "body": "Tap a highlighted building on My Map. Its dock shows the saved stages and cost; construction happens at that same parcel. Close the dock to keep exploring. Win 1, 2 or 3 Build Stars to match your level rating. Improving a previous rating earns only the difference; repeating it earns none. Build stages cost 4, 6 and 10 Build Stars: 20 per project, 80 per world. Gold coins are separate. After five first wins in a chapter, the keeper supplies only the stars still missing to finish eligible projects, counting your saved balance first. This help is awarded once per chapter. Saved credits are used before new support, so surplus gradually pays for future construction. Existing buildings stay paid and saved balances are preserved.",
     "category": "Worlds & quests"
   },
   {
@@ -201,7 +201,7 @@
   },
   {
     "title": "MAP & STORY",
-    "body": "On Welcome Back, use the large button to resume an available design, build a ready landmark or play your next puzzle. Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. Pick any unlocked trail number and tap Play. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
+    "body": "Welcome back shows your next puzzle or an affordable landmark. Build Now opens the worksite for you to confirm. Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. Pick any unlocked trail number and tap Play. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
     "category": "Worlds & quests"
   },
   {
@@ -316,12 +316,12 @@
   },
   {
     "title": "BUILD & FOLLOW THE STORY",
-    "body": "Win puzzles to earn Build Stars, then restore the next stage of a world project. Your chapter route supplies relic designs for the project. Choose a design for each stage and look for your placed relic at the worksite. Tap a building on My Map to focus on its actual parcel. The dock shows its three saved stages, cost and purpose. Build there, watch it assemble, then close the dock to explore the same map. Tap to find your next worksite.",
+    "body": "Win puzzles to earn Build Stars, then restore the next stage of a world project. Your chapter route supplies relic designs for the project. Choose a design for each stage and look for your placed relic at the worksite. Tap a building on My Map to focus on its actual parcel. The dock shows its three saved stages, cost and purpose. Build there, watch it assemble, then close the dock to explore the same map.",
     "category": "Navigation guide"
   },
   {
     "title": "READ PIP'S JOURNAL",
-    "body": "Tap Choose your own adventure on the welcome screen or My Map and read the chapter. At the fork, pick an available destination. Gold routes show a coin fare. From the opening chapter, mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
+    "body": "Open My Story and read the chapter. At the fork, choose one of four destinations. Gold routes show a coin fare. From the opening chapter, mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
     "category": "Navigation guide"
   },
   {
