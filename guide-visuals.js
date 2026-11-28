@@ -75,7 +75,7 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='BEACONS'){for(let i=0;i<3;i++){circle(65+i*85,75,24,Math.floor(t)>i?'#ffe09a':'#aac4cd');text(String(i+1),65+i*85,82,22);if(Math.floor(t)===i)pointer(65+i*85,110);}text('LIGHT 1 → THEN 2 → THEN 3',150,146,11);
 }else if(kind==='COMBINE'){icon('BOMB',lerp(65,140,a),73,25);icon('LIGHTNING',lerp(230,160,a),73,25);if(a>.9)burst(150,73,50);text('SWAP TWO POWERS TOGETHER',150,146,11);
 }else if(kind==='GOALS'){['MOVE','LANTERN','GOALS'].forEach((k,i)=>{icon(k,65+i*85,64,25);text(t>i+1?'✓':String(3-i),65+i*85,113,22);});text('COMPLETE EVERY GOAL',150,146,11);
-}else if(kind==='RATING'){for(let i=0;i<3;i++){text('★',80+i*70,80,42,t>i+.5?'#d9a12d':'#abbeb7');}icon('BUILD_COIN',150,116,15);text('IMPROVE YOUR BEST → BUILD COINS',150,149,10);
+}else if(kind==='RATING'){for(let i=0;i<3;i++){text('★',80+i*70,80,42,t>i+.5?'#d9a12d':'#abbeb7');}icon('BUILD_COIN',150,116,15);text('IMPROVE YOUR BEST → BUILD STARS',150,149,10);
 }else if(kind==='PENALTY'){icon('BONUS_MOVES',62,70,29);text('NO MATCH',195,58,17);text(t>2?'10 → 9 MOVES':'HARD OR HIGHER',195,90,13);text('AN INVALID MOVE COSTS A TURN',150,146,10);
 }else if(kind==='RELIC_DIRECTIONS'){for(let i=0;i<2;i++){let x=75+i*150,from=i?115:52,to=i?52:115;text(i?'RISING TIDES':'NORMAL',x,27,12);arrow([[x+30,from],[x+30,to]]);icon('LANTERN',x,lerp(from,to,a),19);line(x-23,to+12,x+23,to+12,'#bd8e2e',3);}text('DELIVER TO THE MARKED EXIT',150,149,10);
  }else if(kind==='TIME'){
@@ -145,7 +145,7 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='BUILD'){
  scene('map',4,3,292,125);
  const stage=Math.min(2,Math.floor(a*2.99));
- text(['FOUNDATION · 4 BUILD COINS','FRAMEWORK · 6 BUILD COINS','FINISH · 10 BUILD COINS'][stage],150,149,11);
+ text(['FOUNDATION · 4 BUILD STARS','FRAMEWORK · 6 BUILD STARS','FINISH · 10 BUILD STARS'][stage],150,149,11);
 }else if(kind==='INVENTORY'){['HAMMER','RAINBOW','LIFE','WHEEL','DISCOVERY','PAIRS'].forEach((k,i)=>{const x=77+(i%3)*73,y=45+Math.floor(i/3)*65;box(x-28,y-26,56,54);icon(k,x,y,23);});text('BOOSTERS & LIVES · TOKENS',150,151,10);
 }else if(kind==='SETTINGS'){icon('SETTINGS',48,77,28);for(let i=0;i<2;i++){const y=52+i*53;text(i?'EFFECTS':'MUSIC',176,y-12,11);line(105,y+4,256,y+4,'#a5bcb0',6);circle(lerp(130,220,i?1-a:a),y+4,8,'#dbac4d','#9f7d38');}}
 else if(kind==='JOURNAL'){scene('story',4,3,292,126);text(t<2.5?'OPEN MY STORY':'REVISIT YOUR CHAPTER NOTES',150,148,11);

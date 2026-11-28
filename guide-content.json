@@ -21,7 +21,7 @@
   },
   {
     "title": "YOUR MISSION",
-    "body": "Read the opening quest briefing. Tap the goal panel to review it. Watch the counters below the board. Complete every goal before your moves or time run out.",
+    "body": "Read the opening quest briefing. Tap the goal panel to review it. Watch the counters below the board. Complete every goal before your moves or time run out. After two failed attempts on the same unbeaten level in levels 1–20, read the tip on the retry screen.",
     "category": "Getting started"
   },
   {
@@ -176,7 +176,7 @@
   },
   {
     "title": "BUILD YOUR WORLD",
-    "body": "Tap a highlighted building on My Map. Its dock shows the saved stages and cost; construction happens at that same parcel. Close the dock to keep exploring. Win 1, 2 or 3 Build Coins to match your level rating. Improving a previous rating earns only the difference; repeating it earns none. Build stages cost 4, 6 and 10 Build Coins: 20 per project, 80 per world. Gold coins are separate. After five first wins in a chapter, the keeper supplies only the coins still missing to finish eligible projects, counting your saved balance first. This help is awarded once per chapter. Saved credits are used before new support, so surplus gradually pays for future construction. Existing buildings stay paid and saved balances are preserved.",
+    "body": "Tap a highlighted building on My Map. Its dock shows the saved stages and cost; construction happens at that same parcel. Close the dock to keep exploring. Win 1, 2 or 3 Build Stars to match your level rating. Improving a previous rating earns only the difference; repeating it earns none. Build stages cost 4, 6 and 10 Build Stars: 20 per project, 80 per world. Gold coins are separate. After five first wins in a chapter, the keeper supplies only the coins still missing to finish eligible projects, counting your saved balance first. This help is awarded once per chapter. Saved credits are used before new support, so surplus gradually pays for future construction. Existing buildings stay paid and saved balances are preserved.",
     "category": "Worlds & quests"
   },
   {
@@ -201,12 +201,12 @@
   },
   {
     "title": "MAP & STORY",
-    "body": "Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. Pick any unlocked trail number and tap Play. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
+    "body": "On Welcome Back, use the large button to resume an available design, build a ready landmark or play your next puzzle. Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. Pick any unlocked trail number and tap Play. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
     "category": "Worlds & quests"
   },
   {
-    "title": "CHOOSE YOUR ADVENTURE",
-    "body": "Open My Story and read to the fork. Choose one of four destinations for this five-level chapter. Two routes cost the gold shown. Mint takes one rewarded ad and lavender takes two. Read the clue and choose an ending: it can add or cost gold and affects the next chapter’s destinations.",
+    "title": "CHOOSE YOUR OWN ADVENTURE",
+    "body": "Tap Choose your own adventure on the welcome screen or My Map. When you return, the large button resumes an available unfinished design, opens a ready worksite, or takes you to your level. Read to the fork. Choose one of four destinations for this five-level chapter. Two routes cost the gold shown. Play puzzles to earn gold for more routes. From the first chapter, mint takes one rewarded ad and lavender takes two. Read the clue and choose an ending: it can add or cost gold and affects the next chapter’s destinations.",
     "category": "Worlds & quests"
   },
   {
@@ -231,7 +231,7 @@
   },
   {
     "title": "STARS & GIFTS",
-    "body": "Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD COINS. Winning a replay earns gold. Improving your best rating also awards one Build Coin per new star. Matching or falling below your best adds no Build Coins. Build stages cost 4, 6 and 10 Build Coins. After five first wins, the keeper counts your saved balance and covers only missing construction coins, once per chapter. Higher ratings still earn their difference. Gold coins are separate. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate. Open Claim Gift on the map for your daily streak reward and optional Double Gift.",
+    "body": "Help Pip on 3 days in one Monday–Sunday week to earn 250 gold automatically. Win a puzzle, complete a build stage, or finish Pairs or Discovery. One day counts per local date. Your second stamp points to tomorrow’s 250 gold, or to a fresh week if today is Sunday. Missed days keep their stamps until the new week. Daily streak: open Claim Gift in the bottom navigation on the map, level trail or other game screens. Claim the free daily gift on consecutive local calendar days for extra coins: 25, 35, 50, 75, 100, 150, then 250. After you claim, the gift card shows tomorrow’s coins and booster. Return after local midnight to claim them. The seven-day bonus cycle repeats while your streak grows. Missing a day restarts at Day 1; earned gifts stay yours. Claim shows the free coin amount. Watch Ad shows the doubled total before you claim, or the extra coins afterward. One optional completed ad doubles that day's gift, including its streak coins and booster, once per day. Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD STARS. Winning a replay earns gold. Improving your best rating also awards one Build Star per new star. Matching or falling below your best adds no Build Stars. Build stages cost 4, 6 and 10 Build Stars. After five first wins, the keeper counts your saved balance and covers only missing Build Stars, once per chapter. Higher ratings still earn their difference. Gold coins are separate. After a win, look for the next building you can fund. Tap its name when it is ready. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate.",
     "category": "Worlds & quests"
   },
   {
@@ -246,7 +246,7 @@
   },
   {
     "title": "DAILY DISCOVERY",
-    "body": "Open Discovery beside Wheel and Slots. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for missing pieces, changed shapes, counts and small object details. All nine locations rotate before one repeats. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
+    "body": "Complete three fresh scenes in the first realm to collect Letters from Mara. Read them here under Bonus. Open Discovery beside Wheel and Slots. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for missing pieces, changed shapes, counts and small object details. All nine locations rotate before one repeats. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
     "category": "Bonus games"
   },
   {
@@ -316,12 +316,12 @@
   },
   {
     "title": "BUILD & FOLLOW THE STORY",
-    "body": "Win puzzles to earn Build Coins, then restore the next stage of a world project. Your chapter route supplies relic designs for the project. Choose a design for each stage and look for your placed relic at the worksite. Tap a building on My Map to focus on its actual parcel. The dock shows its three saved stages, cost and purpose. Build there, watch it assemble, then close the dock to explore the same map.",
+    "body": "Win puzzles to earn Build Stars, then restore the next stage of a world project. Your chapter route supplies relic designs for the project. Choose a design for each stage and look for your placed relic at the worksite. Tap a building on My Map to focus on its actual parcel. The dock shows its three saved stages, cost and purpose. Build there, watch it assemble, then close the dock to explore the same map. Tap to find your next worksite.",
     "category": "Navigation guide"
   },
   {
     "title": "READ PIP'S JOURNAL",
-    "body": "Open My Story and read the chapter. At the fork, choose one of four destinations. Gold routes show a coin fare. Mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
+    "body": "Open My Story and read the chapter. At the fork, choose one of four destinations. Gold routes show a coin fare. From the opening chapter, mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
     "category": "Navigation guide"
   },
   {
@@ -376,7 +376,7 @@
   },
   {
     "title": "CLAIM YOUR DAILY GIFT",
-    "body": "Open the daily gift to see today's free reward and tomorrow's preview. Claim it once per local calendar day.",
+    "body": "Use Claim Gift in the bottom navigation to see your daily reward and seven-day streak bonuses. Claim once per local calendar day. Consecutive days add more coins; missing a day restarts the bonus cycle. The free gift needs no ad. One optional completed ad doubles the gift, including streak coins and its booster, once per day.",
     "category": "Navigation guide"
   },
   {
