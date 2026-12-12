@@ -284,7 +284,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .realm-edition .keeper-cover{border-bottom:2px solid var(--ink)}
 .realm-edition .comic-shop{grid-template-columns:repeat(3,minmax(0,1fr))}
 .realm-edition .story-cover>div{border:2px solid var(--ink);box-shadow:2px 3px var(--ink)}
-#comic-preview{padding:clamp(14px,2.7vw,32px);border:3px solid var(--ink);background:#fff1cb;box-shadow:3px 5px var(--ink);border-radius:22px;scroll-margin-top:100px;margin:32px auto}
+#comic-preview{padding:clamp(14px,2.7vw,32px);border:3px solid var(--ink);background:#fff1cb;box-shadow:3px 5px var(--ink);border-radius:22px;scroll-margin-top:12px;margin:32px auto}
 #comic-preview:focus{outline:0}
 #comic-preview h3{margin:8px 0;font-size:clamp(28px,3.1vw,44px)}
 #comic-preview .story-shots{margin:15px 0;align-items:start}
