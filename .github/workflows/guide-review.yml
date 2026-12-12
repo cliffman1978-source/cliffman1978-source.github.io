@@ -1,0 +1,97 @@
+name: Check the illustrated player guide
+on:
+  workflow_dispatch:
+  push:
+    branches: [pips-adventure-updates]
+    paths: ['.github/workflows/guide-review.yml']
+permissions:
+  contents: read
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test navigation, stories and phone layouts in Chrome
+        run: |
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.55.0
+          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/guide-server.log 2>&1 &
+          trap 'kill "$!" || true' EXIT
+          export NODE_PATH="$RUNNER_TEMP/node_modules"
+          export GUIDE_BROWSER="$(command -v google-chrome)"
+          node <<'NODE'
+          const {chromium}=require('playwright-core');
+          const assert=require('node:assert/strict');
+          (async()=>{
+            const browser=await chromium.launch({executablePath:process.env.GUIDE_BROWSER});
+            const issues=new Set();
+            const base='http://127.0.0.1:8080/';
+            try {
+              for (const width of [1280,390,768,320]) {
+                const page=await browser.newPage({viewport:{width,height:width===1280?860:844},reducedMotion:'reduce'});
+                page.setDefaultTimeout(6000);
+                await page.route('**/*',r=>r.request().url().startsWith(base)?r.continue():r.abort());
+                page.on('pageerror',e=>issues.add(e.message));
+                page.on('response',r=>{if(r.status()>=400)issues.add(r.status()+' '+r.url());});
+                await page.goto(base);
+                await page.evaluate(()=>document.fonts.ready);
+                const snap=async name=>{
+                  if(width===768 || width===320 || (width===1280 && !['home','choice'].includes(name)))return;
+                  const img=await page.screenshot({type:'jpeg',quality:75});
+                  console.log('GUIDE_IMAGE '+name+'-'+width+' '+img.toString('base64'));
+                };
+                const fit=async id=>{
+                  const w=await page.evaluate(()=>document.documentElement.scrollWidth);
+                  if(w>width+1)issues.add(id+' spills out to '+w+' px at '+width+' px');
+                };
+                await fit('home');await snap('home');
+                await page.locator('.hero-actions a[href="#comic-preview"]').click();
+                await page.waitForSelector('#comic-preview:visible');
+                await page.waitForFunction(()=>{const y=document.querySelector('#comic-preview').getBoundingClientRect().top;return y>=0 && y<150});
+                await snap('choice');
+                const endings=page.locator('[name="bridge-ending"]');
+                assert.equal(await endings.count(),2);
+                for(const n of [0,1]){
+                  const d=endings.nth(n);
+                  await d.locator('summary').click();
+                  await d.locator('img').evaluate(img=>img.decode());
+                  assert.equal(await page.locator('[name="bridge-ending"][open]').count(),1);
+                  assert.ok(await d.locator('figcaption').isVisible());
+                }
+                await fit('endings');
+                for (const id of ['guide','friends','navigation','start','puzzles','hints','bonus','journal','support','story','explore']){
+                  await page.evaluate(id=>{location.hash=id},id);
+                  await page.waitForSelector('#'+id+':visible');
+                  await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
+                  await fit(id);
+                  if(['guide','navigation','journal','puzzles'].includes(id))await snap(id);
+                  if(id==='guide'){
+                    await page.locator('#guide-search').fill('keepsakes');
+                    await page.waitForSelector('#keepsakes:visible');
+                    await page.locator('#keepsakes>summary').click();
+                    assert.ok(await page.locator('#keepsakes[open]').isVisible());
+                  }
+                  if(id==='friends')assert.equal(await page.locator('.cast-entry').count(),50);
+                  if(id==='start'){
+                    const build=page.locator('#tour-build .zoom-shot');
+                    assert.equal(await build.getAttribute('href'),'assets/comics/build.webp');
+                    await build.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+                    await page.waitForFunction(()=>{
+                      const img=document.querySelector('#tour-build .zoom-shot img');
+                      return img.complete && img.naturalWidth>0;
+                    });
+                    await snap('build');
+                  }
+                }
+                const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
+                assert.equal(screens,19);
+                await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>i.hasAttribute('src')).map(i=>{i.loading='eager';return i.decode()}))});
+                console.log('All sections, images, 50 friends, search and both endings checked at '+width+' px');
+                await page.close();
+              }
+              assert.deepEqual([...issues],[]);
+            } finally {await browser.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          NODE

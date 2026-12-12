@@ -7,7 +7,7 @@ const images=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function asset(key){const path=key.includes('/')||key.endsWith('.webp')?key:'icons/'+key.toLowerCase()+'.webp';if(!images.has(path)){const i=new Image();i.src='assets/'+path+(path.startsWith('icons/')?'?v=realm-art-2':'');images.set(path,i);}return images.get(path);}
 const clamp=v=>Math.max(0,Math.min(1,v)), smooth=(a,b,t)=>{const v=clamp((t-a)/(b-a));return v*v*(3-2*v);}, lerp=(a,b,t)=>a+(b-a)*t;
 function render(canvas,kind,time){const c=canvas.getContext('2d');c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,300,160);const t=time%5,a=smooth(1,2.5,t);
-function text(s,x,y,size=12,color='#23483e'){c.fillStyle=color;c.font='600 '+size+'px system-ui,sans-serif';c.textAlign='center';c.fillText(s,x,y);}
+function text(s,x,y,size=12,color='#203954'){c.fillStyle=color;c.font='800 '+size+'px RealmNunito,system-ui,sans-serif';c.textAlign='center';c.fillText(s,x,y,Math.max(1,2*Math.min(x,300-x)-4));}
 function line(x,y,X,Y,color='#b38e44',w=2){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=w;c.stroke();}
 function circle(x,y,r,fill,stroke){c.beginPath();c.arc(x,y,Math.max(.01,r),0,TAU);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke();}}
 function box(x,y,w,h,color='#fff7df',stroke='#c8b47c'){c.beginPath();c.roundRect(x,y,w,h,6);c.fillStyle=color;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=1.5;c.stroke();}}
@@ -21,12 +21,18 @@ function gem(x,y,color,r=13){
  const side=sheet.naturalWidth/5;
  c.drawImage(sheet,(color%5)*side,0,side,sheet.naturalHeight,x-r,y-r,2*r,2*r);
 }
-function scene(name,x,y,w,h){
- const picture=asset('realm-update/'+name+'.webp');
- if(!picture.complete||!picture.naturalWidth)return;
- const scale=Math.min(w/picture.naturalWidth,h/picture.naturalHeight);
- const width=picture.naturalWidth*scale,height=picture.naturalHeight*scale;
- c.drawImage(picture,x+(w-width)/2,y+(h-height)/2,width,height);
+// The phone and the panel use the same illustrations as the Android chapter.
+function scene(name,tile){
+ const atlas=asset('comics/picnic.webp'),phone=asset('comics/'+name+'.webp');
+ const x=37,y=6,w=178,h=119;
+ box(x-2,y-2,w+4,h+4,'#203954','#203954');
+ if(atlas.complete&&atlas.naturalWidth){
+   const sw=atlas.naturalWidth/4,sh=atlas.naturalHeight/4;
+   c.drawImage(atlas,(tile%4)*sw+4,Math.floor(tile/4)*sh+4,sw-8,sh-8,x,y,w,h);
+ }
+ const offset=Math.sin(time*2.5)*1.5;
+ box(220,4+offset,59,123,'#fff6de','#203954');
+ if(phone.complete&&phone.naturalWidth)c.drawImage(phone,222,6+offset,55,119);
 }
 function burst(x,y,r){for(let i=0;i<10;i++){const k=i*TAU/10+time;circle(x+Math.cos(k)*r,y+Math.sin(k)*r,2,'#dca937');}}
 function puzzle(mode){let grid=[[0,3,0],[3,0,2],[2,4,1]],start=[1,1],end=[1,0],group=[];
@@ -85,13 +91,13 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='LIFE'){for(let i=0;i<3;i++){circle(90+i*60,75,24,'#c6d8d2');if(i<2||a>.5)icon('LIFE',90+i*60,75,23);}if(a>.5)burst(210,75,30);text('CLAIM A SAVED LIFE',150,146,11);
 }else if(kind.startsWith('DIFFICULTY:')){const rank=kind.endsWith('ALL')?Math.floor(time/1.5)%6-1:+kind.split(':')[1];badge(rank);text(['VERY EASY · FLOWER','EASY · CIRCLE','MEDIUM · CLIPPED SQUARE','HARD · DIAMOND','EXTREME · HEXAGON','LEGENDARY · STAR'][rank+1],150,139,11);
 }else if(kind==='MAP'){
- scene('map',4,4,292,126);
+ scene(a<.6?'map':'trail',a<.6?0:8);
  text(a<.6?'OPEN MY MAP':'TAP A PARCEL OR OPEN THE TRAIL',150,149,11);
 }else if(kind==='FORK'){
- scene('story-routes',4,3,292,125);
- text(t<2.5?'CHECK THE GOLD FARE OR AD COUNT':'CHOOSE A ROUTE FOR FIVE LEVELS',150,146,11);
+ scene(t<2.5?'address':'choices',t<2.5?0:1);
+ text(t<2.5?'PICK A PATH FOR FIVE PUZZLES':'CHECK THE GOLD AND PICK AN ENDING',150,146,11);
 }else if(kind==='DETAIL'){
- scene('hero',0,0,300,128);
+ scene('build',t<2.3?4:10);
  text(t<2.3?'CHOOSE A LANDMARK DESIGN':'FOLLOW THE PLACEMENT PROMPT',150,149,11);
 }else if(kind==='SHOP'){icon('COINS',50,68,27);icon('HAMMER',250,68,27);box(103,48,94,38,'#f8d879');text('BUY',150,73,16);pointer(177,77);text('CHECK PRICE → CONFIRM → INVENTORY',150,141,10);
 }else if(kind==='PAIRS'){
@@ -143,12 +149,12 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  text(t<2.5?'TAP THE WHEEL TO SPIN':'THE POINTER STOPS ON 50 COINS',150,147,11);
 }else if(kind==='TOKEN'){icon('WHEEL',51,70,26);arrow([[89,70],[124,70]]);icon('INVENTORY',161,70,29);arrow([[199,70],[222,70]]);icon('WHEEL',253,70,24);text('SAVED TOKEN → INVENTORY → REPLAY',150,143,10);
 }else if(kind==='BUILD'){
- scene('map',4,3,292,125);
+ scene(a<.6?'map':'build',a<.6?8:13);
  const stage=Math.min(2,Math.floor(a*2.99));
  text(['FOUNDATION · 4 BUILD STARS','FRAMEWORK · 6 BUILD STARS','FINISH · 10 BUILD STARS'][stage],150,149,11);
 }else if(kind==='INVENTORY'){['HAMMER','RAINBOW','LIFE','WHEEL','DISCOVERY','PAIRS'].forEach((k,i)=>{const x=77+(i%3)*73,y=45+Math.floor(i/3)*65;box(x-28,y-26,56,54);icon(k,x,y,23);});text('BOOSTERS & LIVES · TOKENS',150,151,10);
 }else if(kind==='SETTINGS'){icon('SETTINGS',48,77,28);for(let i=0;i<2;i++){const y=52+i*53;text(i?'EFFECTS':'MUSIC',176,y-12,11);line(105,y+4,256,y+4,'#a5bcb0',6);circle(lerp(130,220,i?1-a:a),y+4,8,'#dbac4d','#9f7d38');}}
-else if(kind==='JOURNAL'){scene('story',4,3,292,126);text(t<2.5?'OPEN MY STORY':'REVISIT YOUR CHAPTER NOTES',150,148,11);
+else if(kind==='JOURNAL'){scene(t<2.5?'address':'choices',t<2.5?0:10);text(t<2.5?'OPEN CHOOSE YOUR OWN ADVENTURE':'REVISIT YOUR CHAPTER NOTES',150,148,11);
 }else if(kind==='DAILY'){icon('GIFT',95,74,32);arrow([[140,74],[182,74]]);icon('COINS',230,74,24+a*5);if(a>.9)burst(230,74,35);text('CLAIM TODAY’S FREE GIFT',150,148,11);
 }else if(kind==='GIFT'){icon('WATCH',65,70,31);arrow([[110,70],[185,70]]);icon('GIFT',235,70,28+a*5);text('COMPLETE THE REQUIRED ADS → CLAIM',150,145,10);
 }else{icon('BOOK',55,65,28);box(105,38,170,60);text('TAP TO OPEN',190,70,15);pointer(200,86);text('BACK RETURNS YOU SAFELY',150,144,11);}
