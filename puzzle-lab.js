@@ -6,7 +6,7 @@
   const pieces = lab.querySelector('#practice-pieces');
   const board = lab.querySelector('.practice-board');
   const feedback = lab.querySelector('[role="status"]');
-  const gems = ['Blue flower', 'Red flower', 'Green flower', 'Yellow flower', 'Purple flower'];
+  const gems = ['Blue diamond', 'Red heart', 'Green leaf', 'Yellow star', 'Purple crystal'];
   // In-game WorldGameplayArt.portrait_name(16, kind) for kinds 0 through 4.
   const characters = ['Lyra', 'Sami', 'Hazel', 'Plume', 'Tavi'];
   const usesFaces = () => pieces.value === 'characters';
@@ -14,7 +14,7 @@
     if (!usesFaces()) return words;
     return words.replaceAll('power gems','powers').replaceAll('power gem','power')
       .replaceAll('same-colour gems','matching faces').replaceAll('of its colour','matching faces')
-      .replaceAll('one colour','one character').replace(/gems|flowers/g,'faces').replace(/gem/g,'face')
+      .replaceAll('one colour','one character').replace(/gems/g,'faces').replace(/gem/g,'face')
       .replace(/Gems|Flowers/g,'Faces');
   }
   function voiceFile(cue) {
@@ -26,16 +26,16 @@
   const speechButtons = [...lab.querySelectorAll('[data-cue]')];
   const speakCorrect = lab.querySelector('#speak-correct');
   const confirmationLines = {
-    "swap": "That's it! Your swap lined up matching flowers.",
-    "tap_groups": "You found a group! Those flowers connect along their edges.",
-    "diagonal_swap": "A lovely match! Your swap brought the flowers into a straight line.",
-    "cross_gather": "Right on target! Follow the matching flowers straight out from your tap.",
+    "swap": "That's it! Your swap lined up matching gems.",
+    "tap_groups": "You found a group! Those gems connect along their edges.",
+    "diagonal_swap": "A lovely match! Your swap brought the gems into a straight line.",
+    "cross_gather": "Right on target! Follow the matching gems straight out from your tap.",
     "rising_tides": "Lovely move! You made a match. New gems can rise into those spaces.",
-    "row_shift": "There it is! Sliding the whole row brought the flowers into line.",
-    "column_shift": "You found it! Shifting the column lined up the matching flowers.",
-    "star_hop": "Beautiful hop! Your L-shaped swap made a straight line of flowers.",
-    "diagonal_groups": "Those flowers belong together! In this puzzle, corners count too.",
-    "bloom_groups": "A blooming match! You joined at least three flowers along their edges."
+    "row_shift": "There it is! Sliding the whole row brought the gems into line.",
+    "column_shift": "You found it! Shifting the column lined up the matching gems.",
+    "star_hop": "Beautiful hop! Your L-shaped swap made a straight line of gems.",
+    "diagonal_groups": "Those gems belong together! In this puzzle, corners count too.",
+    "bloom_groups": "A blooming match! You joined at least three gems along their edges."
 };
   try { speakCorrect.checked = localStorage.getItem('pip-workshop-speak-correct') !== 'off'; } catch {}
   speakCorrect.addEventListener('change', () => {

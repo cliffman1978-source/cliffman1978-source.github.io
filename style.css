@@ -45,7 +45,7 @@
 
 .practice-board{background:#294f67;gap:4px;position:relative}
 .practice-board button{padding:4px;display:grid;place-items:center;position:relative;overflow:visible;background:linear-gradient(#709db0,#466e84);border-color:#91bac5;box-shadow:inset 0 -3px 0 #32526a}
-.practice-gem{display:block;width:90%;aspect-ratio:1;background:url('assets/workshop/sunflower-gems.webp') left center / 500% 100% no-repeat;filter:drop-shadow(0 3px 1px #112a4380);pointer-events:none}
+.practice-gem{display:block;width:90%;aspect-ratio:1;background:url('assets/workshop/keepsake-gems.webp') left center / 500% 100% no-repeat;filter:drop-shadow(0 3px 1px #112a4380);pointer-events:none}
 .practice-board [data-gem="1"] .practice-gem{background-position-x:25%}.practice-board [data-gem="2"] .practice-gem{background-position-x:50%}.practice-board [data-gem="3"] .practice-gem{background-position-x:75%}.practice-board [data-gem="4"] .practice-gem{background-position-x:100%}
 .practice-board button.target{outline:3px solid #ffcf51;outline-offset:-5px}
 .practice-board button.chosen,.practice-board button.hinted{box-shadow:inset 0 0 0 3px white}
@@ -139,7 +139,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .tip-picture>div{display:flex;gap:clamp(8px,1vw,18px);align-items:center;justify-content:center;min-height:145px}
 .tip-board{display:grid;grid-template-columns:repeat(3,1fr);width:clamp(84px,8vw,108px);gap:2px;padding:4px;border:2px solid #ccad6f;border-radius:9px;background:#254d53}
 .tip-board .tile{position:relative;display:block;aspect-ratio:1;background:#476c70;border-radius:4px}
-.tip-board .tile::after{content:'';position:absolute;inset:0;background:url('assets/workshop/sunflower-gems.webp') left center / 500% 100% no-repeat}
+.tip-board .tile::after{content:'';position:absolute;inset:0;background:url('assets/workshop/keepsake-gems.webp') left center / 500% 100% no-repeat}
 .tip-board .green::after{background-position-x:50%}.tip-board .gold::after{background-position-x:75%}.tip-board .purple::after{background-position-x:100%}
 .tip-board .ice{background:#a9e8fc;box-shadow:inset 0 0 0 2px #effaff}.tip-board .crate{border:2px solid #82532f;background:repeating-linear-gradient(0deg,#c98752 0 5px,#955e37 5px 7px)}.tip-board .crate::after{inset:0;background:linear-gradient(45deg,transparent 40%,#e5ae74 42% 54%,transparent 56%)}.tip-board .blank::after{background:none}
 .tip-target{display:grid;justify-items:center;padding:9px 14px;background:#fff7df;border:2px solid #caac6b;border-radius:12px;color:#214847;font-weight:750}.tip-target img{width:42px}.tip-bomb{width:52px}.tip-arrow{font-size:24px;font-weight:bold;color:#60496c}
