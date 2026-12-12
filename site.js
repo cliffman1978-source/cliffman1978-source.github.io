@@ -210,9 +210,9 @@ castSearch.addEventListener('input', () => {
   const query = castSearch.value.trim().toLocaleLowerCase();
   let count = 0;
   for (const card of castCards) {
-    card.hidden = !card.textContent.toLocaleLowerCase().includes(query);
+    card.hidden = !(card.textContent + ' ' + (card.dataset.previous || '')).toLocaleLowerCase().includes(query);
     if (!card.hidden) count++;
   }
-  document.querySelector('#cast-count').textContent = count === 1 ? '1 realm keeper' : count + ' realm keepers';
+  document.querySelector('#cast-count').textContent = count === 1 ? '1 local guide' : count + ' local guides';
 });
 
