@@ -74,7 +74,16 @@ jobs:
                     assert.ok(await page.locator('#keepsakes[open]').isVisible());
                   }
                   if(id==='friends')assert.equal(await page.locator('.cast-entry').count(),50);
+                  if(id==='start'){
+                    const build=page.locator('#tour-build .zoom-shot');
+                    assert.equal(await build.getAttribute('href'),'assets/comics/build.webp');
+                    await build.locator('img').evaluate(img=>img.decode());
+                    await build.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+                    await snap('build');
+                  }
                 }
+                const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
+                assert.equal(screens,19);
                 await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>i.hasAttribute('src')).map(i=>{i.loading='eager';return i.decode()}))});
                 console.log('All sections, images, 50 friends, search and both endings checked at '+width+' px');
                 await page.close();
