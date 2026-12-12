@@ -86,7 +86,8 @@
     }
     for (const player of all('audio, video')) if (!player.paused && player.parentElement.closest('[hidden]')) player.pause();
     requestAnimationFrame(()=>{
-      if(target?.classList.contains('lesson') || id==='explore' || id==='chapter-one' || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
+      if(id==='comic-preview') { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
+      else if(target?.classList.contains('lesson') || id==='explore' || id==='chapter-one' || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
       else if(!panels.includes(target)) window.scrollTo({top:0,behavior:'instant'});
     });
   }

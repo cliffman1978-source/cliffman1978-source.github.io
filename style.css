@@ -225,3 +225,106 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .picnic-preview{display:flex;align-items:center;gap:clamp(1rem,4vw,3rem);margin-bottom:1.5rem}
 .picnic-waffles{flex:0 0 clamp(130px,19vw,205px);aspect-ratio:1;background:url("assets/waffles.webp") left top/200% 200% no-repeat}
 @media(max-width:600px){.picnic-preview{display:block}.picnic-waffles{width:134px;margin:auto}}
+
+/* Comic edition. Same typefaces, ink, paper and action colours as the game. */
+@font-face{font-family:Baloo;src:url('assets/type/Baloo2.ttf') format('truetype');font-weight:400 800;font-display:swap}
+.realm-edition{--ink:#203954;--plum:#5a324c;--green:#126364;--paper:#fff8e6;--mint:#a8ecdc;--gold:#ffd067;--line:#af98a5;color:var(--ink);background:#fffaf0;font-weight:550}
+.realm-edition :is(h1,h2,h3,h4,.brand,.footer-brand,.button,.site-menu summary,.chapter-example summary,.bonus-choice,.lesson summary strong,.filter),.realm-edition .header .brand,.realm-edition .realm-gallery figcaption{font-family:Baloo,RealmNunito,system-ui,sans-serif;font-weight:760;line-height:1.1;color:var(--ink)}
+.realm-edition h2{letter-spacing:-.025em}
+.realm-edition .header{background:#fff6dc;border-bottom:2px solid var(--ink)}
+.realm-edition .header .brand{font-size:clamp(20px,2.4vw,28px);letter-spacing:-.025em}
+.realm-edition .header .brand small{letter-spacing:.14em;color:var(--plum)}
+.realm-edition .header a{font-weight:800;color:var(--ink)}
+.realm-edition .header :is(a:hover,a[aria-current]){color:#97335b}
+.realm-edition .site-menu>summary,.realm-edition .button,.realm-edition .filter,.realm-edition .bonus-choice,.realm-edition .demo-controls button,.realm-edition .practice-actions button,.realm-edition .tip-actions button{
+ background:var(--mint);border:2px solid var(--ink);border-radius:15px;box-shadow:0 3px var(--ink),inset 0 3px #ffffff8c;color:var(--ink);font-size:1rem;font-weight:800;min-height:44px;transition:transform .15s ease,box-shadow .15s ease
+}
+.realm-edition .site-menu>summary,.realm-edition .button.gold,.realm-edition .filter[aria-pressed=true],.realm-edition .bonus-choice[aria-current=true],.realm-edition .bonus-practice .demo-controls button{background:var(--gold);color:var(--ink);border-color:var(--ink)}
+.realm-edition .button.cream{background:var(--mint);color:var(--ink)}
+.realm-edition .hero-actions .button{font-size:1.15rem;padding:12px 18px}
+.realm-edition :is(.button,button:not(:disabled),.bonus-choice,.site-menu>summary):active{transform:translateY(2px);box-shadow:none}
+.realm-edition :focus-visible{outline:3px solid #8e3267;outline-offset:4px}
+.realm-edition .realm-hero{
+ max-width:1260px;margin:clamp(14px,3.4vw,50px) auto 0;border:none;background:none;box-shadow:none;border-radius:0;overflow:visible;
+ width:min(94%,1260px);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:clamp(18px,3.6vw,46px)
+}
+.realm-edition .realm-intro{padding:clamp(8px,2vw,26px) 0 clamp(8px,2vw,26px) clamp(4px,1.8vw,22px)}
+.realm-edition .edition-label,.realm-edition .story-kicker{font-size:.85rem;font-weight:870;letter-spacing:.06em;color:#8a305b}
+.realm-edition .realm-intro h1{font-size:clamp(50px,7.4vw,100px);line-height:.88;letter-spacing:-.048em;font-weight:800;margin:.19em 0 .24em}
+.realm-edition .realm-intro h1 em{color:#087e78;text-shadow:0 .042em #baf2d7}
+.realm-edition .hero-deck{line-height:1.4;font-size:clamp(17px,1.49vw,21px);font-weight:675}
+.realm-edition .realm-intro small{font-size:.92rem}
+.picnic-cover,.journal-comic{isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:clamp(7px,.85vw,13px);padding:clamp(6px,.9vw,13px);border:3px solid var(--ink);border-radius:20px;box-shadow:4px 6px 0 var(--ink);background:#fffdf5;transform:rotate(1.2deg)}
+.journal-comic{grid-template-columns:repeat(3,minmax(0,1fr));transform:none;margin:22px 0 30px}
+.strip-frame{position:relative;isolation:isolate;aspect-ratio:1.34;overflow:hidden;border:3px solid var(--ink);border-radius:9px;background:#ffdc77}
+.strip-frame span{display:block;position:absolute;inset:0;overflow:hidden;z-index:-1}
+.strip-frame span::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:114%;aspect-ratio:1.5;background-image:url("assets/comics/picnic.webp");background-size:410% 410%;background-position:calc(.4% + var(--col,0)*33.07%) calc(.4% + var(--row,0)*33.07%)}
+.nibble{grid-column:1/-1;aspect-ratio:1.99}
+.nibble span::before{width:100%;top:57%}
+.jam{--row:2}.flight{--row:2;--col:2}.candy{--row:1}.soup{--row:1;--col:3}.lemon{--row:3;--col:2}
+.strip-frame b{position:absolute;bottom:4%;left:3.5%;max-width:94%;text-align:center;padding:.3em .68em;background:#fffdf5;border:2px solid var(--ink);box-shadow:1px 2px var(--ink);border-radius:18px 18px 18px 3px;font:760 clamp(14px,1.4vw,20px)/1.05 Baloo,RealmNunito,sans-serif;transform:rotate(-2deg)}
+.nibble b{left:auto;right:3%;bottom:5%;background:var(--gold);font-size:clamp(18px,2vw,28px)}
+.realm-edition .release-highlights,.realm-edition .story-cover,.realm-edition .tour-cover,.realm-edition .support,.realm-edition .guide-tools,.realm-edition #puzzle-practice{border:2px solid var(--ink);box-shadow:0 4px var(--ink);border-radius:22px}
+.realm-edition .release-highlights,.realm-edition .tour-cover,.realm-edition .support{margin-top:.2rem;background:radial-gradient(circle,#136b7d10 1.2px,transparent 1.5px) 0 0/10px 10px,#d8f7ec;color:var(--ink)}
+.realm-edition .release-highlights h2{font-size:clamp(29px,3vw,42px)}
+.realm-edition .trail-strip,.realm-edition .guide-tools,.realm-edition #puzzle-practice{background:#ffe9a7;color:var(--ink)}
+.realm-edition :is(.game-shot,.cast-entry,.realm-feature,.realm-gallery figure,.lesson,.lesson[open],.guide-demo,.tip-card,.bonus-practice,.navigation-list>div,.chapter-example){border:2px solid var(--ink);box-shadow:1px 3px var(--ink);background:#fff8e6;color:var(--ink);border-radius:17px}
+.realm-edition .cast-entry:nth-child(3n+1),.realm-edition .navigation-list>div:nth-child(3n+1){background:#dcf6ee}
+.realm-edition .cast-entry:nth-child(3n+2),.realm-edition .navigation-list>div:nth-child(3n+2){background:#ffe6de}
+.realm-edition .lesson[open] summary,.realm-edition .chapter-example>summary{background:var(--mint);color:var(--ink);border-radius:14px}
+.realm-edition .chapter-example>summary{cursor:pointer;min-height:48px;padding:14px;font-size:clamp(17px,1.8vw,23px)}
+.realm-edition .chapter-example[open]>summary{background:var(--gold)}
+.realm-edition .chapter-example{padding:6px;margin:1.25rem 0}
+.realm-edition .chapter-example>p{margin:1em}
+.realm-edition .chapter-example .game-shot{margin-top:10px}
+.realm-edition .lesson-body,.realm-edition .guide-demo figcaption,.realm-edition .game-shot figcaption{color:var(--ink);font-size:1rem;line-height:1.5}
+.realm-edition .game-shot img[src*="/comics/"],.realm-edition .zoom-shot>img[src*="/comics/"]{display:block;max-height:none;width:100%;height:clamp(320px,38vw,500px);object-fit:contain;background:radial-gradient(circle,#33588716 1px,transparent 1.4px) 0 0/9px 9px,#dff4f3}
+.realm-edition .bonus-description .zoom-shot>img[src*="/comics/"]{height:360px;border-radius:14px;margin-bottom:1rem}.zoom-shot{display:block;cursor:zoom-in}
+.realm-edition .realm-feature>img{object-fit:cover;object-position:50% 44%;border-bottom:2px solid var(--ink)}
+.realm-edition .keeper-cover{border-bottom:2px solid var(--ink)}
+.realm-edition .comic-shop{grid-template-columns:repeat(3,minmax(0,1fr))}
+.realm-edition .story-cover>div{border:2px solid var(--ink);box-shadow:2px 3px var(--ink)}
+#comic-preview{padding:clamp(14px,2.7vw,32px);border:3px solid var(--ink);background:#fff1cb;box-shadow:3px 5px var(--ink);border-radius:22px;scroll-margin-top:100px;margin:32px auto}
+#comic-preview:focus{outline:0}
+#comic-preview h3{margin:8px 0;font-size:clamp(28px,3.1vw,44px)}
+#comic-preview .story-shots{margin:15px 0;align-items:start}
+#comic-preview .chapter-example{margin:0}
+#comic-preview .chapter-example:nth-child(2):not([open]) summary{background:#ffd7df}
+.realm-edition footer{background:#203954}
+.realm-edition footer :is(.footer-brand,h2,h3,a){color:var(--paper)}
+@media(prefers-reduced-motion:no-preference){
+ .nibble b{animation:pop-in .5s .18s both}
+ .jam b{animation:pop-in .5s .52s both}
+ .flight b{animation:pop-in .5s .86s both}
+ .picnic-waffles{animation:duck-bob 2.3s ease-in-out 2}
+ .realm-feature,.cast-art{transition:transform .18s ease}
+ .cast-entry:hover .cast-art,.realm-feature:hover{transform:translateY(-4px)}
+}
+@keyframes pop-in{0%{opacity:0;transform:translateY(.3em) scale(.67)}70%{transform:rotate(-3deg) scale(1.04)}100%{opacity:1;transform:rotate(-2deg)}}
+@keyframes duck-bob{50%{transform:translateY(-6px) rotate(4deg)}}
+@media(max-width:900px){
+ .realm-edition .nav-shortcuts{display:none}
+ .realm-edition .hero-actions{flex-wrap:wrap}
+ .realm-edition .realm-hero{grid-template-columns:1fr;max-width:640px}
+ .realm-edition .realm-intro{padding:12px}
+ .realm-edition .realm-intro h1{font-size:clamp(40px,10.6vw,74px)}
+ .realm-edition .realm-intro h1 br{display:none}
+ .picnic-cover{transform:none;box-shadow:2px 4px var(--ink)}
+ .realm-edition .comic-shop,.realm-edition .feature-grid{grid-template-columns:1fr}
+ .realm-edition .realm-feature>img{height:215px}
+ .realm-edition .hero-actions{gap:12px}
+ .realm-edition .hero-actions .button{font-size:1.03rem;padding:11px}
+}
+@media(max-width:640px){
+ .journal-comic{grid-template-columns:1fr}
+ .realm-edition .map-spread,.realm-edition .story-shots{grid-template-columns:1fr}
+ .realm-edition .header{justify-content:space-between}
+ .realm-edition .section{padding-inline:16px}
+ .strip-frame b{font-size:clamp(12px,3.4vw,17px)}
+ .nibble b{font-size:clamp(17px,4.7vw,22px)}
+ .realm-edition .strip-frame{border-width:2px}
+ .realm-edition .brand img{width:40px;height:40px}
+ .realm-edition .realm-intro small{font-size:.86rem}
+ #comic-preview .game-shot img{height:clamp(330px,107vw,460px)}
+ #comic-preview .story-shots{gap:15px}
+}
