@@ -14,9 +14,9 @@ function box(x,y,w,h,color='#fff7df',stroke='#c8b47c'){c.beginPath();c.roundRect
 function icon(key,x,y,r=25){const i=asset(key);if(i.complete&&i.naturalWidth){const s=2*r/Math.max(i.naturalWidth,i.naturalHeight);c.drawImage(i,x-i.naturalWidth*s/2,y-i.naturalHeight*s/2,i.naturalWidth*s,i.naturalHeight*s);}}
 function arrow(points){c.lineJoin='round';c.lineCap='round';for(const [color,w] of [['#334e49',5],['#ffe49a',2]]){c.strokeStyle=color;c.lineWidth=w;c.beginPath();points.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.stroke();const b=points.at(-1),a=points.at(-2),ang=Math.atan2(b[1]-a[1],b[0]-a[0]);for(const k of [-1,1])line(b[0],b[1],b[0]-9*Math.cos(ang+k*.55),b[1]-9*Math.sin(ang+k*.55),color,w);}}
 function pointer(x,y){circle(x,y,5,'#fff8d4','#b68026');circle(x,y,8+(time%1)*4,null,'#d5ad57');}
-// The same five Sunflower Valley pieces used on the practice board.
+// The same five sculpted gems used on the practice board.
 function gem(x,y,color,r=13){
- const sheet=asset('workshop/sunflower-gems.webp');
+ const sheet=asset('workshop/keepsake-gems.webp');
  if(r<.2||!sheet.complete||!sheet.naturalWidth)return;
  const side=sheet.naturalWidth/5;
  c.drawImage(sheet,(color%5)*side,0,side,sheet.naturalHeight,x-r,y-r,2*r,2*r);

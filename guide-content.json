@@ -21,7 +21,7 @@
   },
   {
     "title": "YOUR MISSION",
-    "body": "Read the opening quest briefing. Tap the goal panel to review it. Watch the counters below the board. Complete every goal before your moves or time run out. After two failed attempts on the same unbeaten level, read the tip on the retry screen. On desktop and in the Android trial, first attempts cost 5 coins on levels 1–20, 10 on 21–100, 20 on 101–250 and 50 from level 251. Retrying an unbeaten level costs double. Cleared levels show their own replay price. An eligible player can watch one available ad for a replay pass. Opening the briefing is free.",
+    "body": "Read the opening quest briefing. Tap the goal panel to review it. Watch the counters in the goal panel as you play. Complete every goal before your moves or time run out. After two failed attempts on the same unbeaten level, read the tip on the retry screen. On desktop and in the Android trial, first attempts cost 5 coins on levels 1–20, 10 on 21–100, 20 on 101–250 and 50 from level 251. Retrying an unbeaten level costs double. Cleared levels show their own replay price. An eligible player can watch one available ad for a replay pass. Opening the briefing is free.",
     "category": "Getting started"
   },
   {
@@ -201,12 +201,17 @@
   },
   {
     "title": "MAP & STORY",
-    "body": "Welcome back shows your next puzzle or an affordable landmark. Build Now opens the worksite for you to confirm. Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. Pick any unlocked trail number and tap Play. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
+    "body": "Welcome back shows your next puzzle or an affordable landmark. Build Now opens the worksite for you to confirm. Open Menu → Worlds → My World Map to explore all 50 realms. My Map returns to your current town; Quests opens your tasks and unclaimed rewards. A padlock marks a locked realm. Tap it to see how many puzzles remain. Open Level Trail and tap an unlocked number to see its puzzle briefing. Find Pip takes you back to your place. After level 10, one puzzle per ten uses portraits. Match identical faces with the usual rules. Replays keep the same cast.",
+    "category": "Worlds & quests"
+  },
+  {
+    "title": "PIP’S KEEPSAKES",
+    "body": "Open Menu → Worlds → Pip’s Keepsakes. Win the first level of each realm to collect its souvenir. Previous and Next turn the pages. Festival shows your daily win target, based on yesterday’s wins, up to four. Every win earns a spark, including replays. Meet your daily target or the weekly challenge for extra sparks. Six sparks unlock a decoration on completed landmarks. Tap an earned seal to wear or remove it. Sparks reset on Monday, and seals stay yours.",
     "category": "Worlds & quests"
   },
   {
     "title": "CHOOSE YOUR OWN ADVENTURE",
-    "body": "Tap Choose your own adventure on the welcome screen or My Map. When you return, the large button resumes an available unfinished design, opens a ready worksite, or takes you to your level. Read to the fork. Choose one of four destinations for this five-level chapter. Two routes cost the gold shown. Play puzzles to earn gold for more routes. When a listed pack covers the shortfall, View coin packs opens the Market Place before checkout. From the first chapter, mint takes one rewarded ad and lavender takes two. Read the clue and choose an ending: it can add or cost gold and affects the next chapter’s destinations.",
+    "body": "Tap Choose your own adventure on the welcome screen or My Map. When you return, the large button resumes an available unfinished design, opens a ready worksite, or takes you to your level. Read to the fork. Choose from up to four destinations for this five-level chapter. Two routes cost gold. Ad routes appear when available. Play puzzles to earn gold for more routes. When a listed pack covers the shortfall, View coin packs opens the Market Place before checkout. From the first chapter, mint takes one rewarded ad and lavender takes two. Read the clue and choose an ending: it can add or cost gold and affects the next chapter’s destinations.",
     "category": "Worlds & quests"
   },
   {
@@ -216,7 +221,7 @@
   },
   {
     "title": "MAP DIFFICULTY KEY",
-    "body": "The map badge shows difficulty, not the board layout. Look for these six shapes before choosing a level. Gray means locked.",
+    "body": "On the Level Trail, the shape of each badge shows difficulty. A gray badge marks a locked level. On the world map, a padlock marks a locked realm.",
     "category": "Worlds & quests"
   },
   {
@@ -231,7 +236,7 @@
   },
   {
     "title": "STARS & GIFTS",
-    "body": "Open Daily Gifts and claim on seven consecutive local dates to earn 40, 50, 60, 65, 75, 90 and 120 coins. Day 3 also gives a hint. Day 5 gives a Discovery replay token. On Day 7, choose a hammer or shuffle. One optional completed ad doubles the exact gift you claimed. The cycle repeats after Day 7. Missing a day restarts at Day 1. Tap a future calendar date to preview what consecutive claims would earn. At level 5 you also earn 75 coins and a choice of hint or shuffle. Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD STARS. Winning a replay earns gold. Improving your best rating also awards one Build Star per new star. Matching or falling below your best adds no Build Stars. Build stages cost 4, 6 and 10 Build Stars. After five first wins, the keeper counts your saved balance and covers only missing Build Stars, once per chapter. Higher ratings still earn their difference. Gold coins are separate. After a win, look for the next building you can fund. Tap its name when it is ready. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate.",
+    "body": "The Help Pip streak counts Daily Gift claims. Open Daily Gifts and claim on seven consecutive local dates to earn 40, 50, 60, 65, 75, 90 and 120 coins. Day 3 also gives a hint. Day 5 gives a Discovery replay token. On Day 7, choose a hammer or shuffle. One optional completed ad doubles the exact gift you claimed. The cycle repeats after Day 7. Missing a day restarts at Day 1. Tap a future calendar date to preview what consecutive claims would earn. At level 5 you also earn 75 coins and a choice of hint or shuffle. Your performance rating uses what remains when you win, not your score. Moves: 10+ earns 3 stars, 4-9 earns 2, and 0-3 earns 1. Timed levels: 55%+ time earns 3, 25%+ earns 2, and less earns 1. Your best rating also earns 1, 2 or 3 BUILD STARS. Winning a replay earns gold. Improving your best rating also awards one Build Star per new star. Matching or falling below your best adds no Build Stars. Build stages cost 4, 6 and 10 Build Stars. After five first wins, the keeper counts your saved balance and covers only missing Build Stars, once per chapter. Higher ratings still earn their difference. Gold coins are separate. After a win, look for the next building you can fund. Tap its name when it is ready. Tap the gift box on the level trail to find an available gift. Tap the gift on the path to collect it, then choose Continue. The daily gift is separate.",
     "category": "Worlds & quests"
   },
   {
@@ -246,7 +251,7 @@
   },
   {
     "title": "DAILY DISCOVERY",
-    "body": "Complete three fresh scenes in the first realm to collect Letters from Mara. Read them here under Bonus. Open Discovery beside Wheel and Slots. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first rewarded free scene each day sets a hint target for your next day. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for missing pieces, changed shapes, counts and small object details. All nine locations rotate before one repeats. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
+    "body": "Complete three fresh scenes in the first realm to collect Letters from Mara. Read them here under Bonus. Open Discovery beside Wheel and Slots. For Mara’s postcard, open the card at the first Emerald Forest worksite. You have seven days to win a new puzzle and find the missing piece in Discovery. Once you find it, you can frame it later. Compare both pictures and tap a changed detail in either one. Pinch to zoom and drag to inspect. Find eight changes before your misses run out. Your first rewarded free scene each day sets a hint target for your next day. Your first hint in each round is free; later hints cost 50 coins. A pink ring marks the detail; viewing an existing hint again is free. The play count includes this realm’s free or unfinished scene plus saved Discovery tokens. The first three completed scenes across all realms each award 100 coins and one hint daily; further scenes are practice. Prizes reset at local midnight. New rounds use visible object changes: a missing piece, a different shape or a changed count. Look for missing pieces, changed shapes, counts and small object details. All nine locations rotate before one repeats. The previous five clue sets are avoided. Unfinished rounds keep your clues, hints and progress, including after midnight. Out of tries? One optional ad restores one mistake per round and keeps your finds. Watch one ad to start a fresh scene, or use a replay token. A Discovery replay token starts a fresh round after a finished or failed scene with one free hint and an extra completion reward; use the token replay button on the Discovery result panel, or open Inventory → Tokens.",
     "category": "Bonus games"
   },
   {
@@ -321,7 +326,7 @@
   },
   {
     "title": "READ PIP'S JOURNAL",
-    "body": "Open My Story and read the chapter. At the fork, choose one of four destinations. Gold routes show a coin fare. From the opening chapter, mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
+    "body": "Open My Story and read the chapter. At the fork, choose from up to four destinations. Ad routes appear when available. Gold routes show a coin fare. From the opening chapter, mint takes one rewarded ad and lavender takes two. Your route sets the puzzle realm for five levels. Choose an ending, then visit the worksite to pick and place a landmark detail. Chapter notes remember your path.",
     "category": "Navigation guide"
   },
   {
@@ -386,7 +391,7 @@
   },
   {
     "title": "SAVE STATUS",
-    "body": "Open Menu → Settings → Save Status. Progress saves on this device automatically. On Android, Google Play Games also backs up when your profile and the service are available; no separate game account is needed. Use the same Play Games profile on a replacement Android device. Check the status before switching devices. Backups can be delayed while offline or when the service is unavailable. Apple/iCloud saving and Android-to-iPhone transfer are not included.",
+    "body": "Open Menu → Settings → Save Status. Progress saves on this device automatically. On Android, Google Play Games also backs up when your profile and the service are available; no separate game account is needed. Use the same Play Games profile on a replacement Android device. Check the status before switching devices. Backups can be delayed while offline or when the service is unavailable. On supported iPhone and iPad builds, check Save Status for iCloud availability. Saves do not transfer between Android and iOS.",
     "category": "Getting started"
   },
   {
