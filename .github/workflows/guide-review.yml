@@ -77,8 +77,11 @@ jobs:
                   if(id==='start'){
                     const build=page.locator('#tour-build .zoom-shot');
                     assert.equal(await build.getAttribute('href'),'assets/comics/build.webp');
-                    await build.locator('img').evaluate(img=>img.decode());
                     await build.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
+                    await page.waitForFunction(()=>{
+                      const img=document.querySelector('#tour-build .zoom-shot img');
+                      return img.complete && img.naturalWidth>0;
+                    });
                     await snap('build');
                   }
                 }
