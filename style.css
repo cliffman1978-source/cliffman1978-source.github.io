@@ -221,3 +221,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 
 /* Current adventure highlights */
 .release-highlights{grid-column:1/-1;margin:1.5rem 0;padding:clamp(1rem,3vw,2rem);border-radius:24px;background:#fff8e9;color:#493d52;border:1px solid #dcc899}.release-highlights h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:.4rem 0}.release-highlights p{max-width:72ch;line-height:1.65}.release-highlights a{color:#624065;font-weight:700}
+
+.picnic-preview{display:flex;align-items:center;gap:clamp(1rem,4vw,3rem);margin-bottom:1.5rem}
+.picnic-waffles{flex:0 0 clamp(130px,19vw,205px);aspect-ratio:1;background:url("assets/waffles.webp") left top/200% 200% no-repeat}
+@media(max-width:600px){.picnic-preview{display:block}.picnic-waffles{width:134px;margin:auto}}
