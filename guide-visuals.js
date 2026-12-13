@@ -83,7 +83,17 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='GOALS'){['MOVE','LANTERN','GOALS'].forEach((k,i)=>{icon(k,65+i*85,64,25);text(t>i+1?'✓':String(3-i),65+i*85,113,22);});text('COMPLETE EVERY GOAL',150,146,11);
 }else if(kind==='RATING'){for(let i=0;i<3;i++){text('★',80+i*70,80,42,t>i+.5?'#d9a12d':'#abbeb7');}icon('BUILD_COIN',150,116,15);text('IMPROVE YOUR BEST → BUILD STARS',150,149,10);
 }else if(kind==='PENALTY'){icon('BONUS_MOVES',62,70,29);text('NO MATCH',195,58,17);text(t>2?'10 → 9 MOVES':'HARD OR HIGHER',195,90,13);text('AN INVALID MOVE COSTS A TURN',150,146,10);
-}else if(kind==='RELIC_DIRECTIONS'){for(let i=0;i<2;i++){let x=75+i*150,from=i?115:52,to=i?52:115;text(i?'RISING TIDES':'NORMAL',x,27,12);arrow([[x+30,from],[x+30,to]]);icon('LANTERN',x,lerp(from,to,a),19);line(x-23,to+12,x+23,to+12,'#bd8e2e',3);}text('DELIVER TO THE MARKED EXIT',150,149,10);
+}else if(kind==='RELIC_DIRECTIONS'){
+ const duck=asset('practice/waffles.webp'),delivered=t>=2.5;
+ if(duck.complete&&duck.naturalWidth)c.drawImage(duck,0,delivered?320:0,320,308,114,42,72,69);
+ for(const rising of [false,true]){
+  const x=rising?226:54,from=rising?112:53,to=rising?53:112;
+  text(rising?'RISING TIDES':'NORMAL',x+12,25,13);
+  arrow([[x+30,from],[x+30,to]]);
+  line(x-22,to+(rising?-20:20),x+22,to+(rising?-20:20),'#bd8e2e',3);
+  icon('LANTERN',x,lerp(from,to,a),19);
+ }
+ text(delivered?'DELIVERED!':'QUACK MAIL!',150,147,14);
  }else if(kind==='TIME'){
  icon('BONUS_MOVES',70,46,22);text('MOVES   4 → '+(4+Math.round(5*a)),185,52,16);
  icon('TIME',70,110,22);text('TIME   20 → '+(20+Math.round(30*a))+' s',185,116,16);

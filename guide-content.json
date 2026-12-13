@@ -56,7 +56,7 @@
   },
   {
     "title": "RISING TIDES",
-    "body": "Swap to match 3+ in a row or column. Pieces rise from below. Swap neighbouring pieces up, down, left or right. On delivery levels, clear ABOVE the pictured relic or charm to lift it to a TOP exit arrow.",
+    "body": "Swap to match 3+ in a row or column. Pieces rise from below. Swap neighbouring pieces up, down, left or right. Got Quack Mail? Clear ABOVE the pictured item or charm to lift it to a TOP exit arrow.",
     "category": "Puzzle styles"
   },
   {
@@ -95,8 +95,8 @@
     "category": "Puzzle rules"
   },
   {
-    "title": "DELIVER STORY RELICS",
-    "body": "Delivery pieces include relics and character charms. Match the faces in coloured frames. Guide the pictured delivery piece to an exit. Normally, clear pieces below it to reach the bottom gold arrows. In Rising Tides, clear ABOVE the relic to lift it to the TOP arrows. Relics cannot be blasted away.",
+    "title": "QUACK MAIL!",
+    "body": "Waffles ate the address label. Again. Send the pictured item or character charm to a gold arrow. Clear BELOW it to reach the bottom arrows. In Rising Tides, clear ABOVE it to reach the TOP arrows. Blasts clear the path without destroying the mail.",
     "category": "Puzzle rules"
   },
   {
@@ -191,7 +191,7 @@
   },
   {
     "title": "HARD · DIAMOND",
-    "body": "A diamond marks tighter allowances and combined goals. Plan power gems and delivery routes before swapping.",
+    "body": "A diamond marks tighter allowances and combined goals. Plan power gems and Quack Mail routes before swapping.",
     "category": "Worlds & quests"
   },
   {
@@ -231,7 +231,7 @@
   },
   {
     "title": "QUEST SKILLS",
-    "body": "Quests can ask for colored gems, wins, Easy or Medium wins, Hard-or-higher wins, efficient timed or move wins, group or swap/shift wins, obstacle layers, delivered relics, or building stages. Tap an unfinished quest to find a suitable unlocked puzzle or build. Check the rewards on each card. Claim completed tasks with a spin symbol to play the wheel.",
+    "body": "Quests can ask for colored gems, wins, Easy or Medium wins, Hard-or-higher wins, efficient timed or move wins, group or swap/shift wins, obstacle layers, Quack Mail deliveries, or building stages. Tap an unfinished quest to find a suitable unlocked puzzle or build. Check the rewards on each card. Claim completed tasks with a spin symbol to play the wheel.",
     "category": "Worlds & quests"
   },
   {
@@ -316,7 +316,7 @@
   },
   {
     "title": "PLAY & UNDERSTAND GOALS",
-    "body": "Play opens your current puzzle. Check any entry or replay price before starting. Check the starting card for your move and goals. On character puzzles, match the same face. Use the frame shape or colour to spot it. Finish every goal before your moves or time run out. The difficulty badge shows the challenge. A win reveals a comic panel and the stars you earned.",
+    "body": "Play opens your current puzzle. Check any entry or replay price before starting. Check the starting card for your move and goals. On character puzzles, match the same face. Use the frame shape or colour to spot it. Quack Mail! Clear below the pictured item for the bottom arrows. In Rising Tides, clear above it for the top arrows. Finish every goal before your moves or time run out. The difficulty badge shows the challenge. A win reveals a comic panel and the stars you earned.",
     "category": "Navigation guide"
   },
   {

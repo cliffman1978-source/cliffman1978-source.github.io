@@ -78,6 +78,17 @@ jobs:
                   await fit(id);
                   if(['guide','navigation','journal','puzzles'].includes(id))await snap(id);
                   if(id==='guide'){
+                    const mail=page.locator('#quack-mail');
+                    for(const query of ['quack mail','deliver relic']){
+                      await page.locator('#guide-search').fill(query);
+                      await mail.waitFor({state:'visible'});
+                    }
+                    await mail.locator('summary').click();
+                    assert.match(await mail.locator('summary').innerText(),/Quack Mail!/i);
+                    assert.match(await mail.locator('p').first().innerText(),/BELOW.*Rising Tides.*ABOVE.*TOP/);
+                    await mail.locator('.demo-replay').click();
+                    assert.equal(await mail.locator('.demo-toggle').innerText(),'Pause animation');
+                    await fit('Quack Mail');await snap('quack-mail');
                     await page.locator('#guide-search').fill('keepsakes');
                     await page.waitForSelector('#keepsakes:visible');
                     await page.locator('#keepsakes>summary').click();
@@ -95,6 +106,15 @@ jobs:
                     await snap('build');
                   }
                 }
+                await page.evaluate(()=>{location.hash='deliver-story-relics'});
+                await page.waitForSelector('#quack-mail[open]:visible');
+                await page.locator('#quack-mail a[href="#rising-tides"]').click();
+                await page.waitForSelector('#rising-tides[open]:visible');
+                await page.locator('#rising-tides a[href="#quack-mail"]').click();
+                await page.waitForSelector('#quack-mail[open]:visible');
+                await page.evaluate(()=>{location.hash='practice-rising_tides'});
+                await page.waitForSelector('#puzzles:visible');
+                assert.match(await page.locator('.practice-details').innerText(),/Quack Mail.*ABOVE.*TOP/);
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
                 assert.equal(screens,26);
                 await page.evaluate(()=>{location.hash='meet-mina'});
