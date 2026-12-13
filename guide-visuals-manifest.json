@@ -347,7 +347,7 @@
     "title": "DAILY DISCOVERY",
     "kind": "DISCOVERY",
     "icon": "discovery",
-    "caption": "Find the changed detail"
+    "caption": "Watch for the pink ring, then compare the same spot in both pictures."
   },
   {
     "id": "daily-pairs",
@@ -480,7 +480,7 @@
     "title": "EXPLORE DISCOVERY",
     "kind": "DISCOVERY",
     "icon": "discovery",
-    "caption": "Find this activity from the in-game menu."
+    "caption": "Watch for the pink ring, then compare the same spot in both pictures."
   },
   {
     "id": "navigation-daily-match",

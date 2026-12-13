@@ -101,32 +101,76 @@
 .pair-cards button [hidden] { display:none; }
 .pair-cards button.revealed img { width:100%;height:100%;min-width:0;min-height:0;object-fit:contain; }
 .pair-cards button.revealed span { overflow-wrap:anywhere; }
-.discovery-rows {
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:6px;
+.discovery-sample { min-width:0; }
+.discovery-sample h4 { font:800 1.35rem/1.15 Baloo,RealmNunito,system-ui; margin:.5rem 0; }
+.discovery-sample p { margin:.5rem 0; }
+.discovery-sample [role="status"] { font-weight:800; min-height:2.75em; }
+.discovery-rows { display:grid; gap:.5rem; }
+.discovery-rows .discovery-painting {
+  position:relative; display:block; width:100%; max-width:32rem; margin:0 auto;
+  border:2px solid var(--ink); border-radius:12px; overflow:hidden; padding:0;
+  cursor:crosshair; background:#fff1d2;
 }
-.discovery-rows > .discovery-painting {
-  width:100%; max-width:none; aspect-ratio:3/2; margin:0;
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:1fr 1fr; gap:0;
-  border:2px solid #d4aa69; border-radius:9px; overflow:hidden; background-size:100% 100%;
+.discovery-rows .discovery-painting img { display:block; width:100%; height:auto; pointer-events:none; }
+.discovery-rows .discovery-painting:focus-visible { outline:3px solid #246394; outline-offset:2px; }
+.discovery-rows .spot-ring, .discovery-rows .discovery-painting:focus-visible::after {
+  position:absolute; aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none;
+  border-radius:50%; border:3px solid #14a056; box-shadow:0 0 0 1px #183849,inset 0 0 0 1px #fff;
 }
-.discovery-rows .discovery-painting button {
-  padding:0; background:none; border:0; border-radius:0; cursor:crosshair;
+.discovery-rows .discovery-painting:focus-visible::after {
+  content:''; width:17px; left:var(--cursor-x); top:var(--cursor-y); border-color:#fff;
+  background:radial-gradient(circle,#183849 22%,#fff 23% 35%,transparent 36%); z-index:1;
 }
-.discovery-rows .discovery-painting button:focus-visible {
-  outline:3px solid #fff; outline-offset:-4px; box-shadow:inset 0 0 0 6px #395753;
+.discovery-rows .spot-ring.solved::after {
+  content:'✓'; position:absolute; top:-7px; right:-6px; width:1.2em; line-height:1.2;
+  font-size:.8rem; font-weight:900; color:white; background:#006638; border-radius:50%;
 }
-.discovery-rows .discovery-painting button.found {
-  outline:3px solid #ffec9a; outline-offset:-4px; box-shadow:inset 0 0 0 6px #5d8862;
+.discovery-rows .spot-ring.clue { border:3px dashed #fa3477; box-shadow:0 0 0 2px #fff,inset 0 0 0 1px #fff; }
+.discovery-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.discovery-actions button {
+  padding:.45rem .85rem; min-height:44px; border:2px solid var(--ink); border-radius:14px;
+  background:#ffdc70; color:var(--ink); font-weight:800;
 }
+.discovery-actions .discovery-reset { background:#fffdf6; }
+.discovery-actions :disabled { opacity:.6; cursor:default; }
+@media (min-width:701px) {
+  #preview-daily-discovery { grid-template-columns:minmax(0,1fr) minmax(0,1.18fr); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .discovery-rows .spot-ring.clue { animation:discovery-pulse .9s ease-in-out alternate infinite; }
+  @keyframes discovery-pulse { to { transform:translate(-50%,-50%) scale(1.13); } }
+}
+/* Use the game's 4 × 2 frames and the Level 16 portrait crops. The face
+   moves with the frame during swaps, shifts and hints. */
 .practice-board[data-pieces="characters"] .practice-gem {
-  background-image:url('assets/workshop/puzzle-faces.webp');background-size:800% 700%;
+  position:relative; width:100%;
+  background-image:url('assets/workshop/character-frames.svg'); background-size:400% 200%;
 }
-/* The same 8 by 7 face sheet as the game. Lyra, Sami, Hazel, Plume, Tavi. */
-.practice-board[data-pieces="characters"] [data-gem="0"] .practice-gem { background-position:calc(100%/7) 0; }
-.practice-board[data-pieces="characters"] [data-gem="1"] .practice-gem { background-position:calc(600%/7) calc(100%/6); }
-.practice-board[data-pieces="characters"] [data-gem="2"] .practice-gem { background-position:calc(300%/7) 50%; }
-.practice-board[data-pieces="characters"] [data-gem="3"] .practice-gem { background-position:0 calc(500%/6); }
-.practice-board[data-pieces="characters"] [data-gem="4"] .practice-gem { background-position:calc(200%/7) 0; }
+.practice-board[data-pieces="characters"] .practice-gem::after {
+  content:''; position:absolute; left:50%; top:var(--eye-line); width:var(--well);
+  transform:translate(-50%,-50%); aspect-ratio:1; border-radius:50%;
+  background:url('assets/workshop/puzzle-faces.webp') var(--face-at) / var(--face-size) no-repeat;
+}
+.practice-board[data-pieces="characters"] [data-gem="0"] .practice-gem { /* Lyra */
+  background-position:0% 0%; --eye-line:45.3125%; --well:56.25%;
+  --face-at:17.78243% 2.41546%; --face-size:1505.88235% 1317.64706%;
+}
+.practice-board[data-pieces="characters"] [data-gem="1"] .practice-gem { /* Sami */
+  background-position:33.33333% 0%; --eye-line:52.34375%; --well:56.25%;
+  --face-at:84.2827% 17.80488%; --face-size:1347.36842% 1178.94737%;
+}
+.practice-board[data-pieces="characters"] [data-gem="2"] .practice-gem { /* Hazel */
+  background-position:66.66667% 0%; --eye-line:49.21875%; --well:60.9375%;
+  --face-at:44.02516% 48.42615%; --face-size:1462.85714% 1280%;
+}
+.practice-board[data-pieces="characters"] [data-gem="3"] .practice-gem { /* Plume */
+  background-position:100% 0%; --eye-line:55.46875%; --well:57.8125%;
+  --face-at:3.36842% 79.07543%; --face-size:1383.78378% 1210.81081%;
+}
+.practice-board[data-pieces="characters"] [data-gem="4"] .practice-gem { /* Tavi */
+  background-position:0% 100%; --eye-line:49.21875%; --well:57.8125%;
+  --face-at:30.27426% 1.95122%; --face-size:1347.36842% 1178.94737%;
+}
 .practice-copy #practice-pieces { margin-bottom:.8rem; }
 .workshop-level-preview { margin-block:1.25rem; }
 .workshop-level-preview summary { color:var(--ink); font-weight:700; cursor:pointer; }
