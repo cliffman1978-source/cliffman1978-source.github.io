@@ -133,11 +133,11 @@
     "caption": "Match NEXT TO vines"
   },
   {
-    "id": "deliver-story-relics",
-    "title": "DELIVER STORY RELICS",
+    "id": "quack-mail",
+    "title": "QUACK MAIL!",
     "kind": "RELIC_DIRECTIONS",
     "icon": "lantern",
-    "caption": "Normal: down · Rising Tides: up"
+    "caption": "Quack Mail! Follow the arrows."
   },
   {
     "id": "free-reshuffles",

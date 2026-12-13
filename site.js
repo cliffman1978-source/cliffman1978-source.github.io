@@ -23,7 +23,7 @@
   const pageSize = 6;
   let category = 'All topics', page = 0;
   const normalized = value => value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'");
-  const searchText = new Map(lessons.map(lesson => [lesson,normalized(lesson.textContent)]));
+  const searchText = new Map(lessons.map(lesson => [lesson,normalized(lesson.textContent+' '+(lesson.dataset.aliases || ''))]));
   function updateGuide() {
     const words = normalized(search.value).trim().split(/\s+/).filter(Boolean);
     const matches = lessons.filter(lesson => (category === 'All topics' || lesson.dataset.category === category) && words.every(word => searchText.get(lesson).includes(word)));
@@ -62,6 +62,8 @@
   function route() {
     let id;
     try { id=decodeURIComponent(location.hash.slice(1)); } catch { id='home'; }
+    // Links shared before the Quack Mail rename still open the same lesson.
+    if(id==='deliver-story-relics') id='quack-mail';
     const modePicker = $('#practice-mode');
     const practiceMode = id.startsWith('practice-') && [...modePicker.options].find(option => option.value === id.slice(9));
     const target = document.getElementById(practiceMode ? 'puzzles' : id);
