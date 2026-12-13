@@ -100,7 +100,8 @@
     requestAnimationFrame(()=>{
       if(id==='comic-preview') { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
       else if(target?.classList.contains('lesson') || id==='explore' || target?.classList.contains('chapter-example') || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
-      else if(!panels.includes(target)) window.scrollTo({top:0,behavior:'instant'});
+      else if(panels.includes(target)) target.scrollIntoView({block:'start'});
+      else window.scrollTo({top:0,behavior:'instant'});
     });
   }
   document.addEventListener('click',event=>{
@@ -153,50 +154,103 @@
     pairs.querySelector('[role=status]').textContent='Choose two cards.';drawCards();
   }
   pairs.querySelector('.pair-reset').addEventListener('click',startPairs);startPairs();pairs.hidden=false;
-  const discovery=$('.discovery-sample'), rows=discovery.querySelector('.discovery-rows');
-  const scenes = [
-    {target: 0, description: 'a mushroom bakery', detail: 'The bakery window is missing its crossbars.'},
-    {target: 0, description: 'a honey cottage', detail: 'The upper honeycomb window has a different frame inside.'},
-    {target: 0, description: 'a pumpkin observatory', detail: 'The upper window is missing its crossbars.'}
-  ];
-  const quadrants = ['upper left', 'upper right', 'lower left', 'lower right'];
-  let previousScene = -1;
+  // Both images share the same coordinates, in pixels of the original art.
+  const discovery = $('.discovery-sample');
+  const rows = discovery.querySelector('.discovery-rows');
+  const status = discovery.querySelector('[role=status]');
+  const hint = discovery.querySelector('.discovery-hint');
+  const scenes = JSON.parse($('#spot-scenes').textContent);
+  let sceneIndex = 0;
   function startDiscovery() {
-    const choices = scenes.map((_, i) => i).filter(i => i !== previousScene);
-    const sceneIndex = choices[Math.floor(Math.random() * choices.length)];
-    previousScene = sceneIndex;
     const scene = scenes[sceneIndex];
-    const status = discovery.querySelector('[role=status]');
-    let won = false;
-    rows.replaceChildren();
-    for (let side = 0; side < 2; side++) {
-      const panel = document.createElement('div');
-      panel.className = 'discovery-painting';
-      panel.setAttribute('role', 'group');
-      const title = (side ? 'Second' : 'First') + ' picture of ' + scene.description;
-      panel.setAttribute('aria-label', title);
-      panel.style.backgroundImage = 'url("assets/practice/object-' + sceneIndex + '-' + side + '.webp")';
-      quadrants.forEach((position, index) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.setAttribute('aria-label', title + ', ' + position);
-        button.addEventListener('click', () => {
-          if (won) return;
-          if (index !== scene.target) {
-            status.textContent = 'Those details match. Try another part of either picture.';
-            return;
-          }
-          won = true;
-          for (const painting of rows.children) painting.children[index].classList.add('found');
-          status.textContent = 'Found it! ' + scene.detail;
+    const found = new Set();
+    const boards = [];
+    const progress = () => found.size + ' of ' + scene.points.length + ' found.';
+    let highlighted = -1;
+    let cursor = [scene.width / 2, scene.height / 2];
+    const percent = (n, size) => (100 * n / size) + '%';
+    function mark() {
+      for (const board of boards) {
+        board.style.setProperty('--cursor-x', percent(cursor[0], scene.width));
+        board.style.setProperty('--cursor-y', percent(cursor[1], scene.height));
+        board.querySelectorAll('.spot-ring').forEach(ring => ring.remove());
+        scene.points.forEach(([x, y, r], i) => {
+          if (!found.has(i) && i !== highlighted) return;
+          const ring = document.createElement('span');
+          ring.className = 'spot-ring ' + (found.has(i) ? 'solved' : 'clue');
+          ring.style.left = percent(x, scene.width);
+          ring.style.top = percent(y, scene.height);
+          ring.style.width = percent(r * 2, scene.width);
+          board.append(ring);
         });
-        panel.append(button);
-      });
-      rows.append(panel);
+      }
     }
-    status.textContent = 'This short practice has one difference; the game has eight. Compare the two pictures and tap the area that changed. You can choose the same area with the keyboard.';
+    function choose(x, y) {
+      if (found.size === scene.points.length) return;
+      let best = -1, distance = Infinity;
+      scene.points.forEach(([cx, cy, r], i) => {
+        const d = Math.hypot(x - cx, y - cy);
+        if (d <= r && d < distance) { best = i; distance = d; }
+      });
+      if (best < 0) status.textContent = progress() + ' No change there. Try another spot.';
+      else if (found.has(best)) status.textContent = progress() + ' You already found that one.';
+      else {
+        found.add(best);
+        if (best === highlighted) highlighted = -1;
+        mark();
+        hint.disabled = found.size === scene.points.length;
+        status.textContent = progress() + ' ' + scene.reactions[best] + (hint.disabled ? ' ' + scene.ending : '');
+      }
+    }
+    rows.replaceChildren();
+    discovery.querySelector('h4').textContent = scene.title;
+    for (let side = 0; side < 2; side++) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'discovery-painting';
+      button.setAttribute('aria-label', (side ? 'Second' : 'First') + ' picture. ' + scene.title);
+      button.setAttribute('aria-describedby', 'discovery-controls');
+      const art = new Image(scene.width, scene.height);
+      art.alt = '';
+      art.draggable = false;
+      art.loading = 'lazy';
+      art.src = 'assets/practice/spot-' + scene.id + '-' + side + '.webp';
+      button.append(art);
+      button.addEventListener('keydown', event => {
+        const direction = {ArrowLeft:[-1,0], ArrowRight:[1,0], ArrowUp:[0,-1], ArrowDown:[0,1]}[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        const step = scene.width * (event.shiftKey ? .01 : .04);
+        cursor = cursor.map((value, i) => Math.min(i ? scene.height : scene.width, Math.max(0, value + direction[i] * step)));
+        mark();
+      });
+      button.addEventListener('click', event => {
+        if (event.detail) {
+          const box = art.getBoundingClientRect();
+          cursor = [(event.clientX - box.left) * scene.width / box.width, (event.clientY - box.top) * scene.height / box.height];
+        }
+        choose(...cursor);
+      });
+      boards.push(button);
+      rows.append(button);
+    }
+    hint.disabled = false;
+    hint.onclick = () => {
+      highlighted = scene.points.findIndex((_, i) => !found.has(i));
+      if (highlighted < 0) return;
+      cursor = scene.points[highlighted].slice(0, 2);
+      mark();
+      status.textContent = progress() + ' Look inside the pink ring in either picture.';
+    };
+    status.textContent = progress();
+    mark();
   }
-  discovery.querySelector('.discovery-reset').addEventListener('click',startDiscovery);startDiscovery();discovery.hidden=false;
+  discovery.querySelector('.discovery-reset').addEventListener('click', () => {
+    sceneIndex = (sceneIndex + 1) % scenes.length;
+    startDiscovery();
+  });
+  startDiscovery();
+  discovery.hidden = false;
 })();
 
 for (const audio of document.querySelectorAll('.tip-actions audio')) {

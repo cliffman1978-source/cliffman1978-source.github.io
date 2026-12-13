@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="256" viewBox="0 0 512 256" stroke-linejoin="round" stroke-linecap="round">
+  <!-- One frame per match colour. The wells line up with the cropped portraits in WorldGameplayArt. -->
+  <defs>
+    <linearGradient id="ruby" x2="0%" y2="100%">
+      <stop stop-color="#ff7990"/><stop offset=".28" stop-color="#ff234e"/><stop offset=".76" stop-color="#f40938"/><stop offset="1" stop-color="#ab1244"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0%" y2="100%">
+      <stop stop-color="#fffca5"/><stop offset=".32" stop-color="#ffef2b"/><stop offset=".72" stop-color="#ffdf09"/><stop offset="1" stop-color="#f1a218"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2="0%" y2="100%">
+      <stop stop-color="#adff72"/><stop offset=".28" stop-color="#4bed44"/><stop offset=".77" stop-color="#19c946"/><stop offset="1" stop-color="#08814d"/>
+    </linearGradient>
+    <linearGradient id="ocean" x2="0%" y2="100%">
+      <stop stop-color="#7ad6ff"/><stop offset=".36" stop-color="#2491ff"/><stop offset=".8" stop-color="#135bfa"/><stop offset="1" stop-color="#3633bf"/>
+    </linearGradient>
+    <linearGradient id="iris" x2="0%" y2="100%">
+      <stop stop-color="#ef9fff"/><stop offset=".28" stop-color="#cd55ff"/><stop offset=".78" stop-color="#a228ff"/><stop offset="1" stop-color="#6820b2"/>
+    </linearGradient>
+    <linearGradient id="citrus" x2="0%" y2="100%">
+      <stop stop-color="#ffcd63"/><stop offset=".29" stop-color="#ff9218"/><stop offset=".74" stop-color="#ff7410"/><stop offset="1" stop-color="#d63e14"/>
+    </linearGradient>
+    <linearGradient id="aqua" x2="0%" y2="100%">
+      <stop stop-color="#a7fffb"/><stop offset=".31" stop-color="#32fff1"/><stop offset=".77" stop-color="#00e5db"/><stop offset="1" stop-color="#0b8faf"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2="0%" y2="100%">
+      <stop stop-color="#fff"/><stop offset=".65" stop-color="#fffef0"/><stop offset=".83" stop-color="#f8efff"/><stop offset="1" stop-color="#ae9ccc"/>
+    </linearGradient>
+  </defs>
+  <!-- Heart -->
+  <g>
+    <path d="M64 19 C39 -10 5 12 5 42 Q3 79 58 119 Q64 124 70 119 Q125 79 123 42 C123 12 89 -10 64 19Z" fill="url(#ruby)" stroke="#431733" stroke-width="6"/>
+    <path d="M16 36 Q21 13 42 16 M76 20 Q91 10 104 20" fill="none" stroke="#ffd5d9" stroke-width="6"/>
+    <path d="M45 98 L64 113 84 96" fill="none" stroke="#ff5e72" stroke-width="4"/>
+    <circle cx="64" cy="58" r="39" fill="#44152c"/>
+  </g>
+  <!-- Star -->
+  <g transform="translate(128 0)">
+    <path d="M57 9 Q64 0 71 9 L92 34 117 40 Q127 42 121 53 L105 79 106 111 Q105 124 94 119 L64 109 34 119 Q23 124 22 111 L23 79 7 53 Q1 42 11 40 L36 34Z" fill="url(#sun)" stroke="#512636" stroke-width="6"/>
+    <path d="M17 49 L36 45 M50 34 L64 16 73 27" fill="none" stroke="#ffffdf" stroke-width="6"/>
+    <path d="M31 101 L31 110 44 106 M86 106 L97 110 97 101" fill="none" stroke="#fff673" stroke-width="4"/>
+    <circle cx="64" cy="67" r="39" fill="#6e301f"/>
+  </g>
+  <!-- Rounded square -->
+  <g transform="translate(256 0)">
+    <rect x="8" y="8" width="112" height="112" rx="21" fill="url(#leaf)" stroke="#153833" stroke-width="6"/>
+    <path d="M18 36 Q16 18 32 18 H58 M69 18 H77" fill="none" stroke="#ddffac" stroke-width="6"/>
+    <path d="M23 106 Q27 110 36 110 H91 Q101 110 106 104" fill="none" stroke="#4eef72" stroke-width="4"/>
+    <circle cx="64" cy="63" r="42" fill="#134133"/>
+  </g>
+  <!-- Drop -->
+  <g transform="translate(384 0)">
+    <path d="M60 7 Q64 3 68 7 C91 27 119 41 119 72 C119 138 9 138 9 72 C9 41 37 27 60 7Z" fill="url(#ocean)" stroke="#192551" stroke-width="6"/>
+    <path d="M28 46 L55 22 M22 56 L21 60" fill="none" stroke="#c6f4ff" stroke-width="6"/>
+    <path d="M76 111 Q98 106 105 91" fill="none" stroke="#5598ff" stroke-width="4"/>
+    <circle cx="64" cy="71" r="40" fill="#152555"/>
+  </g>
+  <!-- Flower -->
+  <g transform="translate(0 128)">
+    <path d="M64 18 C89 -10 127 21 111 48 C133 64 124 91 98 94 C96 125 70 127 54 113 C30 128 9 106 17 83 C-6 68 6 38 28 37 C26 11 50 -3 64 18Z" fill="url(#iris)" stroke="#3c184d" stroke-width="6"/>
+    <path d="M38 29 Q41 14 51 18 M75 20 Q91 10 101 29 M17 61 Q18 54 24 51" fill="none" stroke="#f8caff" stroke-width="6"/>
+    <path d="M66 109 Q80 116 87 103" fill="none" stroke="#d882ff" stroke-width="5"/>
+    <circle cx="64" cy="63" r="40" fill="#421352"/>
+  </g>
+  <!-- Hexagon -->
+  <g transform="translate(128 128)">
+    <path d="M34 11 H94 L123 64 94 117 H34 L5 64Z" fill="url(#citrus)" stroke="#532239" stroke-width="6"/>
+    <path d="M27 46 L41 21 H78 M88 21 L94 32" fill="none" stroke="#fff1a4" stroke-width="6"/>
+    <path d="M36 97 L42 107 H86 L91 98" fill="none" stroke="#ffae43" stroke-width="4"/>
+    <circle cx="64" cy="63" r="40" fill="#63263c"/>
+  </g>
+  <!-- Diamond -->
+  <g transform="translate(256 128)">
+    <path d="M56 8 Q64 2 72 8 L120 56 Q126 64 120 72 L72 120 Q64 126 56 120 L8 72 Q2 64 8 56Z" fill="url(#aqua)" stroke="#153652" stroke-width="6"/>
+    <path d="M32 46 L62 16 75 28" fill="none" stroke="#dffffb" stroke-width="6"/>
+    <path d="M53 101 L64 112 78 98" fill="none" stroke="#64fff8" stroke-width="4"/>
+    <circle cx="64" cy="64" r="39" fill="#133d57"/>
+  </g>
+  <!-- Pearl -->
+  <g transform="translate(384 128)">
+    <circle cx="64" cy="64" r="57" fill="url(#pearl)" stroke="#352346" stroke-width="6"/>
+    <path d="M16 60 Q19 31 42 21 M83 109 Q102 101 108 83" fill="none" stroke="#e1d4f3" stroke-width="5"/>
+    <circle cx="64" cy="63" r="42" fill="#3c294d"/>
+  </g>
+</svg>

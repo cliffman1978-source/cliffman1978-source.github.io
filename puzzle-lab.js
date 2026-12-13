@@ -8,7 +8,7 @@
   const feedback = lab.querySelector('[role="status"]');
   const gems = ['Blue diamond', 'Red heart', 'Green leaf', 'Yellow star', 'Purple crystal'];
   // In-game WorldGameplayArt.portrait_name(16, kind) for kinds 0 through 4.
-  const characters = ['Lyra', 'Sami', 'Hazel', 'Plume', 'Tavi'];
+  const characters = ['Lyra, red heart', 'Sami, gold star', 'Hazel, green square', 'Plume, blue drop', 'Tavi, violet flower'];
   const usesFaces = () => pieces.value === 'characters';
   function pieceWords(words) {
     if (!usesFaces()) return words;

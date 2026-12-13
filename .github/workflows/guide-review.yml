@@ -130,6 +130,57 @@ jobs:
                 assert.equal(await cells.nth(4).getAttribute('aria-label'),'Mara');
                 await page.locator('.slots-practice').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
                 await fit('Treasure Slots');await snap('slots');
+                await page.evaluate(()=>{location.hash='puzzles'});
+                const board=page.locator('.practice-board');
+                await board.waitFor({state:'visible'});
+                assert.equal(await board.locator('button').count(),12);
+                for(const description of ['Lyra, red heart','Sami, gold star','Hazel, green square','Plume, blue drop','Tavi, violet flower']){
+                  assert.ok(await board.locator('button[aria-label^="'+description+'"]').count());
+                }
+                const artwork=await board.locator('.practice-gem').first().evaluate(el=>[getComputedStyle(el).backgroundImage,getComputedStyle(el,'::after').backgroundImage]);
+                assert.ok(artwork[0].includes('character-frames.svg'));
+                assert.ok(artwork[1].includes('puzzle-faces.webp'));
+                await page.selectOption('#practice-pieces','gems');
+                assert.equal(await board.getAttribute('data-pieces'),'gems');
+                await page.selectOption('#practice-pieces','characters');
+                await page.locator('.practice-hint').click();
+                assert.ok(await board.locator('button.hinted').count()>=1);
+                await board.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                await fit('comic tiles');await snap('faces');
+                await page.evaluate(()=>{location.hash='daily-discovery'});
+                await page.waitForSelector('#daily-discovery[open]:visible');
+                await page.locator('#daily-discovery a[href="#preview-daily-discovery"]').click();
+                const sample=page.locator('.discovery-sample');
+                await sample.waitFor({state:'visible'});
+                const scenes=await page.locator('#spot-scenes').evaluate(el=>JSON.parse(el.textContent));
+                assert.equal(scenes.length,3);
+                for(const scene of scenes){
+                  assert.equal(scene.points.length,8);
+                  const pictures=sample.locator('.discovery-painting');
+                  assert.equal(await pictures.count(),2);
+                  const sizes=await pictures.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(async img=>{img.loading='eager';await img.decode();return [img.naturalWidth,img.naturalHeight]})));
+                  assert.deepEqual(sizes,[[scene.width,scene.height],[scene.width,scene.height]]);
+                  await sample.locator('.discovery-hint').click();
+                  assert.equal(await sample.locator('.spot-ring.clue').count(),2);
+                  if(scene===scenes[0]){
+                    await sample.locator('.discovery-rows').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                    await fit('Discovery');await snap('discovery');
+                  }
+                  await pictures.first().press('Enter');
+                  await pictures.last().press('Enter');
+                  assert.equal(await sample.locator('.spot-ring.solved').count(),2);
+                  for(let i=1;i<scene.points.length;i++){
+                    const button=pictures.nth(i%2), [x,y]=scene.points[i];
+                    const box=await button.locator('img').boundingBox();
+                    await button.click({position:{x:x*box.width/scene.width,y:y*box.height/scene.height}});
+                    assert.equal(await sample.locator('.spot-ring.solved').count(),2*(i+1));
+                    assert.ok((await sample.locator('[role=status]').textContent()).includes(scene.reactions[i]));
+                  }
+                  assert.ok(await sample.locator('.discovery-hint').isDisabled());
+                  assert.ok((await sample.locator('[role=status]').textContent()).includes(scene.ending));
+                  await sample.locator('.discovery-reset').click();
+                  assert.equal(await sample.locator('.spot-ring').count(),0);
+                }
                 await page.evaluate(()=>{location.hash='the-missing-address'});
                 await page.waitForSelector('#the-missing-address[open]:visible');
                 await page.evaluate(()=>{location.hash='daily-streak'});

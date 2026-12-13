@@ -2,6 +2,7 @@
    DifficultyBadge.gd. Examples never affect game progress or award prizes. */
 (()=>{'use strict';
 const TAU=Math.PI*2;
+const discoveryExample=JSON.parse(document.querySelector('#spot-scenes').textContent)[0];
 const bonusScenery={FIREFLY:'realm-update/journal-coral-kingdom.webp',FLIGHT:'realm-update/journal-coral-kingdom.webp'};
 const images=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function asset(key){const path=key.includes('/')||key.endsWith('.webp')?key:'icons/'+key.toLowerCase()+'.webp';if(!images.has(path)){const i=new Image();i.src='assets/'+path+(path.startsWith('icons/')?'?v=realm-art-2':'');images.set(path,i);}return images.get(path);}
@@ -115,15 +116,21 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  if(t>2.2&&t<3)burst(150,67,44);
  text(t<2?'TURN OVER TWO CARDS':'A MATCH: TWO QUEEN AMBER CARDS',150,146,11);
 }else if(kind==='DISCOVERY'){
+ const scene=discoveryExample;
+ const [cx,cy,r]=scene.points[0];
  for(let side=0;side<2;side++){
-  const image=asset('practice/discovery-0-'+side+'.webp');
+  const image=asset('practice/spot-'+scene.id+'-'+side+'.webp');
   if(!image.complete||!image.naturalWidth)continue;
-  const x=4+side*148,y=16,w=144,h=96;
+  const x=4+side*148,w=144,scale=w/scene.width,h=scale*scene.height,y=(134-h)/2;
   c.drawImage(image,x,y,w,h);
-  if(t>2.1)circle(x+w*.775,y+h*.362,14+Math.sin(t*3),null,'#f52179');
+  if(t>2.1){
+   const radius=r*scale+1+Math.sin(t*3);
+   circle(x+cx*scale,y+cy*scale,radius+1,null,'#fff');
+   circle(x+cx*scale,y+cy*scale,radius,null,'#f52179');
+  }
  }
- text(t<2.1?'COMPARE THE TWO BAKERY PICTURES':'THE STRIPES ON THE AWNING CHANGED',150,146,10);
- }else if(kind==='SLOTS'){
+ text(t<2.1?'CAN YOU SPOT A CHANGE?':'TAP THE CHANGE IN EITHER PICTURE',150,146,11);
+}else if(kind==='SLOTS'){
  const cabinet=asset('practice/firefly-cabinet.webp');
  if(cabinet.complete&&cabinet.naturalWidth)c.drawImage(cabinet,2,0,296,135);
  const pip='realm-update/pair-pip.webp';
