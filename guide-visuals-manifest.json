@@ -340,7 +340,7 @@
     "title": "BONUS SCATTERS",
     "kind": "SLOTS",
     "icon": "slots",
-    "caption": "Spin; match paylines"
+    "caption": "Watch Pip line up on the middle row"
   },
   {
     "id": "daily-discovery",
@@ -361,7 +361,7 @@
     "title": "EARN WHEEL SPINS",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "Tap to spin"
+    "caption": "See how quest and token spins differ"
   },
   {
     "id": "firefly-flight",
@@ -375,14 +375,14 @@
     "title": "PRIZE WHEEL",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "Tap to spin"
+    "caption": "See how quest and token spins differ"
   },
   {
     "id": "treasure-slots",
     "title": "TREASURE SLOTS",
     "kind": "SLOTS",
     "icon": "slots",
-    "caption": "Spin; match paylines"
+    "caption": "Watch Pip line up on the middle row"
   },
   {
     "id": "booster-inventory",
@@ -466,14 +466,14 @@
     "title": "SPIN THE PRIZE WHEEL",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "Find this activity from the in-game menu."
+    "caption": "See how quest and token spins differ"
   },
   {
     "id": "navigation-open-slots",
     "title": "PLAY TREASURE SLOTS",
     "kind": "SLOTS",
     "icon": "slots",
-    "caption": "Find this activity from the in-game menu."
+    "caption": "Watch Pip line up on the middle row"
   },
   {
     "id": "navigation-open-discovery",

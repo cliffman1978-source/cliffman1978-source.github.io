@@ -271,7 +271,7 @@
   },
   {
     "title": "PRIZE WHEEL",
-    "body": "Open Wheel on the map. Check the next spin type below the wheel. Tap the wheel or Spin to use a quest spin first, then a saved token when quest spins run out. Each spot has a 1 in 12 chance. On a quest spin, Waffles marks the MISS spot. Try Again uses your spin and gives no prize or free respin. The other 11 spots award the pictured coins or boosters. On a token spin, 50 coins replace MISS and all 12 spots pay. This includes tokens earned from ads. Out of spins? You can start one optional Wheel ad per local day. Finish it for one token. The top pointer shows your result. Tap Continue to return or Rules for exact prizes.",
+    "body": "Open Wheel on the map. Check the next spin type below the wheel. Tap the wheel or Spin to use a quest spin first, then a saved token when quest spins run out. Each spot has a 1 in 12 chance. On quest spins, Waffles marks two spots, QUACK! and SPLAT! Land on either and you use one spin with no prize or free respin (1 in 6 chance). The other 10 spots award coins or boosters. Tokens always win, including tokens from ads. On token spins, 50 coins replace QUACK! and 150 coins replace SPLAT! Out of spins? You can start one optional Wheel ad per local day. Finish it for one token. The top pointer shows your result. Tap Continue to return or Rules for exact prizes.",
     "category": "Bonus games"
   },
   {
@@ -336,7 +336,7 @@
   },
   {
     "title": "SPIN THE PRIZE WHEEL",
-    "body": "Quest spins go first. Each spot has a 1 in 12 chance. Waffles marks the MISS spot. Try Again uses your quest spin with no prize or free respin. On a token spin, 50 coins replace MISS and all 12 spots pay. Out of spins? Start up to one optional Wheel ad per local day and finish it for one token.",
+    "body": "Quest spins go first. Each spot has a 1 in 12 chance. Land on QUACK! or SPLAT! and Waffles uses your quest spin with no prize or free respin (1 in 6 chance). All token spins pay. On those spins, 50 coins replace QUACK! and 150 coins replace SPLAT! Out of spins? Start up to one optional Wheel ad per local day and finish it for one token.",
     "category": "Navigation guide"
   },
   {
