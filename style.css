@@ -328,3 +328,28 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
  #comic-preview .game-shot img{height:clamp(330px,107vw,460px)}
  #comic-preview .story-shots{gap:15px}
 }
+
+/* Give the reader control over the opening conversation, just as in the game. */
+#comic-preview .opening-strip { margin-block:16px; }
+.opening-strip ol { display:grid;gap:12px;list-style:none;padding:0;margin:16px auto;max-width:620px; }
+.opening-strip li { display:flex;align-items:center;gap:8px;min-width:0; }
+.opening-strip li:nth-child(even) { flex-direction:row-reverse; }
+.opening-strip li img { width:clamp(42px,12vw,64px);height:auto;flex:none; }
+.opening-strip li div { border:2px solid var(--ink);border-radius:18px 18px 18px 4px;background:var(--paper);box-shadow:0 3px var(--ink);padding:8px 14px; }
+.opening-strip li:nth-child(even) div { background:var(--mint);border-radius:18px 18px 4px 18px; }
+.opening-strip li strong { font:800 1rem/1.12 Baloo,RealmNunito,sans-serif;color:var(--plum); }
+#comic-preview .opening-strip li p { margin:0;font-size:1rem;line-height:1.35; }
+@media(prefers-reduced-motion:no-preference) {
+ .opening-strip[open] li { animation:panel-in .32s ease-out both; }
+ .opening-strip[open] li:nth-child(2) { animation-delay:.1s; }
+ .opening-strip[open] li:nth-child(3) { animation-delay:.2s; }
+ .opening-strip[open] li:nth-child(4) { animation-delay:.3s; }
+ .opening-strip[open] li:nth-child(5) { animation-delay:.4s; }
+}
+
+.opening-strip audio {display:block;width:100%;max-width:440px;margin:12px auto 6px;}
+.opening-strip li.speaking div {box-shadow:0 3px var(--ink),0 0 0 4px #ffc342;}
+@media(prefers-reduced-motion:no-preference) {
+ .opening-strip li.speaking img {animation:speaking-bob .55s ease-in-out infinite alternate;}
+ @keyframes speaking-bob {to{transform:translateY(-4px) rotate(-4deg);}}
+}

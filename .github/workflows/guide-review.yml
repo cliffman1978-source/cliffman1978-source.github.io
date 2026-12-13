@@ -51,6 +51,16 @@ jobs:
                 await page.waitForSelector('#comic-preview:visible');
                 await page.waitForFunction(()=>{const y=document.querySelector('#comic-preview').getBoundingClientRect().top;return y>=0 && y<150});
                 await snap('choice');
+                const strip=page.locator('.opening-strip');
+                await strip.locator('summary').click();
+                assert.equal(await strip.locator('li').count(),5);
+                await strip.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                const preview=strip.locator('audio');
+                await preview.evaluate(async audio=>{audio.muted=true;await audio.play();audio.currentTime=3.5});
+                await page.waitForSelector('.opening-strip li:nth-child(2).speaking');
+                await fit('opening strip');await snap('opening');
+                await strip.locator('summary').click();
+                await page.waitForFunction(()=>document.querySelector('.opening-strip audio').paused);
                 const endings=page.locator('[name="bridge-ending"]');
                 assert.equal(await endings.count(),2);
                 for(const n of [0,1]){

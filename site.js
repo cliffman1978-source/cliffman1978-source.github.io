@@ -3,6 +3,18 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const sections = all('main > section');
+  const opening = $('.opening-strip');
+  if (opening) {
+    const recording=opening.querySelector('audio');
+    const strip=[...opening.querySelectorAll('li')];
+    const cues=[0,2.98,6.78,10.03,12.105];
+    const follow=()=>{
+      const active=recording.paused ? -1 : cues.filter(t=>recording.currentTime>=t).length-1;
+      strip.forEach((row,i)=>row.classList.toggle('speaking',active===i));
+    };
+    for (const event of ['play','pause','seeked','timeupdate','ended']) recording.addEventListener(event,follow);
+    opening.addEventListener('toggle',()=>{if(!opening.open)recording.pause()});
+  }
   const lessons = all('.lesson');
   const filters = all('.filter');
   const search = $('#guide-search');
@@ -111,8 +123,10 @@
     [...cards.children].forEach((button,i)=>{
       const face=deck[i], shown=i===first || i===second || matched.has(i);
       button.classList.toggle('revealed',shown);
-      button.querySelector('img').hidden=!shown;
-      button.querySelector('span').hidden=shown;
+      const img=button.querySelector('img');
+      if(face==='Pip')img.src='assets/realm-update/'+(matched.has(i)?'pip':'pair-pip')+'.webp';
+      img.hidden=!shown;
+      button.querySelector('span').hidden=!shown;
       button.setAttribute('aria-label','Card '+(i+1)+(shown?', '+face:', face down')+(matched.has(i)?', matched':''));
       button.disabled=matched.has(i);
     });
@@ -122,7 +136,7 @@
     cards.replaceChildren(...deck.map((face,i)=>{
       const b=document.createElement('button');b.type='button';
       const img=document.createElement('img');img.src='assets/realm-update/pair-'+({'Pip':'pip','Rowan':'rowan','Queen Amber':'amber'}[face])+'.webp';img.alt='';
-      const back=document.createElement('span');back.textContent='✦';b.append(img,back);
+      const label=document.createElement('span');label.textContent=face;b.append(img,label);
       b.addEventListener('click',()=>{
         if(timeout!==null || first===i || matched.has(i))return;
         if(first===null){first=i;drawCards();pairs.querySelector('[role=status]').textContent='Choose a second card.';return;}
