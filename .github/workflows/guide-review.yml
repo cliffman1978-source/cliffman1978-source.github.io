@@ -51,6 +51,16 @@ jobs:
                 await page.waitForSelector('#comic-preview:visible');
                 await page.waitForFunction(()=>{const y=document.querySelector('#comic-preview').getBoundingClientRect().top;return y>=0 && y<150});
                 await snap('choice');
+                const strip=page.locator('.opening-strip');
+                await strip.locator('summary').click();
+                assert.equal(await strip.locator('li').count(),5);
+                await strip.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                const preview=strip.locator('audio');
+                await preview.evaluate(async audio=>{audio.muted=true;await audio.play();audio.currentTime=3.5});
+                await page.waitForSelector('.opening-strip li:nth-child(2).speaking');
+                await fit('opening strip');await snap('opening');
+                await strip.locator('summary').click();
+                await page.waitForFunction(()=>document.querySelector('.opening-strip audio').paused);
                 const endings=page.locator('[name="bridge-ending"]');
                 assert.equal(await endings.count(),2);
                 for(const n of [0,1]){
@@ -86,7 +96,19 @@ jobs:
                   }
                 }
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
-                assert.equal(screens,19);
+                assert.equal(screens,23);
+                await page.evaluate(()=>{location.hash='the-missing-address'});
+                await page.waitForSelector('#the-missing-address[open]:visible');
+                await page.evaluate(()=>{location.hash='daily-streak'});
+                await page.waitForSelector('#daily-streak[open]:visible');
+                assert.equal(await page.locator('#daily-streak .game-shot img').count(),2);
+                await fit('streak');
+                await page.evaluate(()=>{location.hash='petal-storm'});
+                await page.waitForSelector('#petal-storm[open]:visible');
+                const chapter=page.locator('#petal-storm .game-shot img');
+                assert.equal(await chapter.count(),3);
+                await chapter.evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+                await fit('Petal Storm');await snap('petal');
                 await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>i.hasAttribute('src')).map(i=>{i.loading='eager';return i.decode()}))});
                 console.log('All sections, images, 50 friends, search and both endings checked at '+width+' px');
                 await page.close();

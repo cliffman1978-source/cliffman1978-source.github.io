@@ -74,7 +74,7 @@ if(kind.startsWith('MODE:')){puzzle(kind.slice(5));return;}
 if(kind==='MATCH'){puzzle('swap');return;}
 if(['HAMMER','BOMB','LIGHTNING','RAINBOW','SHUFFLE','HINT'].includes(kind)){
 icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x++){let col=(x+y*2)%5,px=105+x*24,py=23+y*24;if(kind==='HINT'){if(y===1&&[1,3].includes(x))col=0;if(x===2&&y===1)col=3;if(x===2&&y===2)col=0;}if(kind==='SHUFFLE'){px+=Math.sin(a*TAU+x)*8*Math.sin(a*Math.PI);py+=Math.sin(a*TAU+y)*8*Math.sin(a*Math.PI);if(a===1)col=(col+2)%5;}const hit=kind==='HAMMER'?x===2&&y===2:kind==='BOMB'?Math.abs(x-2)<=1&&Math.abs(y-2)<=1:kind==='LIGHTNING'?x===2||y===2:kind==='RAINBOW'?(x+y*2)%5===1:false;gem(px,py,col,10*(hit?1-a*(1-smooth(3.5,4.4,t)):1));if(kind==='HINT'&&x===2&&[1,2].includes(y))circle(px,py,12,null,'#bd8b23');}if(kind==='HINT')arrow([[153,71],[153,47]]);text(kind==='HINT'?'SWAP UP TO MAKE THREE':kind==='SHUFFLE'?'MIX GEMS · KEEP YOUR GOALS':kind==='HAMMER'?'ONE SELECTED TILE':kind==='BOMB'?'3 × 3 AREA':kind==='LIGHTNING'?'ONE ROW + ONE COLUMN':'EVERY GEM OF ONE COLOUR',150,146,10);
-}else if(kind==='FIREFLY'||kind==='FLIGHT'){const hit=t>=3,rescued=t>=1.5;let x=t<1.5?lerp(35,105,smooth(0,1.5,t)):lerp(105,185,smooth(1.8,3,t));for(let i=0;i<3;i++)if(i||!rescued){circle(105+i*35,64+Math.sin(i)*18,9,'#ffe59c');circle(105+i*35,64+Math.sin(i)*18,3,'#dca72a');}for(let i=0;i<3;i++){c.beginPath();c.arc(213,75,10+i*5,time+i,time+i+Math.PI*1.5);c.strokeStyle='#976bc4';c.lineWidth=2;c.stroke();}icon('realm-update/pip.webp',x-(hit?14:0),70+(hit?8:0),26);text('HEALTH: '+(hit?'75%':'100%'),150,23,13);text(hit?'GUST HIT: −25%':'STEER TO RESCUE',150,126,12);text(rescued?'EARNED: 1 / 15 OF THE COIN PRIZE':'EARNED: 0 COINS',150,146,10);
+}else if(kind==='FIREFLY'||kind==='FLIGHT'){const hit=t>=3,rescued=t>=1.5;let x=t<1.5?lerp(35,105,smooth(0,1.5,t)):lerp(105,185,smooth(1.8,3,t));for(let i=0;i<3;i++)if(i||!rescued){circle(105+i*35,64+Math.sin(i)*18,9,'#ffe59c');circle(105+i*35,64+Math.sin(i)*18,3,'#dca72a');}for(let i=0;i<3;i++){c.beginPath();c.arc(213,75,10+i*5,time+i,time+i+Math.PI*1.5);c.strokeStyle='#976bc4';c.lineWidth=2;c.stroke();}icon(hit?'pip-sad.webp':'realm-update/pip.webp',x-(hit?14:0),70+(hit?8:0),26);text('HEALTH: '+(hit?'75%':'100%'),150,23,13);text(hit?'GUST HIT: −25%':'STEER TO RESCUE',150,126,12);text(rescued?'EARNED: 1 / 15 OF THE COIN PRIZE':'EARNED: 0 COINS',150,146,10);
 }else if(kind.startsWith('OBSTACLE:')){const n=+kind.split(':')[1],ice=n===6;for(let i=0;i<3;i++)gem(85+i*36,ice?76:112,0,13);if(a<.85||n===13){if(ice)box(125,51,49,49,'#bdeaff88','#70b9db');if(n===7){box(125,45,49,49,'#b98951','#81562e');line(130,49,169,89,'#e7c185',5);line(169,49,130,89,'#e7c185',5);}if(n===12){for(let i=0;i<5;i++){c.beginPath();c.ellipse(135+i*8,65+Math.sin(i)*12,8,4,i,0,TAU);c.fillStyle='#438760';c.fill();}line(126,90,173,49,'#438760',4);}if(n===13){box(125,45,49,49,'#9aa9ad','#687d81');if(a>.85){line(148,48,142,68,'#354e55',3);line(142,68,162,89,'#354e55',3);}}}else burst(150,70,28);pointer(121,ice?76:112);text(ice?'MATCH ON ICE':'MATCH NEXT TO THE OBSTACLE',150,23,11);text(n===13?'REPEAT TO CRACK STONE':a>.85?'LAYER CLEARED':'MAKE A MATCH',150,148,10);
 }else if(kind.startsWith('POWER:')){const power=kind.split(':')[1],gather=Math.floor(time/5)%2===1,count=gather?(power==='RAINBOW'?9:power==='ROW'?5:7):(power==='ROW'?4:5);for(let i=0;i<count;i++){let p=[27+i*22,72];if(gather)p=[38+(i%3)*25,43+Math.floor(i/3)*25];else if(power==='BOMB')p=i<3?[35+i*25,47]:[60,47+(i-2)*25];gem(...p,0,10*(1-a*.18));}arrow([[146,72],[186,72]]);if(t>1.5)icon(power==='ROW'?'LIGHTNING':power,235,72,24+a*6);text(gather?'GATHER: '+count+' CONNECTED GEMS':power==='BOMB'?'SWAP: 5 IN A T OR L':'SWAP: '+count+' IN A LINE',150,146,11);
 }else if(kind==='FIRE_POWER'){for(let y=0;y<3;y++)for(let x=0;x<5;x++){if(x===2&&y===1){if(t<2.2)icon('LIGHTNING',150,73,17);}else gem(74+x*38,37+y*36,(x+y)%5,14*(y===1?1-a:1));}if(t<2)pointer(150,73);else line(55,73,245,73,'#efbb37',4);text('GATHER / SHIFT: TAP A ROW POWER',150,146,10);
@@ -105,9 +105,13 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  turned.forEach((flip,i)=>{
   const x=103+i*94,y=64,scale=Math.max(.06,Math.abs(Math.cos(flip*Math.PI)));
   c.save();c.translate(x,y);c.scale(scale,1);
-  if(flip<.5)icon('practice/butterfly-card.webp',0,0,47);
-  else {box(-32,-42,64,84,'#fff4d7','#c9a669');icon('realm-update/pair-amber.webp',0,0,28);}
+  if(flip<.5)icon('practice/waffles-card.webp',0,0,40);
+  else {
+   box(-39,-40,78,80,t>2?'#c9f6e8':'#fff4d7','#203954');
+   icon('realm-update/pair-amber.webp',0,-7,30);
+  }
   c.restore();
+  if(flip>.92)text('Queen Amber',x,y+33,10);
  });
  if(t>2.2&&t<3)burst(150,67,44);
  text(t<2?'TURN OVER TWO CARDS':'A MATCH: TWO QUEEN AMBER CARDS',150,146,11);
