@@ -105,8 +105,6 @@
 .wheel-spoke img{height:13%;width:auto}
 .wheel-practice .spin-stage::after{content:'';position:absolute;top:5px;border-inline:10px solid transparent;border-top:20px solid #ffbe44;filter:drop-shadow(0 1px 2px #173d35)}
 .practice-reels{display:grid;width:100%;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.practice-reels img{box-sizing:border-box;width:100%;aspect-ratio:1;object-fit:contain;padding:10%;background:#fff5df;border:3px solid transparent;border-radius:8px}
-.practice-reels img.paying{border-color:#ffbe44;background:#ffe4a2}
 .bonus-practice .demo-controls button{background:#ffe4a0;border-color:#bc964d}
 .bonus-practice select{min-height:44px;font:inherit}
 .bonus-practice [role=status]{font-weight:700;margin:.8em 0 .25em}
@@ -354,7 +352,12 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
  @keyframes speaking-bob {to{transform:translateY(-4px) rotate(-4deg);}}
 }
 
-#petal-storm,#the-missing-address{scroll-margin-top:90px}
+#petal-storm,#the-missing-address,#festival-frost{scroll-margin-top:90px}
 #petal-storm .story-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
 #petal-storm .game-shot img{height:auto;max-height:510px}
 @media(max-width:740px){#petal-storm .story-shots{grid-template-columns:1fr;max-width:360px;margin-inline:auto}}
+
+.frost-example{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:clamp(1rem,4vw,3rem);align-items:center}
+.frost-example .game-shot{margin:0}
+.frost-example a{font-weight:750}
+@media(max-width:700px){.frost-example{grid-template-columns:1fr;gap:0}}

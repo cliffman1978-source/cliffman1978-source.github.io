@@ -68,7 +68,6 @@ if(bonusScenery[kind]){
  }
  box(0,132,300,28,'#fff7deed','#d5b770');
  if(kind==='FIREFLY'||kind==='FLIGHT'){box(83,6,134,23,'#fff7deeb');box(75,110,150,21,'#fff7deeb');}
- if(kind==='SLOTS')box(24,5,252,114,'#153f3ee8','#f3cf71');
 }
 if(kind.startsWith('MODE:')){puzzle(kind.slice(5));return;}
 if(kind==='MATCH'){puzzle('swap');return;}
@@ -124,33 +123,44 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
   if(t>2.1)circle(x+w*.775,y+h*.362,14+Math.sin(t*3),null,'#f52179');
  }
  text(t<2.1?'COMPARE THE TWO BAKERY PICTURES':'THE STRIPES ON THE AWNING CHANGED',150,146,10);
-}else if(kind==='SLOTS'){
+ }else if(kind==='SLOTS'){
  const cabinet=asset('practice/firefly-cabinet.webp');
- if(cabinet.complete&&cabinet.naturalWidth)c.drawImage(cabinet,19,1,262,128);
- const types=['HAMMER','COMPASS','COINS','LIGHTNING','HINT'];
+ if(cabinet.complete&&cabinet.naturalWidth)c.drawImage(cabinet,2,0,296,135);
+ const pip='realm-update/pair-pip.webp';
+ const types=[pip,'realm-update/pair-rowan.webp','COINS','realm-update/pair-mara.webp','HAMMER'];
  for(let row=0;row<3;row++)for(let col=0;col<5;col++){
-  const x=64+col*43,y=28+row*35;
-  box(x-19,y-15,38,30,'#fff3d9','#bf9b78');
-  const stopped=t>1.3+col*.17;
-  const symbol=stopped&&row===1?'COINS':types[(col+2*row+(stopped?0:Math.floor(t*14)))%5];
-  icon(symbol,x,y,13);
+  const x=46+col*52,y=29+row*38;
+  const stopped=t>1.3+col*.17,paid=stopped&&row===1;
+  box(x-25,y-18,50,36,paid?'#ffe88c':'#fff3d9',paid?'#af6110':'#683e50');
+  const symbol=paid?pip:types[(col+2*row+(stopped?0:Math.floor(t*14)))%5];
+  icon(symbol,x,y,17);
  }
- if(t>2.3)line(42,63,257,63,'#da9a286b',3);
- text(t<2.3?'SPIN THE FIVE REELS':'THE MIDDLE PAYLINE MATCHES',150,147,11);
+ text(t<2.3?'SPIN THE FIVE REELS':'FIVE PIPS ON THE MIDDLE PAYLINE',150,151,12);
 }else if(kind==='WHEEL'){
- const centre=[150,66],radius=58,rotation=(1-Math.pow(1-a,3))*2*TAU;
+ // Each example alternates a quest spot and its matching token prize.
+ const turn=Math.floor(time/5)%4,token=turn%2===1,lower=turn>=2;
+ const cx=77,cy=81,radius=69,rotation=(1-Math.pow(1-a,3))*(lower?2.5:2)*TAU;
  const face=asset('practice/petal-wheel.svg');
- c.save();c.translate(...centre);c.rotate(rotation-Math.PI/2-TAU/24);
+ c.save();c.translate(cx,cy);c.rotate(rotation-Math.PI/2-TAU/24);
  if(face.complete&&face.naturalWidth)c.drawImage(face,-radius,-radius,2*radius,2*radius);
  c.restore();
+ function duck(x,y,size,splat){
+  const sprite=asset('practice/waffles.webp');
+  if(sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,320,splat?320:0,320,320,x-size/2,y-size/2,size,size);
+ }
  const prizes=['COINS','COINS','HINT','SHUFFLE','HAMMER','BOMB','COINS','COINS','LIGHTNING','RAINBOW','TIME','HAMMER'];
  prizes.forEach((prize,i)=>{
-  const angle=rotation-Math.PI/2+i*TAU/12;
-  icon(prize,centre[0]+Math.cos(angle)*radius*.67,centre[1]+Math.sin(angle)*radius*.67,8.5);
+  const angle=rotation-Math.PI/2+i*TAU/12,x=cx+Math.cos(angle)*radius*.71,y=cy+Math.sin(angle)*radius*.71;
+  if(!token&&(i===0||i===6))duck(x,y,23,i===6);
+  else icon(prize,x,y,10.5);
  });
- circle(...centre,12,'#f0c170','#b58542');icon('realm-update/pair-pip.webp',...centre,12);
- c.fillStyle='#9c7336';c.beginPath();c.moveTo(142,5);c.lineTo(158,5);c.lineTo(150,20);c.closePath();c.fill();
- text(t<2.5?'TAP THE WHEEL TO SPIN':'THE POINTER STOPS ON 50 COINS',150,147,11);
+ circle(cx,cy,15,'#f0c170','#b58542');icon('realm-update/pair-pip.webp',cx,cy,15);
+ c.fillStyle='#203954';c.beginPath();c.moveTo(cx-9,4);c.lineTo(cx+9,4);c.lineTo(cx,21);c.closePath();c.fill();
+ box(154,9,138,28,token?'#acebde':'#ffda7a','#203954');
+ text(token?'TOKEN SPIN':'QUEST SPIN',223,28,14);
+ if(token)icon('COINS',223,72,27);else duck(223,72,60,lower);
+ text(token?(lower?'150 COINS':'50 COINS'):(lower?'SPLAT!':'QUACK!'),223,121,17,token?'#155b55':'#a32353');
+ text(token?'ALL 12 SPOTS PAY':'NO PRIZE · 1 IN 6',223,142,13);
 }else if(kind==='TOKEN'){icon('WHEEL',51,70,26);arrow([[89,70],[124,70]]);icon('INVENTORY',161,70,29);arrow([[199,70],[222,70]]);icon('WHEEL',253,70,24);text('SAVED TOKEN → INVENTORY → REPLAY',150,143,10);
 }else if(kind==='BUILD'){
  scene(a<.6?'map':'build',a<.6?8:13);

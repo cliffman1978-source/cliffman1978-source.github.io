@@ -4,7 +4,7 @@
   const pick = count => Math.floor(Math.random() * count);
   const image = name => {
     const icon = new Image();
-    icon.src = 'assets/icons/' + name + '.webp?v=realm-art-2';
+    icon.src = name.includes('/') ? 'assets/' + name + '.webp' : 'assets/icons/' + name + '.webp?v=realm-art-2';
     icon.alt = '';
     return icon;
   };
@@ -12,17 +12,15 @@
   function enableSpin(panel, play) {
     const button = panel.querySelector('button');
     const status = panel.querySelector('[role="status"]');
+    const controls = panel.querySelectorAll('button, fieldset, select');
     button.addEventListener('click', async () => {
       if (button.disabled) return;
-      button.disabled = true;
-      const stake = panel.querySelector('select');
-      if (stake) stake.disabled = true;
+      controls.forEach(control => { control.disabled = true; });
       status.textContent = 'Spinning…';
       try {
         status.textContent = await play();
       } finally {
-        button.disabled = false;
-        if (stake) stake.disabled = false;
+        controls.forEach(control => { control.disabled = false; });
       }
     });
     panel.querySelector('.spin-stage').addEventListener('click', () => button.click());
@@ -35,17 +33,44 @@
     ['coins',50], ['coins',100], ['hint',1], ['shuffle',1], ['hammer',1], ['bomb',1],
     ['coins',150], ['coins',250], ['lightning',1], ['rainbow',1], ['time',1], ['hammer',2]
   ];
-  prizes.forEach(([name, amount], i) => {
-    const spoke = document.createElement('div');
-    spoke.className = 'wheel-spoke';
-    spoke.style.setProperty('--spoke-angle', (i * 30) + 'deg');
-    const quantity = document.createElement('span');
-    quantity.className = 'wheel-amount';
-    quantity.textContent = name === 'coins' ? String(amount) : '×' + amount;
-    spoke.append(quantity, image(name));
-    face.append(spoke);
-  });
+  // Quest spins share the in-game token order, except for these two opposite spots.
+  const ducks = {
+    0: { label: 'QUACK!', art:'quack', joke:'Waffles honked. The prize flew south.' },
+    6: { label: 'SPLAT!', art:'splat', joke:'He ducked. The pie ducked too.' }
+  };
+  const questSpin = () => wheel.querySelector('input:checked').value === 'quest';
   let angle = 0;
+  function drawWheel() {
+    const quest = questSpin();
+    face.replaceChildren();
+    angle = 0;
+    face.style.transform = 'rotate(0deg)';
+    face.style.setProperty('--rest-angle', '0deg');
+    prizes.forEach(([name, amount], i) => {
+      const spoke = document.createElement('div');
+      spoke.className = 'wheel-spoke';
+      spoke.style.setProperty('--spoke-angle', (i * 30) + 'deg');
+      const quantity = document.createElement('span');
+      quantity.className = 'wheel-amount';
+      if (quest && ducks[i]) {
+        const duck = document.createElement('span');
+        duck.className = 'wheel-duck ' + ducks[i].art;
+        spoke.classList.add('is-blank');
+        quantity.textContent = ducks[i].label;
+        spoke.append(quantity, duck);
+      } else {
+        quantity.textContent = name === 'coins' ? String(amount) : '×' + amount;
+        spoke.append(quantity, image(name));
+      }
+      face.append(spoke);
+    });
+    wheel.querySelector('button').textContent = quest ? 'Try a quest spin' : 'Try a token spin';
+    wheel.querySelector('[role="status"]').textContent = quest
+      ? 'QUACK! and SPLAT! give no prize. The other 10 spots pay.'
+      : 'All 12 spots pay. Look for the 50 and 150 coins where Waffles was.';
+  }
+  wheel.querySelector('fieldset').addEventListener('change',drawWheel);
+  drawWheel();
   enableSpin(wheel, async () => {
     const index = pick(prizes.length);
     const end = (360 - index * 30) % 360;
@@ -58,26 +83,66 @@
     angle = end;
     face.style.transform = rotate(angle);
     face.style.setProperty('--rest-angle', angle + 'deg');
+    const duck = questSpin() && ducks[index];
+    if (duck) return duck.label + ' ' + duck.joke + ' No prize or free respin.';
     const [name, amount] = prizes[index];
     const label = name === 'time' ? 'time / move booster' : name;
-    return 'Practice prize: ' + amount + ' ' + label + (amount > 1 && name !== 'coins' ? 's' : '') + '.';
+    return 'You landed on ' + amount + ' ' + label + (amount > 1 && name !== 'coins' ? 's' : '') + '.';
   });
 
   const slots = document.querySelector('.slots-practice');
   const reels = slots.querySelector('.practice-reels');
-  // A subset of ordinary game symbols with their line payouts per 500 coins staked.
-  const symbols = {hammer:[84,420,1260,3780], hint:[42,210,840,2940],
-    lightning:[105,525,1890,5880], coins:[252,1260,4200,12600], compass:[210,1050,3780,9450]};
+  const guides = [...document.querySelectorAll('.cast-entry')];
+  const picker = slots.querySelector('#practice-guide');
+  const stakePicker = slots.querySelector('.demo-controls select');
+  const nameAt = index => guides[index].querySelector('h3').textContent;
+  guides.forEach((guide,index) => {
+    picker.add(new Option(nameAt(index) + ' · ' + guide.querySelector('p').textContent, index));
+  });
+  // A sample of ordinary symbols. Index and line payouts mirror SideQuests.gd.
+  // The game divides a single stake over five paylines, rounding each down.
+  const symbols = {
+    Pip:[126,630,2100,31500], guide:[105,525,1680,5250], guest:[84,420,1260,4200],
+    hammer:[84,420,1260,3780], hint:[42,210,840,2940], lightning:[105,525,1890,5880],
+    coins:[252,1260,4200,12600], compass:[210,1050,3780,9450]
+  };
   const names = Object.keys(symbols);
   const lines = [[0,0,0,0,0],[1,1,1,1,1],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
-  const cells = Array.from({length: 15}, (_, i) => {
-    const icon = image(names[(i + Math.floor(i / 5)) % names.length]);
-    reels.append(icon);
-    return icon;
+  const cells = Array.from({length: 15}, () => {
+    const cell = document.createElement('span');
+    cell.className = 'reel-cell';
+    cell.setAttribute('role','img');
+    reels.append(cell);
+    return cell;
   });
+  function guest() { return nameAt(+picker.value) === 'Mara' ? 'Rowan' : 'Mara'; }
+  function setCell(cell, symbol) {
+    const local = +picker.value;
+    let label = symbol;
+    let art;
+    if (symbol === 'guide') {
+      label = nameAt(local);
+      art = guides[local].querySelector('.cast-art').cloneNode();
+    } else if (symbol === 'guest') {
+      label = guest();
+      art = image('realm-update/pair-' + label.toLowerCase());
+    } else {
+      art = image(symbol === 'Pip' ? 'realm-update/pair-pip' : symbol);
+    }
+    cell.setAttribute('aria-label',label);
+    cell.replaceChildren(art);
+    cell.classList.remove('paying');
+  }
+  function showCast() {
+    const sample = ['guide','coins','Pip','lightning','guest','hammer','Pip','guest','guide','coins','Pip','guest','compass','coins','guide'];
+    cells.forEach((cell,i) => setCell(cell,sample[i]));
+    slots.querySelector('[role="status"]').textContent = 'Pip, ' + nameAt(+picker.value) + ' and ' + guest() + ' are on the reels. Match from either end of a payline.';
+  }
+  showCast();
+  picker.addEventListener('change',showCast);
   enableSpin(slots, async () => {
     const grid = cells.map(() => names[pick(names.length)]);
-    const stake = Number(slots.querySelector('select').value);
+    const stake = Number(stakePicker.value);
     cells.forEach(cell => cell.classList.remove('paying'));
     await Promise.all(cells.map(async (cell, i) => {
       if (!reducedMotion.matches) {
@@ -85,8 +150,7 @@
         await cell.animate([{transform:'translateY(-22%)',opacity:.2},{transform:'none',opacity:1}],
           {duration, iterations:3}).finished;
       }
-      cell.src = 'assets/icons/' + grid[i] + '.webp?v=realm-art-2';
-      cell.alt = grid[i];
+      setCell(cell,grid[i]);
     }));
     let total = 0, wins = 0;
     for (const line of lines) {
@@ -102,6 +166,6 @@
       }
       if (best) { wins++; total += best; matches.forEach(i => cells[i].classList.add('paying')); }
     }
-    return wins ? 'Practice win: ' + total + ' coins across ' + wins + (wins === 1 ? ' payline.' : ' paylines.') : 'No matching payline this spin. Try again.';
+    return wins ? 'You matched ' + wins + (wins === 1 ? ' payline' : ' paylines') + ' for ' + total + ' practice coins.' : 'No matching payline this spin. Try again.';
   });
 })();
