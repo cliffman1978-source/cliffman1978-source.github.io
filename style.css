@@ -353,3 +353,8 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
  .opening-strip li.speaking img {animation:speaking-bob .55s ease-in-out infinite alternate;}
  @keyframes speaking-bob {to{transform:translateY(-4px) rotate(-4deg);}}
 }
+
+#petal-storm,#the-missing-address{scroll-margin-top:90px}
+#petal-storm .story-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#petal-storm .game-shot img{height:auto;max-height:510px}
+@media(max-width:740px){#petal-storm .story-shots{grid-template-columns:1fr;max-width:360px;margin-inline:auto}}

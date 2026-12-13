@@ -79,7 +79,7 @@
     $('.current-section').textContent = destination?.textContent || '';
     if (menu.open && menu.contains(document.activeElement)) menu.querySelector('summary').focus();
     menu.open = false;
-    if (id === 'chapter-one') target.open = true;
+    if (target?.matches('details.chapter-example')) target.open = true;
     for(const button of all('.header nav a')) {
       if(button.hash==='#'+view) button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
     }
@@ -99,7 +99,7 @@
     for (const player of all('audio, video')) if (!player.paused && player.parentElement.closest('[hidden]')) player.pause();
     requestAnimationFrame(()=>{
       if(id==='comic-preview') { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
-      else if(target?.classList.contains('lesson') || id==='explore' || id==='chapter-one' || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
+      else if(target?.classList.contains('lesson') || id==='explore' || target?.classList.contains('chapter-example') || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
       else if(!panels.includes(target)) window.scrollTo({top:0,behavior:'instant'});
     });
   }
