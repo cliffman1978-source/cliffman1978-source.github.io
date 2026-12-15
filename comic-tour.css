@@ -175,3 +175,75 @@
 @media (prefers-reduced-motion:no-preference) {
   #region-marker {transition:left .25s ease-out,top .25s ease-out}
 }
+
+/* Waffles' replies stay alongside the line that prompts them. */
+.duck-thought {
+  display:grid;position:relative;grid-template-columns:auto minmax(0,1fr);
+  grid-template-rows:auto auto;column-gap:.55rem;align-items:center;
+  margin:.65em 0 .4em;padding:.43rem .9rem .43rem .48rem;width:fit-content;max-width:100%;
+  border:2px solid var(--plum-ink);border-radius:22px;
+  color:var(--plum-ink);background:var(--halftone),#fff1a9;
+  box-shadow:1px 2px var(--plum-ink);text-align:left;
+}
+.duck-thought::before {
+  content:'';grid-row:span 2;width:48px;aspect-ratio:1;
+  background:url('assets/practice/waffles.webp') 100% 0/200% 200% no-repeat;
+}
+.duck-thought small {
+  display:block;align-self:end;color:#782048;margin:0;
+  font:800 .8rem/1.13 RealmNunito,system-ui,sans-serif;
+}
+.duck-thought em {
+  display:block;align-self:start;font:800 1.15rem/1.17 Baloo,RealmNunito,system-ui,sans-serif;
+  margin:.12em 0 0;overflow-wrap:anywhere;text-wrap:balance;
+}
+.opening-strip li div {min-width:0;overflow-wrap:anywhere}
+.opening-strip .duck-thought {padding:.32rem .62rem .32rem .28rem;column-gap:.34rem}
+.opening-strip .duck-thought::before {width:34px}
+.opening-strip .duck-thought em {font-size:1rem}
+.opening-strip li.speaking .duck-thought {background:#ffdc6c}
+.comic-sampler {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;
+  align-items:start;margin:1rem clamp(.2rem,1.3vw,1rem);
+}
+.comic-sampler details {
+  border:2px solid var(--plum-ink);border-radius:16px;box-shadow:0 3px var(--plum-ink);
+  background:var(--halftone),#fffdf3;
+}
+.comic-sampler summary {font-size:1.15rem;padding:.8rem;border-radius:14px;background:#b8f1e4}
+.comic-sampler details:nth-child(even) summary {background:#ffd3dc}
+.comic-sampler details[open] summary {background:#ffda6c}
+.comic-sampler details p {margin:.85rem 1rem;line-height:1.42}
+.comic-sampler .duck-thought,#chapter-one>.duck-thought {margin:.9rem;max-width:calc(100% - 1.8rem)}
+.comic-sampler .punchline {
+  padding:.7rem .8rem;font:800 1.25rem/1.2 Baloo,RealmNunito,sans-serif;
+  color:var(--plum-ink);border-radius:10px;background:var(--rays);text-wrap:balance;
+}
+.comic-sampler .saved-ending {display:block;width:min(11rem,80%);margin:1rem auto;cursor:zoom-in}
+.comic-sampler .saved-ending img {display:block;width:100%;height:auto;border-radius:.6rem;box-shadow:0 3px var(--plum-ink)}
+.lunch-cover {
+  margin:.8rem .15rem;padding:clamp(1.2rem,4vw,2.6rem);
+  background:url('assets/districts/district-00.webp') center/cover;
+  border:2px solid var(--plum-ink);border-radius:14px;
+}
+.lunch-cover p {
+  background:var(--paper);color:var(--ink);border:2px solid var(--plum-ink);
+  margin:0 auto 1em 0;max-width:31ch;padding:.7em .9em;
+  border-radius:16px 16px 16px 0;box-shadow:1px 3px var(--plum-ink);font-weight:800;
+}
+.lunch-cover .duck-thought {margin-left:auto}
+.lunch-cover .duck-thought::before {width:clamp(48px,12vw,98px)}
+.lunch-cover .duck-thought em {font-size:clamp(1.2rem,2.6vw,2rem)}
+#daily-preview>.tour-link {margin:1rem}
+@media (max-width:650px) {
+  .comic-sampler {grid-template-columns:minmax(0,1fr)}
+  .opening-strip li div {padding:8px}
+  .opening-strip .duck-thought small {font-size:.73rem}
+  .opening-strip .duck-thought::before {width:27px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .opening-strip li.speaking .duck-thought,.comic-sampler details[open] .duck-thought,
+  .comic-sampler details[open] .punchline,#daily-preview[open] .lunch-cover .duck-thought {
+    animation:arrive .35s ease-out;
+  }
+}

@@ -33,7 +33,7 @@
     ['coins',50], ['coins',100], ['hint',1], ['shuffle',1], ['hammer',1], ['bomb',1],
     ['coins',150], ['coins',250], ['lightning',1], ['rainbow',1], ['time',1], ['hammer',2]
   ];
-  // Quest spins share the in-game token order, except for these two opposite spots.
+  // Waffles stays on the same two wedges. Only token spins pay their coin values.
   const ducks = {
     0: { label: 'QUACK!', art:'quack', joke:'Waffles honked. The prize flew south.' },
     6: { label: 'SPLAT!', art:'splat', joke:'He ducked. The pie ducked too.' }
@@ -52,11 +52,20 @@
       spoke.style.setProperty('--spoke-angle', (i * 30) + 'deg');
       const quantity = document.createElement('span');
       quantity.className = 'wheel-amount';
-      if (quest && ducks[i]) {
+      if (ducks[i]) {
         const duck = document.createElement('span');
         duck.className = 'wheel-duck ' + ducks[i].art;
-        spoke.classList.add('is-blank');
-        quantity.textContent = ducks[i].label;
+        spoke.classList.add(quest ? 'is-blank' : 'pays-coins');
+        const nameTag = document.createElement('span');
+        nameTag.className = 'wheel-gag';
+        nameTag.textContent = ducks[i].label;
+        quantity.append(nameTag);
+        if (!quest) {
+          const payout = document.createElement('span');
+          payout.className = 'wheel-coins';
+          payout.textContent = String(amount);
+          quantity.append(payout);
+        }
         spoke.append(quantity, duck);
       } else {
         quantity.textContent = name === 'coins' ? String(amount) : '×' + amount;
@@ -67,7 +76,7 @@
     wheel.querySelector('button').textContent = quest ? 'Try a quest spin' : 'Try a token spin';
     wheel.querySelector('[role="status"]').textContent = quest
       ? 'QUACK! and SPLAT! give no prize. The other 10 spots pay.'
-      : 'All 12 spots pay. Look for the 50 and 150 coins where Waffles was.';
+      : 'All 12 spots pay. QUACK! pays 50 coins and SPLAT! pays 150 coins.';
   }
   wheel.querySelector('fieldset').addEventListener('change',drawWheel);
   drawWheel();
@@ -83,9 +92,11 @@
     angle = end;
     face.style.transform = rotate(angle);
     face.style.setProperty('--rest-angle', angle + 'deg');
-    const duck = questSpin() && ducks[index];
-    if (duck) return duck.label + ' ' + duck.joke + ' No prize or free respin.';
+    const duck = ducks[index];
     const [name, amount] = prizes[index];
+    if (duck) return questSpin()
+      ? duck.label + ' ' + duck.joke + ' No prize or free respin.'
+      : duck.label + ' You landed on ' + amount + ' coins.';
     const label = name === 'time' ? 'time / move booster' : name;
     return 'You landed on ' + amount + ' ' + label + (amount > 1 && name !== 'coins' ? 's' : '') + '.';
   });

@@ -54,10 +54,12 @@ jobs:
                 const strip=page.locator('.opening-strip');
                 await strip.locator('summary').click();
                 assert.equal(await strip.locator('li').count(),5);
+                assert.equal(await strip.locator('li .duck-thought').count(),5);
                 await strip.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
                 const preview=strip.locator('audio');
                 await preview.evaluate(async audio=>{audio.muted=true;await audio.play();audio.currentTime=3.5});
                 await page.waitForSelector('.opening-strip li:nth-child(2).speaking');
+                assert.equal(await strip.locator('li:nth-child(2) .duck-thought em').innerText(),'Swallow normally.');
                 await fit('opening strip');await snap('opening');
                 await strip.locator('summary').click();
                 await page.waitForFunction(()=>document.querySelector('.opening-strip audio').paused);
@@ -69,8 +71,29 @@ jobs:
                   await d.locator('img').evaluate(img=>img.decode());
                   assert.equal(await page.locator('[name="bridge-ending"][open]').count(),1);
                   assert.ok(await d.locator('figcaption').isVisible());
+                  assert.ok(await d.locator('.duck-thought').isVisible());
                 }
                 await fit('endings');
+                for(const [section,group,count] of [['chapter-one','path-peek',4],['daily-preview','lunch-clue',2]]){
+                  await page.evaluate(id=>{location.hash=id},section);
+                  await page.waitForSelector('#'+section+'[open]:visible');
+                  const choices=page.locator('details[name="'+group+'"]');
+                  assert.equal(await choices.count(),count);
+                  for(let i=0;i<count;i++){
+                    const choice=choices.nth(i);
+                    await choice.locator('summary').click();
+                    assert.equal(await page.locator('details[name="'+group+'"][open]').count(),1);
+                    assert.ok(await choice.locator(group==='lunch-clue'?'.punchline':'.duck-thought').isVisible());
+                    if(group==='lunch-clue'){
+                      const photo=choice.locator('.saved-ending img');
+                      await photo.evaluate(img=>img.decode());
+                      assert.equal(await photo.getAttribute('src'),'assets/comics/'+(i?'lunch-boots':'lunch-ants')+'.webp');
+                    }
+                    await fit(group+' choice '+i);
+                  }
+                  await page.locator('#'+section).evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));
+                  await snap(group);
+                }
                 for (const id of ['guide','friends','navigation','start','puzzles','hints','bonus','journal','support','story','explore']){
                   await page.evaluate(id=>{location.hash=id},id);
                   await page.waitForSelector('#'+id+':visible');
@@ -122,6 +145,8 @@ jobs:
                   }
                   if(['guide','navigation','bonus','puzzles'].includes(id))await snap(id);
                   if(id==='guide'){
+                    await page.locator('#guide-search').fill('Google Play refunded');
+                    await page.waitForSelector('#pip-s-market-place:visible');
                     const mail=page.locator('#quack-mail');
                     for(const query of ['quack mail','deliver relic']){
                       await page.locator('#guide-search').fill(query);
@@ -160,7 +185,7 @@ jobs:
                 await page.waitForSelector('#puzzles:visible');
                 assert.match(await page.locator('.practice-details').innerText(),/Quack Mail.*ABOVE.*TOP/);
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
-                assert.equal(screens,38);
+                assert.equal(screens,40);
                 const examples=page.locator('.guide-examples .zoom-shot');
                 assert.equal(await examples.count(),14);
                 assert.ok(await examples.evaluateAll(links=>links.every(a=>a.href===a.querySelector('img').src)));
@@ -200,14 +225,44 @@ jobs:
                 await wheel.waitFor({state:'visible'});
                 assert.equal(await wheel.locator('.wheel-spoke').count(),12);
                 assert.deepEqual(await wheel.locator('.is-blank .wheel-amount').allTextContents(),['QUACK!','SPLAT!']);
+                assert.equal(await wheel.locator('.wheel-coins').count(),0);
                 await wheel.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
                 await fit('quest wheel');await snap('wheel');
+                // Force each landing in the practice demo. Reduced motion skips the spin animation.
+                const checkWheel=async token=>{
+                  const spokes=wheel.locator('.wheel-spoke');
+                  for(const [index,label] of [[0,'QUACK!'],[6,'SPLAT!']]){
+                    const wedge=spokes.nth(index);
+                    assert.equal(await wedge.locator('.wheel-gag').innerText(),label);
+                    assert.match(await wedge.locator('.wheel-duck').evaluate(el=>getComputedStyle(el).backgroundImage),/waffles.webp/);
+                  }
+                  const results=await wheel.evaluate(async panel=>{
+                    const random=Math.random, outcomes=[];
+                    try{
+                      for(let i=0;i<12;i++){
+                        Math.random=()=>(i+.5)/12;
+                        panel.querySelector('button').click();
+                        await Promise.resolve();
+                        outcomes.push(panel.querySelector('[role="status"]').textContent);
+                      }
+                    }finally{Math.random=random;}
+                    return outcomes;
+                  });
+                  assert.equal(results.filter(r=>r.includes('You landed')).length,token?12:10);
+                  for(const [index,label,prize] of [[0,'QUACK!',50],[6,'SPLAT!',150]]){
+                    assert.ok(results[index].startsWith(label));
+                    assert.ok(results[index].includes(token?prize+' coins':'No prize or free respin.'));
+                  }
+                };
+                await checkWheel(false);
                 await wheel.locator('input[value="token"]').check();
                 assert.equal(await wheel.locator('.is-blank').count(),0);
-                const payouts=await wheel.locator('.wheel-amount').allTextContents();
-                assert.equal(payouts[0],'50');assert.equal(payouts[6],'150');
-                await wheel.locator('button').click();
-                await page.waitForFunction(()=>document.querySelector('.wheel-practice [role="status"]').textContent.includes('You landed'));
+                assert.deepEqual(await wheel.locator('.wheel-coins').allTextContents(),['50','150']);
+                await fit('token wheel');await snap('token-wheel');
+                await checkWheel(true);
+                await wheel.locator('input[value="quest"]').check();
+                assert.equal(await wheel.locator('.wheel-coins').count(),0);
+                assert.deepEqual(await wheel.locator('.is-blank .wheel-gag').allTextContents(),['QUACK!','SPLAT!']);
                 await page.evaluate(()=>{location.hash='preview-treasure-slots'});
                 await page.waitForSelector('#practice-guide:visible');
                 assert.equal(await page.locator('#practice-guide option').count(),50);

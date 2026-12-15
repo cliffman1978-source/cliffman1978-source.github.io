@@ -213,7 +213,7 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  }
  text(t<2.3?'SPIN THE FIVE REELS':'FIVE PIPS ON THE MIDDLE PAYLINE',150,151,12);
 }else if(kind==='WHEEL'){
- // Each example alternates a quest spot and its matching token prize.
+ // Show each Waffles wedge twice, first as a quest spin and then a token spin.
  const turn=Math.floor(time/5)%4,token=turn%2===1,lower=turn>=2;
  const cx=77,cy=81,radius=69,rotation=(1-Math.pow(1-a,3))*(lower?2.5:2)*TAU;
  const face=asset('practice/petal-wheel.svg');
@@ -226,17 +226,27 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  }
  const prizes=['COINS','COINS','HINT','SHUFFLE','HAMMER','BOMB','COINS','COINS','LIGHTNING','RAINBOW','TIME','HAMMER'];
  prizes.forEach((prize,i)=>{
-  const angle=rotation-Math.PI/2+i*TAU/12,x=cx+Math.cos(angle)*radius*.71,y=cy+Math.sin(angle)*radius*.71;
-  if(!token&&(i===0||i===6))duck(x,y,23,i===6);
-  else icon(prize,x,y,10.5);
+  const angle=rotation-Math.PI/2+i*TAU/12,dx=Math.cos(angle),dy=Math.sin(angle);
+  if(i===0||i===6){
+   const x=cx+dx*56,y=cy+dy*56;
+   duck(cx+dx*30,cy+dy*30,19,i===6);
+   box(x-14,y-(token?8:5),28,token?16:10,token?'#572041':'#ab2357',null);
+   text(i===6?'SPLAT!':'QUACK!',x,y+(token?-1:2),6.5,'#fff');
+   if(token){
+    icon('COINS',x-7,y+4,3.6);
+    text(i===6?'150':'50',x+3,y+6.2,6.6,'#ffed89');
+   }
+  }else icon(prize,cx+dx*radius*.71,cy+dy*radius*.71,10.5);
  });
  circle(cx,cy,15,'#f0c170','#b58542');icon('realm-update/pair-pip.webp',cx,cy,15);
- c.fillStyle='#203954';c.beginPath();c.moveTo(cx-9,4);c.lineTo(cx+9,4);c.lineTo(cx,21);c.closePath();c.fill();
+ c.fillStyle='#203954';c.beginPath();c.moveTo(cx-9,2);c.lineTo(cx+9,2);c.lineTo(cx,16);c.closePath();c.fill();
  box(154,9,138,28,token?'#acebde':'#ffda7a','#203954');
  text(token?'TOKEN SPIN':'QUEST SPIN',223,28,14);
- if(token)icon('COINS',223,72,27);else duck(223,72,60,lower);
- text(token?(lower?'150 COINS':'50 COINS'):(lower?'SPLAT!':'QUACK!'),223,121,17,token?'#155b55':'#a32353');
- text(token?'ALL 12 SPOTS PAY':'NO PRIZE · 1 IN 6',223,142,13);
+ duck(223,67,56,lower);
+ text(lower?'SPLAT!':'QUACK!',223,110,17,'#a32353');
+ if(token)icon('COINS',175,124,9);
+ text(token?(lower?'150 COINS':'50 COINS'):'NO PRIZE',token?230:223,129,14,token?'#155b55':'#a32353');
+ text(token?'ALL 12 SPOTS PAY':'2 OF 12 GIVE NO PRIZE',223,147,11);
 }else if(kind==='TOKEN'){icon('WHEEL',51,70,26);arrow([[89,70],[124,70]]);icon('INVENTORY',161,70,29);arrow([[199,70],[222,70]]);icon('WHEEL',253,70,24);text('SAVED TOKEN → INVENTORY → REPLAY',150,143,10);
 }else if(kind==='BUILD'){
  scene(a<.6?'map':'build',a<.6?8:13);
