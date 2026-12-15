@@ -1,6 +1,6 @@
 /* Native board and cabinet artwork shared with the Android release. */
 .wheel-practice .spin-stage {
-  background: linear-gradient(#fff0d666,#fff3e099),url('assets/realm-update/journal-copperleaf-railway.webp') center/cover;
+  background: linear-gradient(#fff0d666,#fff3e099),url('assets/districts/district-32.webp') center/cover;
 }
 .wheel-practice .wheel-face {
   width:min(100%,340px);container-type:inline-size;
@@ -94,12 +94,30 @@
   color:var(--ink);border:2px solid var(--ink);border-radius:14%;box-shadow:0 3px var(--ink);
 }
 .pair-cards button:not(.revealed) {
-  border:0;background:transparent url('assets/practice/waffles-card.webp') center/contain no-repeat;
+  position:relative;overflow:hidden;
+  border:2px solid #553049;box-shadow:0 3px #553049;
+  background:url('assets/practice/waffles-card.webp') center/87% no-repeat,
+    repeating-conic-gradient(#76f6df 0deg 12deg,#43c8c0 12deg 24deg) center/88% 88% no-repeat,
+    repeating-linear-gradient(135deg,#fff7de 0 7px,#fc6b82 7px 13px,#fff7de 13px 19px,#2493c8 19px 25px);
+}
+.pair-cards button:not(.revealed)::after {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 36%,#ffffffa6,transparent 64%);
+  transform:translateX(-120%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .pair-cards button:not(.revealed):is(:hover,:focus-visible)::after {
+    animation:card-sheen .6s ease-out;
+  }
+  @keyframes card-sheen { to {transform:translateX(120%)} }
 }
 .pair-cards button.revealed { background:var(--paper); }
 .pair-cards button.revealed:disabled { background:var(--mint);opacity:1; }
 .pair-cards button [hidden] { display:none; }
-.pair-cards button.revealed img { width:100%;height:100%;min-width:0;min-height:0;object-fit:contain; }
+.pair-cards .pair-portrait {
+  height:100%;max-width:100%;aspect-ratio:1;min-height:0;
+  background:url('assets/workshop/puzzle-faces.webp') 0 0/800% 700% no-repeat;
+}
 .pair-cards button.revealed span { overflow-wrap:anywhere; }
 .discovery-sample { min-width:0; }
 .discovery-sample h4 { font:800 1.35rem/1.15 Baloo,RealmNunito,system-ui; margin:.5rem 0; }

@@ -98,7 +98,7 @@
 
 .bonus-practice{min-width:0;text-align:center;background:#fffaf0;border:1px solid #d6bf89;border-radius:18px;padding:14px;color:#214c40}
 .bonus-practice .spin-stage{position:relative;display:grid;place-items:center;padding:14px;margin-bottom:14px;border-radius:12px;background:#214c40;cursor:pointer}
-.wheel-practice .spin-stage{background:linear-gradient(#153c3599,#153c35ba),url('assets/realm-update/journal-copperleaf-railway.webp') center/cover}
+.wheel-practice .spin-stage{background:linear-gradient(#153c3599,#153c35ba),url('assets/districts/district-32.webp') center/cover}
 .wheel-face{position:relative;width:min(100%,280px);aspect-ratio:1;border:5px solid #e9b95b;border-radius:50%;background:repeating-conic-gradient(from -15deg,#f9dd91 0 30deg,#aad8c1 30deg 60deg);box-shadow:0 3px 10px #153c35}
 .wheel-practice .spin-stage::before{content:'';position:absolute;z-index:1;pointer-events:none;width:min(22%,70px);aspect-ratio:1;border:3px solid #e8b956;border-radius:50%;background:#fff7dc url('assets/realm-update/pip.webp') center/85% no-repeat}
 .wheel-spoke{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding-top:3%;font-weight:bold;line-height:1}
@@ -117,7 +117,7 @@
 .menu-directory{position:absolute;top:calc(100% + 9px);right:0;width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 80px);overflow:auto;background:#fffaf0;border:1px solid #c9b680;border-radius:15px;padding:18px;box-shadow:0 12px 35px #183b3a38;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .menu-directory strong{display:block;color:#725828;font:700 19px Georgia,serif;padding:8px}.menu-directory a{display:block;padding:9px 8px;line-height:1.4;min-height:42px}.menu-directory a:hover{background:#f0ead9;border-radius:6px}
 .menu-home{grid-column:1/-1;border-bottom:1px solid #d7c9ae}.back-hub{display:flex;gap:8px;align-items:center}.back-hub span:last-child{color:#4c625b}
-html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-height:365px;overflow:hidden;padding:clamp(24px,5vw,62px);border-radius:24px;background:linear-gradient(90deg,#113938 8%,#143e3bec 35%,#153a3840 68%,transparent),url('assets/realm-update/journal-paperwing-library.webp') right 48% / cover;color:#fffbec}
+html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-height:365px;overflow:hidden;padding:clamp(24px,5vw,62px);border-radius:24px;background:linear-gradient(90deg,#113938 8%,#143e3bec 35%,#153a3840 68%,transparent),url('assets/districts/district-20.webp') right 48% / cover;color:#fffbec}
 .story-cover>div{max-width:460px}.story-kicker{letter-spacing:.14em;text-transform:uppercase;color:#ffdf8a;font-weight:750;font-size:.77rem}
 .story-cover h2{font-size:clamp(46px,6vw,84px);color:inherit;line-height:.97}.story-cover p:not(.story-kicker){max-width:38ch;line-height:1.55}
 .story-spread{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);margin:40px 0}
@@ -127,7 +127,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .chapter-path h4{font:700 22px Georgia,serif;margin:0 0 6px}.chapter-path p,.story-cost p{line-height:1.62;margin:0}
 .story-cost{align-self:start;padding:clamp(20px,3vw,36px);border:1px solid #cfb777;border-radius:18px;background:#f5edd8}.story-cost>img{margin-bottom:12px}.story-cost dl{margin:16px 0}.story-cost dl div{display:flex;justify-content:space-between;padding:.4em 0;border-bottom:1px solid #d7c79f}.story-cost dd{margin:0;font-weight:750}.story-cost dl div:last-child{font-weight:750}
 .chapter-example{scroll-margin-top:12px}.chapter-example summary{min-height:44px;align-content:center}.map-story-link{display:inline-block;font-weight:700;padding:8px 16px 8px 0}
-@media(max-width:800px){.nav-shortcuts{display:none}.header{justify-content:space-between;padding:8px 16px}.header .brand{font-size:19px}.header .brand small{font-size:8px}.story-spread{grid-template-columns:1fr}.story-cover{align-items:flex-end;min-height:390px;background-image:linear-gradient(0deg,#103836 0%,#103836f5 26%,#103836d9 45%,#1038361c 82%),url('assets/realm-update/journal-paperwing-library.webp')}.story-cover>div{padding-top:105px}}
+@media(max-width:800px){.nav-shortcuts{display:none}.header{justify-content:space-between;padding:8px 16px}.header .brand{font-size:19px}.header .brand small{font-size:8px}.story-spread{grid-template-columns:1fr}.story-cover{align-items:flex-end;min-height:390px;background-image:linear-gradient(0deg,#103836 0%,#103836f5 26%,#103836d9 45%,#1038361c 82%),url('assets/districts/district-20.webp')}.story-cover>div{padding-top:105px}}
 @media(max-width:540px){.menu-directory{grid-template-columns:1fr;gap:3px;padding:12px}.menu-directory>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.menu-directory strong{grid-column:1/-1;border-bottom:1px solid #e3d8bc;padding:5px 8px}.menu-directory a{font-size:14px}.story-cover p:not(.story-kicker){font-size:16px}.chapter-path article{grid-template-columns:40px 1fr;gap:10px}.chapter-path article::after{left:19px!important}}
 
 .workshop-tips-link{margin:18px 0 0;text-align:right}.workshop-tips-link a,.tip-return{display:inline-block;padding:8px 0;font-weight:650}
@@ -147,14 +147,14 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 .tip-films{margin:clamp(32px,5vw,60px) 0 14px}.tip-films>h3{font:700 clamp(24px,3vw,34px)/1.15 Georgia,serif;margin-bottom:18px}.tip-films video{display:block;width:100%;height:auto;align-self:center;background:#153d3d}.tip-films h4{margin:0 0 8px;font:700 1.35rem/1.2 Georgia,serif}.tip-films .tip-body>a{margin-top:auto;font-weight:650}
 
 .tips-links,.tour-finish{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px}.tips-links{margin-top:18px}.tips-links .tip-return{margin:0}
-.tour-cover{padding:clamp(24px,5vw,62px);border-radius:20px;background:linear-gradient(90deg,#143e3bfa 8%,#153f3bf0 46%,#193e3860 78%),url('assets/realm-update/journal-copperleaf-railway.webp') center 56% / cover;color:#fff9e8}
+.tour-cover{padding:clamp(24px,5vw,62px);border-radius:20px;background:linear-gradient(90deg,#143e3bfa 8%,#153f3bf0 46%,#193e3860 78%),url('assets/districts/district-32.webp') center 56% / cover;color:#fff9e8}
 .tour-cover h2{color:inherit;max-width:16ch}.tour-cover p{max-width:42ch;margin-bottom:0}.tour-index{display:flex;flex-wrap:wrap;gap:8px;padding:20px 0}.tour-index a{padding:8px 13px;border:1px solid #cbbd9d;background:#fffdf5;border-radius:18px;text-decoration:none;font-size:.92rem;font-weight:650}
 .tour-stop{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(22px,5vw,70px);padding:clamp(24px,4vw,44px) 0;border-top:1px solid #d9ceb5;scroll-margin-top:8px}
 .tour-media{overflow:hidden;border-radius:16px;background:#e7ecd8}.tour-media>img{width:100%;max-height:290px;object-fit:cover}.tour-media figure{margin:0;display:grid;justify-items:center;background:#244641}.tour-media video{display:block;width:auto;max-width:100%;height:clamp(220px,27vw,320px)}.tour-media figcaption{background:#eef2df;width:100%;padding:8px 14px;font-size:.85rem}
 .tour-copy h3,.tour-finish h3{font:700 clamp(25px,3vw,37px)/1.15 Georgia,serif}.tour-copy p{max-width:52ch}.tour-copy a,.tour-finish>a{font-weight:650}
 .tour-coins{display:grid;place-items:center;gap:5px;padding:32px;background:radial-gradient(ellipse at center,#fff8c9,#ebd295);color:#513d21}.tour-coins img{width:72px}.tour-coins strong{font:700 25px Georgia,serif}
 .tour-finish{border:1px solid #c5b98d;background:#f4eed8;border-radius:18px;padding:clamp(18px,3vw,36px)}.tour-finish>div{flex:1 1 300px}.tour-finish p{margin:0}.tour-finish .play-badge img{width:166px}
-@media(max-width:700px){.tour-stop{display:flex;flex-direction:column;align-items:stretch;gap:14px}.tour-media video{height:260px}.tour-index a{font-size:14px}.tour-cover{background-image:linear-gradient(90deg,#143e3bf5,#153f3bc9 75%,#153f3ba3),url('assets/realm-update/journal-copperleaf-railway.webp')}}
+@media(max-width:700px){.tour-stop{display:flex;flex-direction:column;align-items:stretch;gap:14px}.tour-media video{height:260px}.tour-index a{font-size:14px}.tour-cover{background-image:linear-gradient(90deg,#143e3bf5,#153f3bc9 75%,#153f3ba3),url('assets/districts/district-32.webp')}}
 
 /* The same storybook title and interface families as the Android game. */
 @font-face{font-family:Bree;src:url('assets/type/BreeSerif.ttf') format('truetype');font-display:swap}
@@ -195,7 +195,7 @@ html{scroll-padding-top:80px}.story-cover{display:flex;align-items:center;min-he
 @media(max-width:760px){.realm-hero{grid-template-columns:1fr;margin-top:12px;border-radius:22px}.realm-intro{padding:22px 24px}.realm-intro h1{font-size:54px}.realm-intro h1 br{display:none}.realm-intro h1 em:before{content:' '}.realm-intro .hero-deck{margin-block:10px}.hero-actions{margin:12px 0}.realm-hero-art>img{min-height:0;height:auto;aspect-ratio:1200/736}.realm-hero-art figcaption{font-size:18px}.feature-grid{grid-template-columns:1fr}.realm-feature{display:grid;grid-template-columns:38% 1fr}.realm-feature>img{height:100%;min-height:125px}.realm-feature>div{padding:12px}.map-spread{grid-template-columns:1fr}.story-shots,.receipt-pair{grid-template-columns:repeat(2,minmax(0,1fr))}.story-shots img{height:auto}.receipt-pair img{height:auto}.game-shot figcaption{padding:8px;font-size:.88rem}.realm-edition .story-cover{align-items:end;padding:16px;background-position:center top;background-size:100% auto}.realm-edition .story-cover>div{padding:15px;margin-top:140px}.cast-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cast-entry>div{padding:10px}.cast-entry h3{font-size:19px}}
 
 /* Interior pages share the parchment panels and mint and gold controls of the realm map. */
-.keeper-cover{display:flex;align-items:end;justify-content:center;height:clamp(145px,15vw,210px);padding:8px 4px;background:linear-gradient(0deg,#dfc393aa,#fff0d5a8),url('assets/realm-update/journal-paperwing-library.webp') center 46%/cover;overflow:hidden}
+.keeper-cover{display:flex;align-items:end;justify-content:center;height:clamp(145px,15vw,210px);padding:8px 4px;background:linear-gradient(0deg,#dfc393aa,#fff0d5a8),url('assets/districts/district-20.webp') center 46%/cover;overflow:hidden}
 .keeper-cover span{background:url('assets/realm-update/cast-0.webp') var(--keeper-x) 0/500% 200% no-repeat;aspect-ratio:1;width:39%;margin-inline:-3.5%}
 .keeper-cover span:nth-child(2){z-index:1;width:44%}
 .realm-edition .navigation{display:block}

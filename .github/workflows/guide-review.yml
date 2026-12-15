@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [pips-adventure-updates]
-    paths: ['.github/workflows/guide-review.yml']
+    paths: ['.github/workflows/guide-review.yml', '*.html', '*.js', '*.css', '*.json', 'assets/**']
 permissions:
   contents: read
 jobs:
@@ -38,7 +38,7 @@ jobs:
                 await page.goto(base);
                 await page.evaluate(()=>document.fonts.ready);
                 const snap=async name=>{
-                  if(width===768 || width===320 || (width===1280 && !['home','choice'].includes(name)))return;
+                  if(width===768 || width===320 || (width===1280 && !['home','choice','journal','bonus'].includes(name)))return;
                   const img=await page.screenshot({type:'jpeg',quality:75});
                   console.log('GUIDE_IMAGE '+name+'-'+width+' '+img.toString('base64'));
                 };
@@ -76,7 +76,51 @@ jobs:
                   await page.waitForSelector('#'+id+':visible');
                   await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done()))));
                   await fit(id);
-                  if(['guide','navigation','journal','puzzles'].includes(id))await snap(id);
+                  if(id==='journal'){
+                    const art=page.locator('#region-art');
+                    await art.evaluate(img=>img.decode());
+                    await snap('journal');
+                    const picker=page.locator('#region-index');
+                    assert.equal(await picker.locator('option').count(),50);
+                    await page.locator('#region-prev').click();
+                    assert.equal(await picker.inputValue(),'49');
+                    await page.locator('#region-next').click();
+                    assert.equal(await picker.inputValue(),'0');
+                    await picker.selectOption('45');
+                    assert.equal(await page.locator('#region-name').innerText(),'Cloudseed Village');
+                    assert.match(await page.locator('#region-clue').innerText(),/Nim/);
+                    assert.equal(await art.getAttribute('src'),'assets/districts/district-45.webp');
+                    await art.evaluate(img=>img.decode());
+                    await fit('journal controls');
+                    const swap=page.locator('#region-swap');
+                    await swap.click();
+                    const island=page.locator('#region-island');
+                    await island.locator('img').evaluate(img=>img.decode());
+                    assert.ok(await island.isVisible());
+                    assert.equal(await page.locator('#region-marker').innerText(),'46');
+                    await island.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                    await fit('island map');await snap('island');
+                    await page.locator('#region-next').click();
+                    assert.equal(await page.locator('#region-marker').innerText(),'47');
+                    await swap.click();
+                    await art.waitFor({state:'visible'});
+                    if(width===390){
+                      const count=await page.evaluate(async()=>{
+                        const picker=document.querySelector('#region-index');
+                        const img=document.querySelector('#region-art');
+                        const photos=new Set();
+                        for(const option of picker.options){
+                          picker.value=option.value;
+                          picker.dispatchEvent(new Event('change'));
+                          await img.decode();
+                          photos.add(img.src);
+                        }
+                        return photos.size;
+                      });
+                      assert.equal(count,50);
+                    }
+                  }
+                  if(['guide','navigation','bonus','puzzles'].includes(id))await snap(id);
                   if(id==='guide'){
                     const mail=page.locator('#quack-mail');
                     for(const query of ['quack mail','deliver relic']){
@@ -116,7 +160,33 @@ jobs:
                 await page.waitForSelector('#puzzles:visible');
                 assert.match(await page.locator('.practice-details').innerText(),/Quack Mail.*ABOVE.*TOP/);
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
-                assert.equal(screens,26);
+                assert.equal(screens,38);
+                const examples=page.locator('.guide-examples .zoom-shot');
+                assert.equal(await examples.count(),14);
+                assert.ok(await examples.evaluateAll(links=>links.every(a=>a.href===a.querySelector('img').src)));
+                await page.evaluate(()=>{location.hash='choose-your-adventure'});
+                await page.waitForSelector('#choose-your-adventure[open]:visible');
+                await page.locator('#choose-your-adventure .guide-examples img').evaluateAll(imgs=>Promise.all(imgs.map(i=>{i.loading='eager';return i.decode()})));
+                await fit('Route and landmark examples');
+                await page.evaluate(()=>{location.hash='preview-quests'});
+                const quest=page.locator('#preview-quests');
+                await quest.waitFor({state:'visible'});
+                await quest.locator('.zoom-shot img').evaluate(img=>img.decode());
+                await quest.locator('[data-spin=no]').click();
+                assert.match(await quest.locator('[role=status]').innerText(),/coins/);
+                await quest.locator('[data-spin=yes]').click();
+                assert.match(await quest.locator('[role=status]').innerText(),/earn a spin/);
+                await fit('Spin Quests');await snap('quests');
+                await page.evaluate(()=>{location.hash='preview-daily-pairs'});
+                const pairs=page.locator('.pair-cards');
+                await pairs.waitFor({state:'visible'});
+                assert.equal(await pairs.locator('button').count(),6);
+                await pairs.locator('button').first().click();
+                assert.equal(await pairs.locator('.revealed').count(),1);
+                const face=pairs.locator('.revealed .pair-portrait');
+                await face.waitFor({state:'visible'});
+                assert.match(await face.evaluate(el=>getComputedStyle(el).backgroundImage),/puzzle-faces/);
+                await fit('Pairs');await snap('pairs');
                 await page.evaluate(()=>{location.hash='meet-mina'});
                 await page.waitForSelector('#meet-mina[open]:visible');
                 await fit('souvenirs');
