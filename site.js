@@ -115,7 +115,9 @@
   $('.guide-tools').hidden=false;
   updateGuide();route();
 
-  const faces=['Pip','Rowan','Queen Amber'];
+  // StoryCast.face_region uses an 8 by 7 sheet. Pip comes after the 50 local guides.
+  const faceSlots={'Pip':50,'Rowan':0,'Queen Amber':12};
+  const faces=Object.keys(faceSlots);
   const pairs=$('.pairs-sample'), cards=pairs.querySelector('.pair-cards');
   let deck, first=null, matched, turns, timeout;
   function shuffle(items) {
@@ -126,9 +128,7 @@
     [...cards.children].forEach((button,i)=>{
       const face=deck[i], shown=i===first || i===second || matched.has(i);
       button.classList.toggle('revealed',shown);
-      const img=button.querySelector('img');
-      if(face==='Pip')img.src='assets/realm-update/'+(matched.has(i)?'pip':'pair-pip')+'.webp';
-      img.hidden=!shown;
+      button.querySelector('.pair-portrait').hidden=!shown;
       button.querySelector('span').hidden=!shown;
       button.setAttribute('aria-label','Card '+(i+1)+(shown?', '+face:', face down')+(matched.has(i)?', matched':''));
       button.disabled=matched.has(i);
@@ -138,7 +138,11 @@
     clearTimeout(timeout);timeout=null;deck=shuffle([...faces,...faces]);first=null;matched=new Set();turns=0;
     cards.replaceChildren(...deck.map((face,i)=>{
       const b=document.createElement('button');b.type='button';
-      const img=document.createElement('img');img.src='assets/realm-update/pair-'+({'Pip':'pip','Rowan':'rowan','Queen Amber':'amber'}[face])+'.webp';img.alt='';
+      const slot=faceSlots[face];
+      const img=document.createElement('div');
+      img.className='pair-portrait';
+      img.setAttribute('aria-hidden','true');
+      img.style.backgroundPosition=(slot%8*100/7)+'% '+(Math.floor(slot/8)*100/6)+'%';
       const label=document.createElement('span');label.textContent=face;b.append(img,label);
       b.addEventListener('click',()=>{
         if(timeout!==null || first===i || matched.has(i))return;
@@ -287,3 +291,82 @@ castSearch.addEventListener('input', () => {
   document.querySelector('#cast-count').textContent = count === 1 ? '1 local guide' : count + ' local guides';
 });
 
+
+// Keep the journal in the same order as the cast atlas and the Android map.
+// Only the selected district needs to download. The last stop loops to the first.
+(() => {
+  const byId = id => document.getElementById(id);
+  const select = byId('region-index');
+  const frame = document.querySelector('.region-frame');
+  const art = byId('region-art');
+  const map = byId('region-island');
+  const swap = byId('region-swap');
+  const pin = byId('region-marker');
+  // WorldGeography.POINTS in the 1024 × 1536 illustration.
+  const points = [
+    [290,575],[380,280],[615,910],[445,120],[810,360],
+    [270,805],[760,700],[540,430],[415,880],[620,170],
+    [410,610],[815,1245],[350,360],[600,735],[635,1080],
+    [275,1370],[245,465],[735,1125],[340,130],[770,585],
+    [665,350],[325,690],[745,460],[885,1140],[470,525],
+    [550,1260],[950,1430],[200,215],[845,215],[495,1000],
+    [150,1270],[310,950],[540,820],[630,530],[560,290],
+    [765,1010],[555,100],[635,640],[810,870],[650,1200],
+    [825,130],[440,780],[270,290],[805,1330],[630,980],
+    [690,255],[150,810],[885,470],[450,200],[485,690]
+  ];
+  function showMap(visible) {
+    frame.hidden = visible;
+    map.hidden = !visible;
+    swap.textContent = visible ? 'See the artwork' : 'Show on map';
+  }
+  swap.addEventListener('click', () => showMap(map.hidden));
+  const stops = castCards.map((card, index) => {
+    const name = card.querySelector('h3').textContent;
+    const place = card.querySelector('p').textContent;
+    const gift = card.querySelector('details p').textContent;
+    const picture = card.querySelector('.cast-art');
+    select.add(new Option((index + 1) + '. ' + place, String(index)));
+    const visit = document.createElement('a');
+    visit.href = '#journal';
+    visit.className = 'visit-region';
+    visit.textContent = place;
+    visit.setAttribute('aria-label','Visit ' + place + ' in Pip’s journal');
+    visit.addEventListener('click', () => { showMap(false); showRegion(index); });
+    card.querySelector('p').replaceChildren(visit);
+    return {name, place, gift, picture};
+  });
+
+  function showRegion(index) {
+    index = (index + stops.length) % stops.length;
+    const {name, place, gift, picture} = stops[index];
+    select.selectedIndex = index;
+    const [x,y] = points[index];
+    pin.style.left = x * 100 / 1024 + '%';
+    pin.style.top = y * 100 / 1536 + '%';
+    pin.textContent = index + 1;
+    map.querySelector('img').alt = 'Stop ' + (index + 1) + ' · ' + place + ' on Pip’s island';
+    const source = 'assets/districts/district-' + String(index).padStart(2,'0') + '.webp';
+    art.src = source;
+    art.alt = place;
+    frame.href = source;
+    frame.setAttribute('aria-label', 'Open the ' + place + ' illustration');
+    byId('region-friend').replaceChildren(picture.cloneNode(false));
+    byId('region-number').textContent = 'Stop ' + (index + 1) + ' of ' + stops.length;
+    byId('region-name').textContent = place;
+    byId('region-clue').textContent = name + ' has a gift for Pip. ' + gift + '!';
+  }
+  select.addEventListener('change', () => showRegion(select.selectedIndex));
+  byId('region-prev').addEventListener('click', () => showRegion(select.selectedIndex - 1));
+  byId('region-next').addEventListener('click', () => showRegion(select.selectedIndex + 1));
+  showRegion(0);
+})();
+
+for (const choice of document.querySelectorAll('.quest-cards button')) {
+  choice.addEventListener('click', () => {
+    for (const card of choice.parentNode.children) card.setAttribute('aria-pressed', String(card === choice));
+    document.querySelector('.quest-practice [role=status]').textContent = choice.dataset.spin === 'yes'
+      ? 'You found it! Claim a card with the wheel symbol to earn a spin.'
+      : 'That card gives coins. Look for the little wheel.';
+  });
+}

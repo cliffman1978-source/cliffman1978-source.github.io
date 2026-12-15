@@ -3,9 +3,9 @@
 (()=>{'use strict';
 const TAU=Math.PI*2;
 const discoveryExample=JSON.parse(document.querySelector('#spot-scenes').textContent)[0];
-const bonusScenery={FIREFLY:'realm-update/journal-coral-kingdom.webp',FLIGHT:'realm-update/journal-coral-kingdom.webp'};
+const bonusScenery={FIREFLY:'districts/district-06.webp',FLIGHT:'districts/district-06.webp'};
 const images=new Map(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-function asset(key){const path=key.includes('/')||key.endsWith('.webp')?key:'icons/'+key.toLowerCase()+'.webp';if(!images.has(path)){const i=new Image();i.src='assets/'+path+(path.startsWith('icons/')?'?v=realm-art-2':'');images.set(path,i);}return images.get(path);}
+function asset(key){const path=key.includes('/')||key.endsWith('.webp')?key:'icons/'+key.toLowerCase()+'.webp';if(!images.has(path)){const i=new Image();i.src='assets/'+path+(path.startsWith('icons/')?'?v=picnic-2':'');images.set(path,i);}return images.get(path);}
 const clamp=v=>Math.max(0,Math.min(1,v)), smooth=(a,b,t)=>{const v=clamp((t-a)/(b-a));return v*v*(3-2*v);}, lerp=(a,b,t)=>a+(b-a)*t;
 function render(canvas,kind,time){const c=canvas.getContext('2d');c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,300,160);const t=time%5,a=smooth(1,2.5,t);
 function text(s,x,y,size=12,color='#203954'){c.fillStyle=color;c.font='800 '+size+'px RealmNunito,system-ui,sans-serif';c.textAlign='center';c.fillText(s,x,y,Math.max(1,2*Math.min(x,300-x)-4));}
@@ -24,10 +24,21 @@ function gem(x,y,color,r=13){
 }
 // The phone and the panel use the same illustrations as the Android chapter.
 function scene(name,tile){
- const atlas=asset('comics/picnic.webp'),phone=asset('comics/'+name+'.webp');
+ const trail=name==='map'||name==='trail';
+ const atlas=asset(trail?'districts/district-00.webp':'comics/picnic.webp'),phone=asset('comics/'+name+'.webp');
  const x=37,y=6,w=178,h=119;
  box(x-2,y-2,w+4,h+4,'#203954','#203954');
- if(atlas.complete&&atlas.naturalWidth){
+ if(trail){
+   if(atlas.complete&&atlas.naturalWidth)c.drawImage(atlas,0,0,atlas.naturalWidth,atlas.naturalHeight*.67,x,y,w,h);
+   const path=[[60,92],[105,69],[153,83],[188,37]];
+   c.lineCap='round';
+   for(const [colour,width] of [['#553049',14],['#fff1ab',10],['#f8b23a',5]]){
+     path.slice(1).forEach(([px,py],i)=>line(...path[i],px,py,colour,width));
+   }
+   path.forEach(([px,py],i)=>badge(i-1,px,py+Math.sin(time*3+i)*2,18));
+   if(name==='trail')burst(188,37,24);
+   else icon('guests/guest-7.webp',145,32,24);
+ }else if(atlas.complete&&atlas.naturalWidth){
    const sw=atlas.naturalWidth/4,sh=atlas.naturalHeight/4;
    c.drawImage(atlas,(tile%4)*sw+4,Math.floor(tile/4)*sh+4,sw-8,sh-8,x,y,w,h);
  }
@@ -57,7 +68,35 @@ function badge(rank,x=150,y=69,r=43){
  const sheet=asset('workshop/trail-markers.webp');
  if(!sheet.complete||!sheet.naturalWidth)return;
  const tile=sheet.naturalWidth/3,index=rank+1;
- c.drawImage(sheet,(index%3)*tile,Math.floor(index/3)*tile,tile,tile,x-r,y-r,2*r,2*r);
+ // Follow the sticker silhouette. Keep the eyes inside even the diamond and star.
+ c.save();c.translate(x,y);c.scale(r/52,r/52);
+ const stamp=()=>c.drawImage(sheet,(index%3)*tile,Math.floor(index/3)*tile,tile,tile,-52,-52,104,104);
+ for(const [colour,offset] of [['#553049',6],['#fff8de',3]]){
+   c.shadowColor=colour;
+   for(let i=0;i<8;i++){
+     c.shadowOffsetX=Math.cos(i*TAU/8)*offset*r/52*3;
+     c.shadowOffsetY=Math.sin(i*TAU/8)*offset*r/52*3;
+     stamp();
+   }
+ }
+ c.shadowColor='transparent';stamp();
+ c.translate(0,Math.sin(time*1.75+index)*1.3);
+ const ink='#39203e';
+ function smile(px,py,width,depth){
+   c.beginPath();c.moveTo(px-width,py);c.quadraticCurveTo(px,py+depth,px+width,py);
+   c.lineWidth=4;c.strokeStyle=ink;c.lineCap='round';c.stroke();
+ }
+ for(const side of [-1,1]){
+   const eye=side*14,gaze=eye+2*Math.sin(time*.84+index);
+   line(eye,6,eye+side*7,6,'#ff7095',5);
+   if(index%4===1 || (side===1 && (time+index*.63)%4.8<.26))smile(eye,-3,6,-12);
+   else{
+     circle(eye,-6,10,'white');circle(gaze,-7,8.5,ink);circle(gaze-2.5,-10,3,'white');
+   }
+ }
+ if(index%4===2){circle(4,12,6,ink);circle(4,12,4.2,'#fc6b82');}
+ smile(0,4,8,11);
+ c.restore();
 }
 box(1,1,298,158,'#fff5dd','#dcc591');
 if(bonusScenery[kind]){
@@ -80,6 +119,15 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='FIRE_POWER'){for(let y=0;y<3;y++)for(let x=0;x<5;x++){if(x===2&&y===1){if(t<2.2)icon('LIGHTNING',150,73,17);}else gem(74+x*38,37+y*36,(x+y)%5,14*(y===1?1-a:1));}if(t<2)pointer(150,73);else line(55,73,245,73,'#efbb37',4);text('GATHER / SHIFT: TAP A ROW POWER',150,146,10);
 }else if(kind==='BEACONS'){for(let i=0;i<3;i++){circle(65+i*85,75,24,Math.floor(t)>i?'#ffe09a':'#aac4cd');text(String(i+1),65+i*85,82,22);if(Math.floor(t)===i)pointer(65+i*85,110);}text('LIGHT 1 → THEN 2 → THEN 3',150,146,11);
 }else if(kind==='COMBINE'){icon('BOMB',lerp(65,140,a),73,25);icon('LIGHTNING',lerp(230,160,a),73,25);if(a>.9)burst(150,73,50);text('SWAP TWO POWERS TOGETHER',150,146,11);
+}else if(kind==='GOALS' && canvas.closest('#quest-skills,#navigation-sidequests')){
+ icon('guests/guest-4.webp',56,62+Math.sin(time*2)*3,47);
+ box(111,17,170,96,'#fff9e7','#553049');
+ text(t<2?'FINISH THE QUEST':'CLAIM REWARD',196,42,14);
+ box(126,52,140,11,'#efe5f6','#553049');
+ box(126,52,24+116*smooth(0,2,t),11,'#64dfba','#553049');
+ icon('WHEEL',196,88,20);
+ if(t>2.5)burst(196,88,23);
+ text('LOOK FOR THE SPIN SYMBOL',150,147,12);
 }else if(kind==='GOALS'){['MOVE','LANTERN','GOALS'].forEach((k,i)=>{icon(k,65+i*85,64,25);text(t>i+1?'✓':String(3-i),65+i*85,113,22);});text('COMPLETE EVERY GOAL',150,146,11);
 }else if(kind==='RATING'){for(let i=0;i<3;i++){text('★',80+i*70,80,42,t>i+.5?'#d9a12d':'#abbeb7');}icon('BUILD_COIN',150,116,15);text('IMPROVE YOUR BEST → BUILD STARS',150,149,10);
 }else if(kind==='PENALTY'){icon('BONUS_MOVES',62,70,29);text('NO MATCH',195,58,17);text(t>2?'10 → 9 MOVES':'HARD OR HIGHER',195,90,13);text('AN INVALID MOVE COSTS A TURN',150,146,10);
@@ -109,16 +157,27 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 }else if(kind==='DETAIL'){
  scene('build',t<2.3?4:10);
  text(t<2.3?'CHOOSE A LANDMARK DESIGN':'FOLLOW THE PLACEMENT PROMPT',150,149,11);
-}else if(kind==='SHOP'){icon('COINS',50,68,27);icon('HAMMER',250,68,27);box(103,48,94,38,'#f8d879');text('BUY',150,73,16);pointer(177,77);text('CHECK PRICE → CONFIRM → INVENTORY',150,141,10);
+}else if(kind==='SHOP'){icon('guests/guest-6.webp',52,68,42);icon('HAMMER',250,68,27);box(103,48,94,38,'#f8d879');text('BUY',150,73,16);pointer(177,77);text('CHECK PRICE → CONFIRM → INVENTORY',150,141,10);
 }else if(kind==='PAIRS'){
  const turned=[smooth(.4,1,t),smooth(1.3,2,t)];
  turned.forEach((flip,i)=>{
   const x=103+i*94,y=64,scale=Math.max(.06,Math.abs(Math.cos(flip*Math.PI)));
   c.save();c.translate(x,y);c.scale(scale,1);
-  if(flip<.5)icon('practice/waffles-card.webp',0,0,40);
+  if(flip<.5){
+   box(-40,-40,80,80,'#fff8de','#553049');
+   for(let k=-30;k<=30;k+=10){
+     const edge=k%20?'#369ac7':'#fc6b82';
+     for(const s of [-1,1]){
+       line(k-2,39*s,k+2,34*s,edge,4);
+       line(39*s,k-2,34*s,k+2,edge,4);
+     }
+   }
+   icon('practice/waffles-card.webp',0,0,35);
+  }
   else {
    box(-39,-40,78,80,t>2?'#c9f6e8':'#fff4d7','#203954');
-   icon('realm-update/pair-amber.webp',0,-7,30);
+   const sheet=asset('workshop/puzzle-faces.webp');
+   if(sheet.complete&&sheet.naturalWidth)c.drawImage(sheet,4*128,128,128,128,-30,-37,60,60);
   }
   c.restore();
   if(flip>.92)text('Queen Amber',x,y+33,10);
@@ -188,7 +247,7 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
 else if(kind==='JOURNAL'){scene(t<2.5?'address':'choices',t<2.5?0:10);text(t<2.5?'OPEN CHOOSE YOUR OWN ADVENTURE':'REVISIT YOUR CHAPTER NOTES',150,148,11);
 }else if(kind==='DAILY'){icon('GIFT',95,74,32);arrow([[140,74],[182,74]]);icon('COINS',230,74,24+a*5);if(a>.9)burst(230,74,35);text('CLAIM TODAY’S FREE GIFT',150,148,11);
 }else if(kind==='GIFT'){icon('WATCH',65,70,31);arrow([[110,70],[185,70]]);icon('GIFT',235,70,28+a*5);text('COMPLETE THE REQUIRED ADS → CLAIM',150,145,10);
-}else{icon('BOOK',55,65,28);box(105,38,170,60);text('TAP TO OPEN',190,70,15);pointer(200,86);text('BACK RETURNS YOU SAFELY',150,144,11);}
+}else{icon('guests/guest-5.webp',54,65,42);box(105,38,170,60);text('TAP TO OPEN',190,70,15);pointer(200,86);text('BACK RETURNS YOU SAFELY',150,144,11);}
 }
 const examples=[...document.querySelectorAll('.guide-demo')].map(fig=>{const item={fig,canvas:fig.querySelector('canvas'),lesson:fig.closest('details')||fig.closest('[data-bonus-panel]'),kind:fig.dataset.demo,time:0,playing:!reduced.matches,visible:false};const toggle=fig.querySelector('.demo-toggle');function label(){toggle.textContent=item.playing?'Pause animation':'Play animation';toggle.setAttribute('aria-label',(item.playing?'Pause':'Play')+' animation: '+(item.lesson.dataset.title||item.lesson.querySelector('summary').innerText.replace('+','').trim()));}toggle.onclick=()=>{item.playing=!item.playing;label();};fig.querySelector('.demo-replay').onclick=()=>{item.time=0;item.playing=true;label();};label();item.lesson.addEventListener('toggle',()=>{if(item.lesson.open){render(item.canvas,item.kind,item.time);}});return item;});
 for(const item of examples){
