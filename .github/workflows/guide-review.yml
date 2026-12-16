@@ -166,7 +166,7 @@ jobs:
                   if(id==='friends')assert.equal(await page.locator('.cast-entry').count(),50);
                   if(id==='start'){
                     const build=page.locator('#tour-build .zoom-shot');
-                    assert.equal(await build.getAttribute('href'),'assets/comics/build.webp');
+                    assert.equal(await build.getAttribute('href'),'assets/comics/build.webp?v=1062');
                     await build.evaluate(a=>a.scrollIntoView({block:'center',behavior:'instant'}));
                     await page.waitForFunction(()=>{
                       const img=document.querySelector('#tour-build .zoom-shot img');
@@ -185,7 +185,8 @@ jobs:
                 await page.waitForSelector('#puzzles:visible');
                 assert.match(await page.locator('.practice-details').innerText(),/Quack Mail.*ABOVE.*TOP/);
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
-                assert.equal(screens,40);
+                assert.equal(screens,41);
+                assert.equal(await page.locator('#navigation-daily img[src^="assets/comics/gift-clock.webp"]').count(),1);
                 const examples=page.locator('.guide-examples .zoom-shot');
                 assert.equal(await examples.count(),14);
                 assert.ok(await examples.evaluateAll(links=>links.every(a=>a.href===a.querySelector('img').src)));
@@ -225,17 +226,21 @@ jobs:
                 await wheel.waitFor({state:'visible'});
                 assert.equal(await wheel.locator('.wheel-spoke').count(),12);
                 assert.deepEqual(await wheel.locator('.is-blank .wheel-amount').allTextContents(),['QUACK!','SPLAT!']);
-                assert.equal(await wheel.locator('.wheel-coins').count(),0);
-                await wheel.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
-                await fit('quest wheel');await snap('wheel');
-                // Force each landing in the practice demo. Reduced motion skips the spin animation.
-                const checkWheel=async token=>{
+                // Verify that switching spin sources preserves prizes, blanks and pointer positions.
+                const checkWheel=async type=>{
+                  await wheel.locator('input[value="'+type+'"]').check();
                   const spokes=wheel.locator('.wheel-spoke');
+                  assert.deepEqual(await spokes.locator('.wheel-amount').allTextContents(),
+                    ['QUACK!','100','×1','50','×1','25','SPLAT!','×1','75','×1','250','×1']);
+                  assert.equal(await spokes.locator('.reward-sticker').count(),10);
+                  assert.equal(await wheel.locator('.wheel-spoke.is-blank').count(),2);
                   for(const [index,label] of [[0,'QUACK!'],[6,'SPLAT!']]){
                     const wedge=spokes.nth(index);
                     assert.equal(await wedge.locator('.wheel-gag').innerText(),label);
-                    assert.match(await wedge.locator('.wheel-duck').evaluate(el=>getComputedStyle(el).backgroundImage),/waffles.webp/);
+                    assert.match(await wedge.locator('.wheel-duck').evaluate(el=>getComputedStyle(el).backgroundImage),/wheel-comic[.]webp/);
                   }
+                  await wheel.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+                  await fit(type+' wheel');await snap(type==='token'?'token-wheel':'wheel');
                   const results=await wheel.evaluate(async panel=>{
                     const random=Math.random, outcomes=[];
                     try{
@@ -243,25 +248,23 @@ jobs:
                         Math.random=()=>(i+.5)/12;
                         panel.querySelector('button').click();
                         await Promise.resolve();
-                        outcomes.push(panel.querySelector('[role="status"]').textContent);
+                        outcomes.push([panel.querySelector('[role="status"]').textContent,panel.querySelector('.wheel-face').style.transform]);
                       }
                     }finally{Math.random=random;}
                     return outcomes;
                   });
-                  assert.equal(results.filter(r=>r.includes('You landed')).length,token?12:10);
-                  for(const [index,label,prize] of [[0,'QUACK!',50],[6,'SPLAT!',150]]){
-                    assert.ok(results[index].startsWith(label));
-                    assert.ok(results[index].includes(token?prize+' coins':'No prize or free respin.'));
-                  }
+                  const prizes=['QUACK!','100 coins','hint booster','50 coins','hammer booster','25 coins',
+                    'SPLAT!','bomb booster','75 coins','rainbow booster','250 coins','lightning booster'];
+                  assert.equal(results.filter(([r])=>r.includes('You landed')).length,10);
+                  results.forEach(([result,angle],i)=>{
+                    assert.equal(angle,'rotate('+((360-i*30)%360)+'deg)');
+                    assert.ok(result.includes(prizes[i]));
+                    assert.equal(result.includes('No prize or free respin.'),i===0||i===6);
+                  });
                 };
-                await checkWheel(false);
-                await wheel.locator('input[value="token"]').check();
-                assert.equal(await wheel.locator('.is-blank').count(),0);
-                assert.deepEqual(await wheel.locator('.wheel-coins').allTextContents(),['50','150']);
-                await fit('token wheel');await snap('token-wheel');
-                await checkWheel(true);
+                await checkWheel('quest');
+                await checkWheel('token');
                 await wheel.locator('input[value="quest"]').check();
-                assert.equal(await wheel.locator('.wheel-coins').count(),0);
                 assert.deepEqual(await wheel.locator('.is-blank .wheel-gag').allTextContents(),['QUACK!','SPLAT!']);
                 await page.evaluate(()=>{location.hash='preview-treasure-slots'});
                 await page.waitForSelector('#practice-guide:visible');

@@ -2,7 +2,17 @@
   'use strict';
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const pick = count => Math.floor(Math.random() * count);
+  const stickers = ['hammer','shuffle','rainbow','time','bomb','lightning','hint','life','coins','wheel','discovery','pairs'];
+  const sticker = name => {
+    const tile = document.createElement('span');
+    tile.className = 'reward-sticker';
+    tile.setAttribute('aria-hidden', 'true');
+    const n = stickers.indexOf(name);
+    tile.style.backgroundPosition = (n % 4 * 100 / 3) + '% ' + (Math.floor(n / 4) * 50) + '%';
+    return tile;
+  };
   const image = name => {
+    if (stickers.includes(name)) return sticker(name);
     const icon = new Image();
     icon.src = name.includes('/') ? 'assets/' + name + '.webp' : 'assets/icons/' + name + '.webp?v=realm-art-2';
     icon.alt = '';
@@ -30,10 +40,10 @@
   const wheel = document.querySelector('.wheel-practice');
   const face = wheel.querySelector('.wheel-face');
   const prizes = [
-    ['coins',50], ['coins',100], ['hint',1], ['shuffle',1], ['hammer',1], ['bomb',1],
-    ['coins',150], ['coins',250], ['lightning',1], ['rainbow',1], ['time',1], ['hammer',2]
+    ['quack',0], ['coins',100], ['hint',1], ['coins',50], ['hammer',1], ['coins',25],
+    ['splat',0], ['bomb',1], ['coins',75], ['rainbow',1], ['coins',250], ['lightning',1]
   ];
-  // Waffles stays on the same two wedges. Only token spins pay their coin values.
+  // New turns share the same odds for both spin sources.
   const ducks = {
     0: { label: 'QUACK!', art:'quack', joke:'Waffles honked. The prize flew south.' },
     6: { label: 'SPLAT!', art:'splat', joke:'He ducked. The pie ducked too.' }
@@ -55,17 +65,11 @@
       if (ducks[i]) {
         const duck = document.createElement('span');
         duck.className = 'wheel-duck ' + ducks[i].art;
-        spoke.classList.add(quest ? 'is-blank' : 'pays-coins');
+        spoke.classList.add('is-blank');
         const nameTag = document.createElement('span');
         nameTag.className = 'wheel-gag';
         nameTag.textContent = ducks[i].label;
         quantity.append(nameTag);
-        if (!quest) {
-          const payout = document.createElement('span');
-          payout.className = 'wheel-coins';
-          payout.textContent = String(amount);
-          quantity.append(payout);
-        }
         spoke.append(quantity, duck);
       } else {
         quantity.textContent = name === 'coins' ? String(amount) : '×' + amount;
@@ -74,9 +78,8 @@
       face.append(spoke);
     });
     wheel.querySelector('button').textContent = quest ? 'Try a quest spin' : 'Try a token spin';
-    wheel.querySelector('[role="status"]').textContent = quest
-      ? 'QUACK! and SPLAT! give no prize. The other 10 spots pay.'
-      : 'All 12 spots pay. QUACK! pays 50 coins and SPLAT! pays 150 coins.';
+    wheel.querySelector('[role="status"]').textContent =
+      'Five coin spots, five boosters. QUACK! and SPLAT! give no prize on either type of spin.';
   }
   wheel.querySelector('fieldset').addEventListener('change',drawWheel);
   drawWheel();
@@ -94,11 +97,8 @@
     face.style.setProperty('--rest-angle', angle + 'deg');
     const duck = ducks[index];
     const [name, amount] = prizes[index];
-    if (duck) return questSpin()
-      ? duck.label + ' ' + duck.joke + ' No prize or free respin.'
-      : duck.label + ' You landed on ' + amount + ' coins.';
-    const label = name === 'time' ? 'time / move booster' : name;
-    return 'You landed on ' + amount + ' ' + label + (amount > 1 && name !== 'coins' ? 's' : '') + '.';
+    if (duck) return duck.label + ' ' + duck.joke + ' No prize or free respin.';
+    return name === 'coins' ? 'You landed on ' + amount + ' coins.' : 'You landed on a ' + name + ' booster.';
   });
 
   const slots = document.querySelector('.slots-practice');

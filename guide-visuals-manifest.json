@@ -287,6 +287,13 @@
     "caption": "Follow the gold Play button"
   },
   {
+    "id": "keepsakes",
+    "title": "PIP’S KEEPSAKES",
+    "kind": "",
+    "icon": "map",
+    "caption": ""
+  },
+  {
     "id": "choose-your-adventure",
     "title": "CHOOSE YOUR OWN ADVENTURE",
     "kind": "FORK",
@@ -361,7 +368,7 @@
     "title": "EARN WHEEL SPINS",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "See how quest and token spins differ"
+    "caption": "Find the two no-prize spots on every spin"
   },
   {
     "id": "firefly-flight",
@@ -375,7 +382,7 @@
     "title": "PRIZE WHEEL",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "See how quest and token spins differ"
+    "caption": "Find the two no-prize spots on every spin"
   },
   {
     "id": "treasure-slots",
@@ -466,7 +473,7 @@
     "title": "SPIN THE PRIZE WHEEL",
     "kind": "WHEEL",
     "icon": "wheel",
-    "caption": "See how quest and token spins differ"
+    "caption": "Find the two no-prize spots on every spin"
   },
   {
     "id": "navigation-open-slots",
