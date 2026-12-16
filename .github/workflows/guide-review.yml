@@ -185,10 +185,10 @@ jobs:
                 await page.waitForSelector('#puzzles:visible');
                 assert.match(await page.locator('.practice-details').innerText(),/Quack Mail.*ABOVE.*TOP/);
                 const screens=await page.locator('img[src^="assets/comics/"]').evaluateAll(images=>new Set(images.map(i=>i.src)).size);
-                assert.equal(screens,41);
+                assert.equal(screens,44);
                 assert.equal(await page.locator('#navigation-daily img[src^="assets/comics/gift-clock.webp"]').count(),1);
                 const examples=page.locator('.guide-examples .zoom-shot');
-                assert.equal(await examples.count(),14);
+                assert.equal(await examples.count(),16);
                 assert.ok(await examples.evaluateAll(links=>links.every(a=>a.href===a.querySelector('img').src)));
                 await page.evaluate(()=>{location.hash='choose-your-adventure'});
                 await page.waitForSelector('#choose-your-adventure[open]:visible');

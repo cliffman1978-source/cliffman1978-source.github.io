@@ -101,7 +101,7 @@
     for (const player of all('audio, video')) if (!player.paused && player.parentElement.closest('[hidden]')) player.pause();
     requestAnimationFrame(()=>{
       if(id==='comic-preview') { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
-      else if(target?.classList.contains('lesson') || id==='explore' || target?.classList.contains('chapter-example') || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
+      else if(target?.classList.contains('lesson') || id==='explore' || id==='whats-new' || target?.classList.contains('chapter-example') || target?.classList.contains('tour-stop')) target.scrollIntoView({block:'start'});
       else if(panels.includes(target)) target.scrollIntoView({block:'start'});
       else window.scrollTo({top:0,behavior:'instant'});
     });
