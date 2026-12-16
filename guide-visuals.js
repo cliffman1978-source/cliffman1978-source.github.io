@@ -216,27 +216,30 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  // Show each Waffles wedge twice, first as a quest spin and then a token spin.
  const turn=Math.floor(time/5)%4,token=turn%2===1,lower=turn>=2;
  const cx=77,cy=81,radius=69,rotation=(1-Math.pow(1-a,3))*(lower?2.5:2)*TAU;
- const face=asset('practice/petal-wheel.svg');
- c.save();c.translate(cx,cy);c.rotate(rotation-Math.PI/2-TAU/24);
- if(face.complete&&face.naturalWidth)c.drawImage(face,-radius,-radius,2*radius,2*radius);
- c.restore();
+ const prizes=['QUACK!','COINS','HINT','COINS','HAMMER','COINS','SPLAT!','BOMB','COINS','RAINBOW','COINS','LIGHTNING'];
+ circle(cx,cy,radius,'#ffbc32','#271235');
+ prizes.forEach((prize,i)=>{
+  const theta=rotation-Math.PI/2+i*TAU/12;
+  c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,radius-4,theta-TAU/24,theta+TAU/24);c.closePath();
+  c.fillStyle=i===0?'#ff4682':i===6?'#a37aff':prize==='COINS'?'#ffd440':'#48e0f5';
+  c.fill();c.lineWidth=1.4;c.strokeStyle='#271235';c.stroke();
+ });
  function duck(x,y,size,splat){
-  const sprite=asset('practice/waffles.webp');
-  if(sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,320,splat?320:0,320,320,x-size/2,y-size/2,size,size);
+  const sprite=asset('practice/wheel-comic.webp');
+  if(sprite.complete&&sprite.naturalWidth)c.drawImage(sprite,splat?384:0,0,384,384,x-size/2,y-size/2,size,size);
  }
- const prizes=['COINS','COINS','HINT','SHUFFLE','HAMMER','BOMB','COINS','COINS','LIGHTNING','RAINBOW','TIME','HAMMER'];
  prizes.forEach((prize,i)=>{
   const angle=rotation-Math.PI/2+i*TAU/12,dx=Math.cos(angle),dy=Math.sin(angle);
   if(i===0||i===6){
    const x=cx+dx*56,y=cy+dy*56;
    duck(cx+dx*30,cy+dy*30,19,i===6);
-   box(x-14,y-(token?8:5),28,token?16:10,token?'#572041':'#ab2357',null);
-   text(i===6?'SPLAT!':'QUACK!',x,y+(token?-1:2),6.5,'#fff');
-   if(token){
-    icon('COINS',x-7,y+4,3.6);
-    text(i===6?'150':'50',x+3,y+6.2,6.6,'#ffed89');
-   }
-  }else icon(prize,cx+dx*radius*.71,cy+dy*radius*.71,10.5);
+   box(x-14,y-5,28,10,'#7b1144',null);
+   text(i===6?'SPLAT!':'QUACK!',x,y+2,6.5,'#fff');
+  }else{
+   const n=['HAMMER','SHUFFLE','RAINBOW','TIME','BOMB','LIGHTNING','HINT','LIFE','COINS'].indexOf(prize);
+   const sheet=asset('practice/shop-comic-items.webp');
+   if(sheet.complete&&sheet.naturalWidth)c.drawImage(sheet,n%4*256,Math.floor(n/4)*256,256,256,cx+dx*45-10,cy+dy*45-10,20,20);
+  }
  });
  circle(cx,cy,15,'#f0c170','#b58542');icon('realm-update/pair-pip.webp',cx,cy,15);
  c.fillStyle='#203954';c.beginPath();c.moveTo(cx-9,2);c.lineTo(cx+9,2);c.lineTo(cx,16);c.closePath();c.fill();
@@ -244,9 +247,8 @@ icon(kind,38,72-Math.sin(a*Math.PI)*8,26);for(let y=0;y<5;y++)for(let x=0;x<5;x+
  text(token?'TOKEN SPIN':'QUEST SPIN',223,28,14);
  duck(223,67,56,lower);
  text(lower?'SPLAT!':'QUACK!',223,110,17,'#a32353');
- if(token)icon('COINS',175,124,9);
- text(token?(lower?'150 COINS':'50 COINS'):'NO PRIZE',token?230:223,129,14,token?'#155b55':'#a32353');
- text(token?'ALL 12 SPOTS PAY':'2 OF 12 GIVE NO PRIZE',223,147,11);
+ text('NO PRIZE',223,129,14,'#a32353');
+ text('2 OF 12 GIVE NO PRIZE',223,147,11);
 }else if(kind==='TOKEN'){icon('WHEEL',51,70,26);arrow([[89,70],[124,70]]);icon('INVENTORY',161,70,29);arrow([[199,70],[222,70]]);icon('WHEEL',253,70,24);text('SAVED TOKEN → INVENTORY → REPLAY',150,143,10);
 }else if(kind==='BUILD'){
  scene(a<.6?'map':'build',a<.6?8:13);

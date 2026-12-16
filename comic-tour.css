@@ -247,3 +247,15 @@
     animation:arrive .35s ease-out;
   }
 }
+
+/* Keep the version and the current wheel rules visible when the guide opens. */
+.realm-edition .brand img {border-radius:24%}
+#whats-new {scroll-margin-top:100px;min-width:0}
+#whats-new .edition-label {margin:0 0 .35rem}
+#whats-new h2 {line-height:1.15;text-wrap:balance}
+#whats-new h3 {font-size:clamp(1.25rem,2.2vw,1.65rem);line-height:1.2;margin:1.15rem 0 .35rem}
+.release-brief {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.5rem,4vw,3.5rem)}
+.release-brief p {margin:0}
+.other-highlights {margin-top:1.3rem;border-top:2px solid #175c5044}
+.other-highlights>summary {cursor:pointer;font-weight:800;line-height:1.4;padding:1rem 0 .3rem;color:#532747}
+@media (max-width:820px){.release-brief {display:block}#whats-new {scroll-margin-top:112px}}
