@@ -1,7 +1,7 @@
 [
   {
     "title": "FIND YOUR CONTROLS",
-    "body": "Open Menu → Settings → Volume Controls to adjust music and sound effects or switch Narration on or off. Tap Turn voice on at the top of the screen to unmute guidance, or Listen to repeat a tip. For lines without a recording, Pip can use an English voice installed on your device. You can still read the captions without sound. In Menu → Guides, choose Welcome Guide for the basics, Field Guide for examples or Game Navigation to jump to a feature. Look under Bonus for games and Shop & Items for supplies. Gentle upbeat music varies by world and activity, with three arrangements across each world’s puzzle progress; warning cues become more urgent with 20 seconds or 5 moves left, and again at 7 seconds or 2 moves. On Android, the bottom menu shows your gold coins and lives throughout play. The puzzle header shows your level and score. Use Pause during a puzzle. Between levels, Menu → Worlds opens My World Map, Spin Quests and Pip’s Keepsakes. On Android, open Menu → Settings → Notifications → Phone Notification Settings to control reminders. Pip can send up to three a day from 8 am until just before 10 pm local time, at least two hours apart. An available calendar gift comes first, then a ready quest reward or your Level 5 booster choice. Other slots can feature games, builds, stories or tips. Eligible adults may see one optional offer a day. Tapping it opens the offer. Starting an ad or making a purchase takes another step.",
+    "body": "Open Menu → Settings → Volume Controls to adjust music and sound effects or switch Narration on or off. Tap Turn voice on at the top of the screen to unmute guidance, or Listen to repeat a tip. On Android, Pip can use an installed English voice for lines without a recording. On iPhone and iPad, recorded lines play alongside captions. You can still read the captions without sound. In Menu → Guides, choose Welcome Guide for the basics, Field Guide for examples or Game Navigation to jump to a feature. Look under Bonus for games and Shop & Items for supplies. Gentle upbeat music varies by world and activity, with three arrangements across each world’s puzzle progress; warning cues become more urgent with 20 seconds or 5 moves left, and again at 7 seconds or 2 moves. On Android, the bottom menu shows your gold coins and lives throughout play. The puzzle header shows your level and score. Use Pause during a puzzle. Between levels, Menu → Worlds opens My World Map, Quests and Pip’s Keepsakes. Look for Spin Quests on Android. On Android, open Menu → Settings → Notifications → Phone Notification Settings to control reminders. Pip can send up to three a day from 8 am until just before 10 pm local time, at least two hours apart. An available calendar gift comes first, then a ready quest reward or your Level 5 booster choice. Other slots can feature games, builds, stories or tips. Eligible adults may see one optional offer a day. Tapping it opens the offer. Starting an ad or making a purchase takes another step.",
     "category": "Getting started"
   },
   {
@@ -21,7 +21,7 @@
   },
   {
     "title": "YOUR MISSION",
-    "body": "Check the chapter cover on the starting card, then read the puzzle rules and goals. Tap the goal panel to review it. Watch the counters in the goal panel as you play. Complete every goal before your moves or time run out. The briefing shows your base coin reward. Score and unused time or moves can add bonus coins. Replays have their own reward and entry price. After two failed attempts on the same unbeaten level, read the tip on the retry screen. On desktop and in the Android trial, first attempts cost 5 coins on levels 1–20, 10 on 21–100, 20 on 101–250 and 50 from level 251. Retrying an unbeaten level costs double. Cleared levels show their own replay price. An eligible player can watch one available ad for a replay pass. Opening the briefing is free.",
+    "body": "Check the chapter cover on the starting card, then read the puzzle rules and goals. Tap the goal panel to review it. Watch the counters in the goal panel as you play. Complete every goal before your moves or time run out. The briefing shows your base coin reward. Score and unused time or moves can add bonus coins. Check the starting card for your replay reward and any coin cost. After two failed attempts on the same unbeaten level, read the tip on the retry screen. On iPhone and iPad, there is no puzzle entry fee. In the Android coin-entry trial, first attempts cost 5 coins on levels 1–20, 10 on 21–100, 20 on 101–250 and 50 from level 251. Retrying an unbeaten level costs double. Cleared levels show their own replay price. An eligible player can watch one available ad for a replay pass. Opening the briefing is free.",
     "category": "Getting started"
   },
   {
@@ -211,7 +211,7 @@
   },
   {
     "title": "CHOOSE YOUR OWN ADVENTURE",
-    "body": "Waffles ate the address on Mara’s picnic invitation! Help Pip follow the clues. On My Map or Level Trail, look for Pick your ending on the gold Choose your own adventure button. Once you choose an ending, the button says See your ending. Meet the friends who star in all 50 regions. Tap the art to advance a line. Tap Pause for more reading time, then Listen to continue. At the end, tap Replay scene to start again. Compare up to four routes before you choose. Two cost gold. When ads are available, mint takes one completed ad and lavender takes two. Check the price before confirming. You can earn gold in puzzles. If you’re short, View coin packs may open the Market Place to show a pack that covers the difference. Your route sets the puzzle destination for this five-level chapter. Pick one of two endings and see what happens in the next panel. The ending can add or cost gold and changes the next trip. Chapter notes remember your choices. Prefer to jump into a puzzle? Tap Play to keep going without choosing a route.",
+    "body": "Waffles ate the address on Mara’s picnic invitation! Help Pip follow the clues. On My Map or Level Trail, look for Pick your ending on the gold Choose your own adventure button. Once you choose an ending, the button says See your ending. Meet the friends who star in all 50 regions. Tap the art to advance a line. For continuous playback, open Read… and choose Play from start or Play on from this chapter. The story stops at your latest unlocked chapter. Use Pause and Resume to take a break, or Read… → Stop auto to turn pages yourself. Compare up to four routes before you choose. Two cost gold. When ads are available, mint takes one completed ad and lavender takes two. Check the price before confirming. You can earn gold in puzzles. If you’re short, View coin packs may open the Market Place to show a pack that covers the difference. Your route sets the puzzle destination for this five-level chapter. Pick one of two endings and see what happens in the next panel. Android previews the gold change. On iPhone and iPad you see it after the choice is saved. Chapter notes remember your choices. Prefer to jump into a puzzle? Tap Play to keep going without choosing a route.",
     "category": "Worlds & quests"
   },
   {
@@ -231,7 +231,7 @@
   },
   {
     "title": "QUEST SKILLS",
-    "body": "Quests can ask for colored gems, wins, Easy or Medium wins, Hard-or-higher wins, efficient timed or move wins, group or swap/shift wins, obstacle layers, Quack Mail deliveries, or building stages. Tap an unfinished quest to find a suitable unlocked puzzle or build. Check the rewards on each card. Claim completed tasks with a spin symbol to play the wheel.",
+    "body": "Quests can ask for colored gems, wins, Easy or Medium wins, Hard-or-higher wins, efficient timed or move wins, group or swap/shift wins, obstacle layers, Quack Mail deliveries, or building stages. Tap an unfinished quest to find a suitable unlocked puzzle or build. Check the rewards on each card. On Android, cards with a wheel symbol award spins. On iPhone and iPad, look for Pantry Picks.",
     "category": "Worlds & quests"
   },
   {
@@ -246,12 +246,12 @@
   },
   {
     "title": "BONUS SCATTERS",
-    "body": "Look for Waffles peeking over a Bonus chest. Count these chests anywhere in the 15 full cells. Exactly two return your bet once; three unlock 2 free spins at 1× coins; four unlock 3 at 2×; five or more unlock 6 at 3×. Every 3+ trigger also opens Pip’s Firefly Flight. Free spins can retrigger both rewards. Flight winnings do not use the free-spin multiplier. See FIREFLY FLIGHT below for controls, health and earned prizes. Older unfinished lantern and chest bonuses keep their original rules.",
+    "body": "On Android, look for Waffles peeking over a Bonus chest. Count these chests anywhere in the 15 full cells. Exactly two return your bet once. Three unlock 2 free spins at 1× coins, four unlock 3 at 2× and five or more unlock 6 at 3×. Every 3+ trigger also opens Pip’s Firefly Flight. Free spins can retrigger both rewards. Flight winnings do not use the free-spin multiplier. See FIREFLY FLIGHT below for controls, health and earned prizes. Older unfinished lantern and chest bonuses keep their original rules.",
     "category": "Bonus games"
   },
   {
     "title": "DAILY DISCOVERY",
-    "body": "Open Menu → Bonus → Daily Discovery. Compare the two pictures and tap each of the eight changes in either picture before you run out of tries. Look for a silly disguise, a different snack or a prop that has turned into something else. Pinch to zoom and drag to look around. All nine locations rotate before repeating. New scenes avoid the last five clue sets. Your first hint each round is free. Later hints cost 50 coins. A pink ring marks the detail. Viewing the same hint again is free. The first three free scenes completed each day across all regions each award 100 coins and one hint. Further free scenes are practice until local midnight. Your first rewarded free scene sets tomorrow’s hint target. Unfinished rounds keep your clues, hints and progress overnight. You can start one optional Discovery ad per local day across all regions. Choose a fresh scene after a win or loss, or restore one try and keep your finds after a loss. A replay and an extra try share that limit. A replay token also starts a fresh scene after a win or loss, with a free hint and an extra completion reward. Use it here or in Inventory → Tokens. Your badge includes this region’s free or unfinished scene and saved tokens. Complete three fresh scenes in the first region to collect Letters from Mara. Read them here under Bonus. Open Mara’s postcard at the first Emerald Village worksite. You have seven days to win a new puzzle and recover the missing piece in Discovery. Frame it any time after that.",
+    "body": "Open Menu → Bonus → Daily Discovery. Compare the two pictures and tap each of the eight changes in either picture before you run out of tries. Look for a silly disguise, a different snack or a prop that has turned into something else. Pinch to zoom and drag to look around. All nine locations rotate before repeating. New scenes avoid the last five clue sets. Your first hint each round is free. Later hints cost 50 coins. A pink ring marks the detail. Viewing the same hint again is free. The first three free scenes completed each day across all regions each award 100 coins and one hint. Further free scenes are practice until local midnight. Your first rewarded free scene sets tomorrow’s hint target. If the free scene is over, look for Check back tomorrow or a replay option. A new free scene becomes available at local midnight. An unfinished scene keeps your clues, hints and progress overnight. You can start one optional Discovery ad per local day across all regions. Choose a fresh scene after a win or loss, or restore one try and keep your finds after a loss. A replay and an extra try share that limit. A replay token also starts a fresh scene after a win or loss, with a free hint and an extra completion reward. Use it here or in Inventory → Tokens. Your badge includes this region’s free or unfinished scene and saved tokens. Complete three fresh scenes in the first region to collect Letters from Mara. Read them here under Bonus. Open Mara’s postcard at the first Emerald Village worksite. You have seven days to win a new puzzle and recover the missing piece in Discovery. Frame it any time after that.",
     "category": "Bonus games"
   },
   {
@@ -261,22 +261,22 @@
   },
   {
     "title": "EARN WHEEL SPINS",
-    "body": "Open Menu → Worlds → Spin Quests. Tap Claim Reward on a finished card. Check the pictured rewards first. Only some cards include spins. A new first visit to Emerald Village asks for 100 gems of the shown color, three Easy wins and nine build stages. Very Easy wins do not count for Easy. Each World card gives 1 spin. Gems also give 50 coins on that first visit and 100 coins on later visits. Skill adds a hint and building adds a hammer. Daily sets started at levels 1–20 give 20 coins for gems, 30 coins and 1 spin for wins, and 40 coins for skill. From level 21, new sets give 50 coins and 1 spin for gems, 75 coins and 1 spin for wins, and 100 coins and 2 spins for skill. Saved cards keep their listed rewards. Claim Daily cards before local midnight. World progress and earned spins carry over. The wheel count includes earned spins and saved tokens.",
+    "body": "On Android, open Menu → Worlds → Spin Quests. Tap Claim Reward on a finished card. Check the pictured rewards first. Only some cards include spins. A new first visit to Emerald Village asks for 100 gems of the shown color, three Easy wins and nine build stages. Very Easy wins do not count for Easy. Each World card gives 1 spin. Gems also give 50 coins on that first visit and 100 coins on later visits. Skill adds a hint and building adds a hammer. Daily sets started at levels 1–20 give 20 coins for gems, 30 coins and 1 spin for wins, and 40 coins for skill. From level 21, new sets give 50 coins and 1 spin for gems, 75 coins and 1 spin for wins, and 100 coins and 2 spins for skill. Saved cards keep their listed rewards. Claim Daily cards before local midnight. World progress and earned spins carry over. The wheel count includes earned spins and saved tokens.",
     "category": "Bonus games"
   },
   {
     "title": "FIREFLY FLIGHT",
-    "body": "Guide Pip with touch, drag, or arrow keys. Rescue five fireflies in each clearing, then enter its portal. Each clearing gets harder: 2 gusts, then 3 faster gusts and 2 thorn patches, then 4 fast crossing gusts and 4 thorn patches. Steer around the pink thorns and moving purple gusts. A one-second safe entry lets you orient yourself in each clearing. Start with 100% bonus health. Each gust or thorn hit removes 25%; a brief recovery shield prevents repeated damage from the same contact. At 0%, the flight ends and you keep only what you earned. Each rescue earns 1/15 of the coin treasure, rounded down cumulatively. Any available non-rainbow booster unlocks at 10 rescues; an available rainbow unlocks at 15. The bottom panel shows earned winnings, starting at zero. Health and rescues are saved; reopening does not heal Pip. Bonus health is separate from puzzle lives. Your regular free spins wait for your return.",
+    "body": "On Android, land three or more Bonus scatters in Treasure Slots. Guide Pip through three clearings with 15 fireflies in total. Use touch, drag or the arrow keys. Rescue five fireflies in each clearing, then enter its portal. The first clearing has two gusts. The second adds a faster third gust and two thorn patches. Expect four crossing gusts and four thorn patches in the last clearing. Steer around the pink thorns and moving purple gusts. A one-second safe entry lets you orient yourself in each clearing. Start with 100% bonus health. Each gust or thorn hit removes 25%; a brief recovery shield prevents repeated damage from the same contact. At 0%, the flight ends and you keep only what you earned. Each rescue earns 1/15 of the coin treasure, rounded down cumulatively. Any available non-rainbow booster unlocks at 10 rescues; an available rainbow unlocks at 15. The bottom panel shows earned winnings, starting at zero. Health and rescues are saved; reopening does not heal Pip. Bonus health is separate from puzzle lives. Your regular free spins wait for your return.",
     "category": "Bonus games"
   },
   {
     "title": "PRIZE WHEEL",
-    "body": "Open Wheel on the map. Check the next spin type below the wheel. Tap the wheel or Spin to use a quest spin first, then a saved token when quest spins run out. Each spot has a 1 in 12 chance. Five spots give coins and five give a booster. QUACK! and SPLAT! use one spin with no prize or free respin (1 in 6 chance). The same odds apply to quest spins and every token, including tokens from ads and purchases. Out of spins? You can start one optional Wheel ad per local day. Finish it for one token. The top pointer shows your result. Tap Continue to return or Rules for exact prizes.",
+    "body": "On Android, open Wheel on the map. Check the next spin type below the wheel. Tap the wheel or Spin to use a quest spin first, then a saved token when quest spins run out. Each spot has a 1 in 12 chance. Five spots give coins and five give a booster. QUACK! and SPLAT! use one spin with no prize or free respin (1 in 6 chance). The same odds apply to quest spins and every token, including tokens from ads and purchases. Out of spins? You can start one optional Wheel ad per local day. Finish it for one token. The top pointer shows your result. Tap Continue to return or Rules for exact prizes.",
     "category": "Bonus games"
   },
   {
     "title": "TREASURE SLOTS",
-    "body": "Look for Pip, the local guide and a guest on five reels. The local guide changes with the region. Tap Paytable or Rules to see their names and prizes. Use −/+ to select 50–1,000 coins in steps of 25. Tap PRESET BETS or BET to choose 50, 100, 250, 500 or 1,000 coins. MAX BET or MAX selects your highest affordable stake up to 1,000. Check the amount, then tap Spin. Look for two or more identical symbols in a row from either edge of a payline. There are three straight lines and two zigzags. Only the higher prize on each line pays. Pip with a purple WILD ribbon stands in for any ordinary symbol. Hints can start at three matches; other boosters need four, and rainbows need five. Coins scale with your bet; boosters do not. You can start one optional Slots ad per local day. Finish it for two free spins at a 50-coin stake and 1× prizes. Bonus scatters can still earn more spins.",
+    "body": "On Android, look for Pip, the local guide and a guest on five reels. The local guide changes with the region. Tap Paytable or Rules to see their names and prizes. Use −/+ to select 50–1,000 coins in steps of 25. Tap PRESET BETS or BET to choose 50, 100, 250, 500 or 1,000 coins. MAX BET or MAX selects your highest affordable stake up to 1,000. Check the amount, then tap Spin. Look for two or more identical symbols in a row from either edge of a payline. There are three straight lines and two zigzags. Only the higher prize on each line pays. Pip with a purple WILD ribbon stands in for any ordinary symbol. Hints can start at three matches; other boosters need four, and rainbows need five. Coins scale with your bet; boosters do not. You can start one optional Slots ad per local day. Finish it for two free spins at a 50-coin stake and 1× prizes. Bonus scatters can still earn more spins.",
     "category": "Bonus games"
   },
   {
@@ -286,7 +286,7 @@
   },
   {
     "title": "BUY & FIND TOKENS",
-    "body": "Open Coin Shop → Tokens for individual tokens. Choose Market Place → Token Packs for real-money packs. Packs show exact quantities for each included game, including mixed-game collections. Buy one wheel token for 300 coins, one Discovery replay for 400 coins or one Pairs replay for 400 coins. Tap the token’s coin-price button, then confirm. Find your saved count and Play button in Inventory → Tokens. Blue bonus buttons use gold number badges for available plays or rewards. Unavailable inventory actions are disabled. Token packs in Market Place use real money through the store. Tokens stay saved until used.",
+    "body": "Open Coin Shop → Tokens for individual tokens. Choose Market Place → Token Packs for real-money packs. A Discovery or Pairs replay costs 400 coins each. Android also offers a Wheel token for 300 coins and mixed bonus-game packs in the Market Place. Apple’s token packs contain only Pairs or Discovery replays. Tap the token’s coin-price button, then confirm. Find your saved count and Play button in Inventory → Tokens. Blue bonus buttons use gold number badges for available plays or rewards. Unavailable inventory actions are disabled. Token packs in Market Place use real money through the store. Tokens stay saved until used.",
     "category": "Shops & rewards"
   },
   {
@@ -296,17 +296,17 @@
   },
   {
     "title": "PIP’S MARKET PLACE",
-    "body": "Buy coin packs, booster bundles, hearts and token packs with real money. Choose Coin Packs, Booster Bundles or Token Packs. For saved items, open Menu → Shop & Items → Inventory. Items bought with earned coins are in the separate Coin Shop. Tap an available pack to review and confirm the store purchase. The store shows your local currency and final price. Preview or unavailable packs cannot be bought. A Purchase Complete celebration lists the exact items after successful delivery and saving. The store checks unfinished purchases automatically. If a check needs another attempt, tap Check Purchases. Read Terms & Conditions from the store footer or Menu → Settings. On Android, tap Refresh store prices if packs are missing. If Google Play revokes an order, the game checks online and removes the refunded items up to your available balance.",
+    "body": "Buy coin packs, booster bundles, hearts and token packs with real money. Choose Coin Packs, Booster Bundles or Token Packs. For saved items, open Menu → Shop & Items → Inventory. Items bought with earned coins are in the separate Coin Shop. Tap an available pack to review and confirm the store purchase. The store shows your local currency and final price. Preview or unavailable packs cannot be bought. A Purchase Complete celebration lists the exact items after successful delivery and saving. The store checks unfinished purchases automatically. If a check needs another attempt, tap Check Purchases. Read Terms & Conditions from the store footer or Menu → Settings. The iPhone and iPad catalogue has 18 packs. The 22 Android packs include two extra Wheel packs and two mixed bonus-game packs. On Android, tap Refresh store prices if packs are missing. If Google Play revokes an order, the game checks online and removes the refunded items up to your available balance.",
     "category": "Shops & rewards"
   },
   {
     "title": "PLAY YOUR TOKENS",
-    "body": "In Inventory → Tokens, PLAY / RESUME opens the free or unfinished round without spending a replay token. After today’s Pairs round or a finished or failed Discovery scene, use the token replay button in that game or Inventory to spend one token and start again. Discovery replays change the current region’s scenery and clues, with one fresh free hint and an extra completion reward. Pairs replays deal fresh cards with the normal rewards. PLAY on the wheel opens the wheel; tap the wheel or Spin to use an earned spin first, then a token.",
+    "body": "In Inventory → Tokens, PLAY / RESUME opens the free or unfinished round without spending a replay token. After today’s Pairs round or a finished or failed Discovery scene, use the token replay button in that game or Inventory to spend one token and start again. Discovery replays change the current region’s scenery and clues, with one fresh free hint and an extra completion reward. Pairs replays deal fresh cards with the normal rewards. On Android, tap PLAY to open the wheel. Tap the wheel or Spin to use a quest spin first, then a token.",
     "category": "Shops & rewards"
   },
   {
     "title": "WATCH & EARN",
-    "body": "On My Map or Level Trail, tap Watch & Earn beside the two shops. Pick a life, 100 coins, a hint, a hammer or a shuffle for one completed ad. A bomb, lightning, time/moves booster or rainbow takes two. Choose the same reward again for the second ad. Progress stays saved for that reward until you collect it. Lives fill missing hearts first. Extra lives stay in Inventory. There are 15 ad starts per local day across the game. Within that total, Wheel, Slots, Pairs and Discovery each allow one ad start per local day. In Discovery, choose a replay or one more try in your scene. Both use the same allowance. Closing early uses a start and gives no reward credit. Limits reset at local midnight. You can still use saved tokens and earned spins. Ads are optional for eligible players aged 18 or over. The game remembers your age choice on this device. Younger players and anyone who skips the choice can play without ads. Availability varies by platform and version. Coming Soon means ads are disabled in your build. See Watch & Earn → Ad Privacy Choices to change consent where available, or read the Privacy Policy in the shop or menu. After a puzzle loss, one ad may restore 5 moves or 30 seconds. If you see Optional ad settings, review your choices and return to check for a continue. Tap an empty hammer, shuffle or hint to see coin, ad and Pocket Helpers offers. Pocket Helpers contains one hammer, one shuffle and two hints. After two close losses on an unbeaten puzzle, this optional pack may appear once with its store price. Hide stops future retry offers. The pack stays in the shop.",
+    "body": "On My Map or Level Trail, tap Watch & Earn beside the two shops. Pick a life, 100 coins, a hint, a hammer or a shuffle for one completed ad. A bomb, lightning, time/moves booster or rainbow takes two. Choose the same reward again for the second ad. Progress stays saved for that reward until you collect it. Lives fill missing hearts first. Extra lives stay in Inventory. There are 15 ad starts per local day across the game. Within that total, Pairs and Discovery each allow one ad start per day. On Android, Wheel and Slots each have the same limit. On iPhone and iPad, it applies to Pantry and Flight instead. In Discovery, choose a replay or one more try in your scene. Both use the same allowance. Closing early uses a start and gives no reward credit. Limits reset at local midnight. You can still use saved tokens and earned spins. Ads are optional for eligible players aged 18 or over. The game remembers your age choice on this device. Younger players and anyone who skips the choice can play without ads. Availability varies by platform and version. Coming Soon means ads are disabled in your build. See Watch & Earn → Ad Privacy Choices to change consent where available, or read the Privacy Policy in the shop or menu. After a puzzle loss, one ad may restore 5 moves or 30 seconds. If you see Optional ad settings, review your choices and return to check for a continue. Tap an empty hammer, shuffle or hint to see coin, ad and Pocket Helpers offers. Pocket Helpers contains one hammer, one shuffle and two hints. After two close losses on an unbeaten puzzle, this optional pack may appear once with its store price. Hide stops future retry offers. The pack stays in the shop.",
     "category": "Shops & rewards"
   },
   {
@@ -326,27 +326,27 @@
   },
   {
     "title": "READ PIP'S JOURNAL",
-    "body": "Look for Pick your ending on the gold Choose your own adventure button on My Map or Level Trail. Tap the art to advance a line. Use Pause and Listen to read at your own pace. At the end, tap Replay scene to start it again or compare up to four paths. Two cost gold. When offered, mint takes one completed ad and lavender takes two. The path sets your puzzle region for five levels. Pick one of two endings to reveal its panel. Check the gold change before choosing. Chapter notes keep your choices. See your ending opens your saved result. Play lets you go straight to the puzzle.",
+    "body": "Look for Pick your ending on the gold Choose your own adventure button on My Map or Level Trail. Tap the art to advance a line. For continuous playback, open Read… and choose Play from start or Play on from this chapter. The story stops at your latest unlocked chapter. Use Pause and Resume to take a break, or Read… → Stop auto to turn pages yourself. At the end, tap Replay scene to start it again or compare up to four paths. Two cost gold. When offered, mint takes one completed ad and lavender takes two. The path sets your puzzle region for five levels. Pick one of two endings to reveal its panel. Android previews the gold change. On iPhone and iPad it appears after you choose. Chapter notes keep your choices. See your ending opens your saved result. Play lets you go straight to the puzzle.",
     "category": "Navigation guide"
   },
   {
     "title": "WORLD & DAILY QUESTS",
-    "body": "Check each card’s rewards. Some include wheel spins. On new Daily sets through Level 20, only the win card gives a spin. Finish a goal, then tap Claim Reward. Claim Daily cards before local midnight. World cards track your visit and earned spins carry over.",
+    "body": "Check each card’s rewards. On Android, some include wheel spins. On new Android Daily sets through Level 20, only the win card gives a spin. On iPhone and iPad, look for cards with Pantry Picks. Finish a goal, then tap Claim Reward. Claim Daily cards before local midnight. World cards track your visit. Claimed spins or picks carry over.",
     "category": "Navigation guide"
   },
   {
     "title": "SPIN THE PRIZE WHEEL",
-    "body": "Quest spins go first, then tokens. All spins use the same wheel. Each spot has a 1 in 12 chance. Five award coins and five award a booster. QUACK! and SPLAT! use your turn with no prize or free respin (1 in 6 chance). Out of spins? Start up to one optional Wheel ad per local day and finish it for one token.",
+    "body": "On Android, quest spins go first, then tokens. All spins use the same wheel. Each spot has a 1 in 12 chance. Five award coins and five award a booster. QUACK! and SPLAT! use your turn with no prize or free respin (1 in 6 chance). Out of spins? Start up to one optional Wheel ad per local day and finish it for one token.",
     "category": "Navigation guide"
   },
   {
     "title": "PLAY TREASURE SLOTS",
-    "body": "Check the bet, then tap Spin. Look for Pip, a local guide and a guest on the five reels. Match from either end of a payline. Count Bonus chests anywhere. Open Paytable or Rules for symbols and prizes. Bonus rounds save your progress. In Firefly Flight, rescue fireflies to earn prizes. Gusts cost 25% health. At zero health, keep only earned prizes. Slots allows one ad start per local day. Finish it for two free spins at a 50-coin stake.",
+    "body": "On Android, check the bet, then tap Spin. Look for Pip, a local guide and a guest on the five reels. Match from either end of a payline. Count Bonus chests anywhere. Open Paytable or Rules for symbols and prizes. Bonus rounds save your progress. In Firefly Flight, rescue fireflies to earn prizes. Gusts cost 25% health. At zero health, keep only earned prizes. Slots allows one ad start per local day. Finish it for two free spins at a 50-coin stake.",
     "category": "Navigation guide"
   },
   {
     "title": "EXPLORE DISCOVERY",
-    "body": "Compare the two comic pictures. Look for swapped props, different food and silly disguises. Tap each of the eight changes in either picture. Pinch to zoom and drag to inspect. Your first hint is free. Later hints cost 50 coins. Discovery allows one ad start per local day. Finish it to replay a scene or restore one try and keep your finds. Both share the same limit across all regions. Replay tokens start fresh scenes.",
+    "body": "Compare the two comic pictures. Look for swapped props, different food and silly disguises. Tap each of the eight changes in either picture. Pinch to zoom and drag to inspect. Your first hint is free. Later hints cost 50 coins. After a win or loss, check back after local midnight for a new free scene. Unfinished scenes carry over. Discovery allows one ad start per local day. Finish it to replay a scene or restore one try and keep your finds. Both share the same limit across all regions. Replay tokens start fresh scenes.",
     "category": "Navigation guide"
   },
   {
@@ -371,7 +371,7 @@
   },
   {
     "title": "WATCH & EARN",
-    "body": "Choose any booster, coins or a life and confirm before watching 1 or 2 ads. At most 15 ad starts per local day, resetting at midnight. Within that total, Wheel, Slots, Discovery and Pairs each allow one ad start per local day. Closing early uses a start and gives no credit. Partial two-ad progress stays saved. Ads depend on availability and eligibility.",
+    "body": "Choose any booster, coins or a life and confirm before watching 1 or 2 ads. At most 15 ad starts per local day, resetting at midnight. Each game on your bonus bar allows one daily start within that total. Look for Wheel and Slots on Android or Pantry and Flight on Apple. Both versions have Discovery and Pairs. Closing early uses a start and gives no credit. Partial two-ad progress stays saved. Ads depend on availability and eligibility.",
     "category": "Navigation guide"
   },
   {
@@ -386,22 +386,22 @@
   },
   {
     "title": "SET MUSIC & SOUND",
-    "body": "Open Volume Controls for music, sound effects and the Narration switch. Tap Turn voice on to unmute guidance. Tap Listen to repeat a tip or resume a paused comic. New lines can use an English voice installed on your device. Your choices stay saved on this device. The pause and back controls let you leave a screen without losing saved progress.",
+    "body": "Open Volume Controls for music, sound effects and the Narration switch. Tap Turn voice on to unmute guidance. Tap Listen to repeat a tip. Tap Resume to continue a paused comic. Android can use an installed English voice for lines without recordings. Your choices stay saved on this device. The pause and back controls let you leave a screen without losing saved progress.",
     "category": "Navigation guide"
   },
   {
     "title": "SAVE STATUS",
-    "body": "Open Menu → Settings → Save Status. Progress saves on this device automatically. On Android, Google Play Games also backs up when your profile and the service are available; no separate game account is needed. Use the same Play Games profile on a replacement Android device. Check the status before switching devices. Backups can be delayed while offline or when the service is unavailable. On supported iPhone and iPad builds, check Save Status for iCloud availability. Saves do not transfer between Android and iOS.",
+    "body": "Open Menu → Settings → Save Status. Progress saves on this device automatically. On Android, Google Play Games also backs up when your profile and the service are available; no separate game account is needed. Use the same Play Games profile on a replacement Android device. Check the status before switching devices. Backups can be delayed while offline or when the service is unavailable. On iPhone and iPad, turn on iCloud Drive and use the same iCloud and Game Center accounts on both devices. Saves do not transfer between Android and iOS.",
     "category": "Getting started"
   },
   {
     "title": "CHOOSE YOUR PROGRESS",
-    "body": "When a different Google Play save is found, compare the level and coin balance shown for each option. Use Google Play Save replaces progress on this device and keeps a local recovery copy. Keep Current Progress preserves this device’s progress and enables its automatic backups. The two saves are not merged. Choose one option to continue.",
+    "body": "On Android, when a different Google Play save is found, compare the level and coin balance shown for each option. Use Google Play Save replaces progress on this device and keeps a local recovery copy. Keep Current Progress preserves this device’s progress and enables its automatic backups. The two saves are not merged. Choose one option to continue.",
     "category": "Getting started"
   },
   {
     "title": "GAME UPDATES",
-    "body": "When an update is required, tap Google Play on the update screen, install the update, then return to Pip’s Adventure. If the update is still required, check your internet connection and try Google Play again. Updating the installed game keeps its saved progress. Contact support before uninstalling or clearing app data.",
+    "body": "On iPhone and iPad, check the App Store for updates, or use TestFlight if you’re testing a build. On Android, when an update is required, tap Google Play on the update screen, install the update, then return to Pip’s Adventure. If the update is still required, check your internet connection and try Google Play again. Updating the installed game keeps its saved progress. Contact support before uninstalling or clearing app data.",
     "category": "Getting started"
   },
   {
@@ -413,5 +413,25 @@
     "title": "LETTERS FROM MARA",
     "body": "Complete three fresh Discovery scenes in the first region, Emerald Village, to unlock three letters from Mara, one per completed scene. Open Field Guide → Bonus → Letters from Mara to read and listen to unlocked letters. Use Next Letter to continue or Close to return. You can reread unlocked letters without earning the reward again. In Mara’s Lost Postcard, open the first Emerald Village worksite to start your week. Win a new puzzle and find one difference in Emerald Village Discovery. Choose where to place the earned frame, then open it again to hear Mara’s letter. You can still frame a recovered postcard after the week ends. The lantern frame and matching landmark decoration are preview-only. You earn the standard frame by finishing the postcard.",
     "category": "Bonus games"
+  },
+  {
+    "title": "PRIZE PANTRY",
+    "body": "Tap Pantry on iPhone or iPad. Claim a Pantry Pick from a quest that shows one. Pick one of three visible rewards. All three change with each pick. If you close the shelf first, you keep your pick. Quest picks go first. When you run out, an optional ad may offer one more.",
+    "category": "Bonus games"
+  },
+  {
+    "title": "FIREFLY FLIGHT ON IPHONE AND IPAD",
+    "body": "Tap Flight for one free run each local day. Rescue five fireflies in each of five clearings. Avoid thorns and gusts. Each hit costs 25% flight health. Check the reward panel before takeoff. Each rescue earns 5 or 6 coins, with boosters at 10, 15, 20 and 25 rescues. Rewards change on a new run. Leaving saves your progress, health and prizes for the same flight. An optional ad may offer one extra run.",
+    "category": "Bonus games"
+  },
+  {
+    "title": "ICLOUD AND GAME CENTER",
+    "body": "On iPhone and iPad, use the same iCloud and Game Center accounts and enable iCloud Drive. Check Menu → Settings → Save Status before changing devices. Compare levels and coins carefully. Using an iCloud save replaces local progress and keeps a recovery copy. Saves and balances don’t transfer between Android and Apple.",
+    "category": "Getting started"
+  },
+  {
+    "title": "WATCH & EARN ON IPHONE AND IPAD",
+    "body": "Ads are optional for players aged 18 and over. After any regional privacy choices, Apple may ask for tracking permission. You can decline and keep playing. Eligible players who decline can still get non-personalized ads. Pantry, Flight, Pairs and Discovery each allow one ad start within the 15 daily starts.",
+    "category": "Shops & rewards"
   }
 ]

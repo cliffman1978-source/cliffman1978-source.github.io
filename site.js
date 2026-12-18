@@ -7,7 +7,7 @@
   if (opening) {
     const recording=opening.querySelector('audio');
     const strip=[...opening.querySelectorAll('li')];
-    const cues=[0,2.98,6.78,10.03,12.105];
+    const cues=[0,2.98,6.18,8.83,12.005];
     const follow=()=>{
       const active=recording.paused ? -1 : cues.filter(t=>recording.currentTime>=t).length-1;
       strip.forEach((row,i)=>row.classList.toggle('speaking',active===i));
